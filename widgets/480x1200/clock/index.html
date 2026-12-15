@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GEOMETRY DCE — Winter Atmosphere</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GEOMETRY DCE — Winter Atmosphere v1.0.0</title>
 <style>html,body{width:100%;height:100%;margin:0;background:#07111c;overflow:hidden}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);overflow:hidden;background:#081727}.photo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s linear;-webkit-transition:opacity 1.5s linear}.photo.shown{opacity:1}svg{position:absolute;left:0;top:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif}#dial{display:none}.analog #dial,.hybrid #dial{display:inline}.analog #digital{display:none}.digital #digital{transform:translateY(-246px)}.analog #countdown{transform:translateY(-56px)}text{font-variant-numeric:tabular-nums}#veil{opacity:.88}#stage[data-phase="day"] #veil{opacity:.77}#stage[data-phase="night"] #veil{opacity:.63}#stage[data-phase="dawn"] #veil,#stage[data-phase="dusk"] #veil{opacity:.82}</style></head><body><div id="stage" class="digital"><img class="photo" id="photo0" alt=""><img class="photo" id="photo1" alt=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1200" aria-label="Часы и обратный отсчёт до Нового года">
 <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030b15" stop-opacity="0"/><stop offset=".16" stop-color="#030b15" stop-opacity=".18"/><stop offset=".34" stop-color="#030b15" stop-opacity=".72"/><stop offset=".65" stop-color="#030b15" stop-opacity=".85"/><stop offset=".86" stop-color="#030b15" stop-opacity=".69"/><stop offset="1" stop-color="#030b15" stop-opacity=".12"/></linearGradient><radialGradient id="glass"><stop offset="0" stop-color="#172c3c" stop-opacity=".64"/><stop offset="1" stop-color="#09131d" stop-opacity=".84"/></radialGradient></defs>
 <rect id="veil" width="480" height="1200" fill="url(#shade)"/>
@@ -13,11 +13,11 @@
  function text(id,s){el(id).textContent=s;}
  function attr(id,k,v){el(id).setAttribute(k,String(v));}
  function coord(k,lo,hi,fallback){var v=param(k),n=Number(v);return v!==''&&isFinite(n)&&n>=lo&&n<=hi?n:fallback;}
- var zone=offset(param('tz')),lat=coord('lat',-90,90,zone===360?42.8746:null),lon=coord('lon',-180,180,zone===360?74.5698:null);
+ var zone=offset(param('tz')),lat=coord('lat',-90,90,null),lon=coord('lon',-180,180,null);if(lat===null||lon===null){lat=zone===360?42.8746:null;lon=zone===360?74.5698:null;}
  var mode=param('mode'),modes=['digital','analog','hybrid'],fixed=param('phase'),preview=param('preview')==='1';
  if(modes.indexOf(mode)<0)mode=mode==='random'?modes[Math.floor(Math.random()*3)]:'digital';
  var year=Number(param('year')||2027);if(!isFinite(year)||year%1!==0||year<2027||year>2100)year=2027;
- var stage=el('stage'),lastPhase='',visiblePhoto=-1,token=0;
+ var stage=el('stage'),lastPhase='',visiblePhoto=-1,token=0,photoPending=false,photoRetry=false;
  stage.className=mode;
  function resize(){var a=w.innerWidth||480,b=w.innerHeight||1200,h=Math.min(b,a*2.5);stage.style.width=(h*.4)+'px';stage.style.height=h+'px';}
  resize();if(w.addEventListener)w.addEventListener('resize',resize,false);
@@ -34,12 +34,12 @@
  }
  function phaseFor(utc,local){return ['dawn','day','dusk','night'].indexOf(fixed)>=0?fixed:solarPhase(utc,local);}
  function showPhase(p){
-   if(p===lastPhase)return;lastPhase=p;
+   if(p===lastPhase&&(photoPending||!photoRetry))return;lastPhase=p;photoPending=true;photoRetry=false;
    var q,i;for(i=0;i<photos.length;i++)if(photos[i].phase===p)q=photos[i];if(!q)return;
    var my=++token,next=visiblePhoto===0?1:0,img=el('photo'+next),previous=visiblePhoto;
    stage.setAttribute('data-phase',p);stage.style.backgroundColor=q.fallback;
-   img.onload=function(){if(my!==token)return;img.className='photo shown';if(previous>=0)el('photo'+previous).className='photo';visiblePhoto=next;};
-   img.onerror=function(){if(my!==token)return;img.className='photo';if(previous>=0)el('photo'+previous).className='photo';visiblePhoto=-1;};
+   img.onload=function(){if(my!==token)return;photoPending=false;img.className='photo shown';if(previous>=0)el('photo'+previous).className='photo';visiblePhoto=next;};
+   img.onerror=function(){if(my!==token)return;photoPending=false;img.className='photo';if(previous>=0)el('photo'+previous).className='photo';visiblePhoto=-1;w.setTimeout(function(){if(my!==token)return;photoRetry=true;showPhase(p);},30000);};
    img.className='photo';img.src=q.image;
  }
  // All graphic objects are native SVG so no font downloads or canvas support are needed.
