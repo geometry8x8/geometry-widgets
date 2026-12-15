@@ -1,143 +1,76 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>DCE — Cinematic clocks 480×1200</title>
-<style>html,body,#stage{width:100%;height:100%;margin:0;overflow:hidden;background:#080b12}svg{display:block;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif}text{font-variant-numeric:tabular-nums}</style></head><body><div id="stage"></div><script>(function clock(w,d){
-'use strict';
-var names=['midnight-glass','neon-pulse','cinematic-gold','winter-atmosphere','light-ring','architectural-grid','soft-luxury','frosted-noir','countdown-mood','editorial-time'];
-var aliases={aurora:0,neon:1,gold:2,crystal:4,sunrise:6,frost:3,fir:2,midnight:8,candy:6,ornament:7};
-function param(k){var p=w.location.search.slice(1).split('&'),i,a;for(i=0;i<p.length;i++){a=p[i].split('=');if(a[0]===k){try{return decodeURIComponent(a.slice(1).join('='));}catch(e){return '';}}}return '';}
-function pad(n){return n<10?'0'+n:String(n);}
-function offset(v){var m=String(v||'6').replace(/^UTC/i,'').match(/^([+-]?)(\d{1,2})(?::?(\d{2}))?$/),h,n,z;if(!m)return 360;h=+m[2];n=+(m[3]||0);z=(h*60+n)*(m[1]==='-'?-1:1);return n>59||z< -720||z>840?360:z;}
-var zone=offset(param('tz')),key=param('style').toLowerCase(),idx=names.indexOf(key),season=[2,3,7,8];
-if(idx<0&&Object.prototype.hasOwnProperty.call(aliases,key))idx=aliases[key];
-if(idx<0&&/^(?:[1-9]|10)$/.test(key))idx=+key-1;
-if(idx<0){idx=param('collection')==='newyear'?season[Math.floor(Math.random()*season.length)]:Math.floor(Math.random()*names.length);}
-var preview=param('preview')==='1',seed=1729+idx*97;
-function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
-function f(n){return Math.round(n*10)/10;}
-var defs='',body='',cx=240,cy=550,hasAnalog=false,hasRing=false,split=false,countdown=false;
-function rect(x,y,a,b,fill,extra){return '<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+fill+'" '+(extra||'')+'/>';}
-function circle(x,y,r,fill,extra){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+(extra||'')+'/>';}
-function path(a,fill,extra){return '<path d="'+a+'" fill="'+fill+'" '+(extra||'')+'/>';}
-function line(a,b,c,e,col,sw,extra){return '<line x1="'+f(a)+'" y1="'+f(b)+'" x2="'+f(c)+'" y2="'+f(e)+'" stroke="'+col+'" stroke-width="'+sw+'" '+(extra||'')+'/>';}
-function txt(id,x,y,s,col,extra,val){return '<text '+(id?'id="'+id+'" ':'')+'x="'+x+'" y="'+y+'" font-size="'+s+'" fill="'+col+'" text-anchor="middle" '+(extra||'')+'>'+(val||'')+'</text>';}
-function gradient(id,type,attrs,stops){defs+='<'+type+' id="'+id+'" '+attrs+'>'+stops.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'" '+(s.length>2?'stop-opacity="'+s[2]+'"':'')+'/>';}).join('')+'</'+type+'>';}
-function linear(id,stops,attrs){gradient(id,'linearGradient',attrs||'x1="0" y1="0" x2="0" y2="1"',stops);}
-function radial(id,stops,attrs){gradient(id,'radialGradient',attrs||'',stops);}
-function bg(stops){linear('bg',stops);body+=rect(0,0,480,1200,'url(#bg)');}
-function glow(x,y,r,col,opacity){var id='g'+defs.length;radial(id,[[0,col,opacity],[.5,col,opacity*.35],[1,col,0]]);body+=circle(x,y,r,'url(#'+id+')');}
-function stars(n,col,y1,y2,scale){for(var i=0;i<n;i++){var x=f(10+rnd()*460),y=f(y1+rnd()*(y2-y1)),r=f(.5+rnd()*scale);body+=circle(x,y,r,col,'opacity="'+f(.15+rnd()*.65)+'"');}}
-function sparkle(x,y,r,col){body+=path('M '+x+' '+(y-r)+' Q '+x+' '+y+' '+(x+r)+' '+y+' Q '+x+' '+y+' '+x+' '+(y+r)+' Q '+x+' '+y+' '+(x-r)+' '+y+' Q '+x+' '+y+' '+x+' '+(y-r)+' Z',col);}
-function polar(r,a){a=(a-90)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
-function tick(r1,r2,a,col,sw){var p=polar(r1,a),q=polar(r2,a);return line(p[0],p[1],q[0],q[1],col,sw,'stroke-linecap="round"');}
-function dial(y,r,kind,col,accent,face){hasAnalog=true;cy=y;
- body+=circle(cx,cy,r+15,'none','stroke="'+accent+'" stroke-opacity=".25" stroke-width="1"');
- body+=circle(cx,cy,r,face,'stroke="'+accent+'" stroke-width="'+(kind==='roman'?5:1.5)+'"');
- if(kind==='roman'){body+=circle(cx,cy,r-8,'none','stroke="'+accent+'" stroke-width="1"');body+=circle(cx,cy,r-30,'none','stroke="'+accent+'" stroke-opacity=".4"');}
- for(var i=0;i<60;i++){if(kind==='minimal'&&i%5!==0)continue;body+=tick(r-(i%5===0?25:8),r-5,i*6,i%5===0?col:accent,i%5===0?(kind==='minimal'?6:3):1);}
- var roman=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
- for(i=0;i<12;i++){if(kind!=='roman'&&i%3!==0)continue;var p=polar(r-48,i*30);body+=txt('',f(p[0]),f(p[1]+10),kind==='roman'?27:37,col,'font-family="'+(kind==='roman'?'Georgia,serif':'Arial,sans-serif')+'" font-weight="'+(kind==='roman'?'normal':'bold')+'"',kind==='roman'?roman[i]:String(i||12));}
- body+='<g id="hands" visibility="hidden">'+line(cx,cy+12,cx,cy-r*.51,col,12,'id="hour" stroke-linecap="round"')+line(cx,cy+15,cx,cy-r*.72,col,7,'id="minute" stroke-linecap="round"')+line(cx,cy+22,cx,cy-r*.83,accent,3,'id="second" stroke-linecap="round"')+circle(cx,cy,9,accent,'stroke="#141414" stroke-width="2"')+'</g>';
-}
-function digital(y,size,col,extra){body+=txt('time',240,y,size,col,'font-weight="700" '+(extra||''),'--:--');}
-function splitTime(y1,y2,col,size,extra){split=true;body+=txt('hh',240,y1,size,col,'font-weight="700" '+(extra||''),'--');body+=txt('mm',240,y2,size,col,'font-weight="700" '+(extra||''),'--');}
-function ring(y,r,col,base,sw){hasRing=true;cy=y;body+=circle(cx,cy,r,'none','stroke="'+base+'" stroke-width="'+sw+'"');body+=circle(cx,cy,r,'none','id="progress" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="0 '+(2*Math.PI*r)+'" transform="rotate(-90 '+cx+' '+cy+')" data-r="'+r+'"');}
-if(idx===0){
- bg([[0,'#030711'],[.45,'#112737'],[1,'#02050d']]);glow(430,190,320,'#6397ce',.35);glow(15,1010,390,'#15425e',.55);
- linear('glass',[[0,'#bedffb',.22],[.4,'#5c92bd',.035],[1,'#b7dffa',.12]],'x1="0" y1="0" x2="1" y2="1"');
- for(var j=0;j<3;j++){body+=rect(42+j*11,280+j*28,396-j*22,640-j*56,'url(#glass)','rx="36" stroke="#b5deff" stroke-opacity=".25" transform="rotate('+(-8+j*8)+' 240 600)"');}
- body+=path('M0 110 L480 340 L480 395 L0 165 Z','#d9f4ff','opacity=".065"');
- body+=path('M0 1010 L480 785 L480 870 L0 1095 Z','#9cd4f3','opacity=".08"');
- splitTime(555,790,'#e4f5ff',218,'letter-spacing="-11"');
- body+=line(95,603,385,603,'#b7e8ff',1,'opacity=".65"')+line(213,621,267,621,'#d7f7ff',4,'stroke-linecap="round"');
-}else if(idx===1){
- bg([[0,'#060417'],[.52,'#170c2e'],[1,'#040912']]);glow(0,460,330,'#fb167b',.4);glow(470,770,350,'#13c6ff',.35);
- for(j=0;j<12;j++){var x=18+j*40;body+=line(240,1025,x,1200,'#3ebcfc',1,'opacity=".22"');}
- for(j=0;j<7;j++)body+=line(0,1040+j*j*4,480,1040+j*j*4,'#bd2cff',1,'opacity=".25"');
- for(j=0;j<8;j++){var y=120+j*95;body+=path('M0 '+y+' H55 L95 '+(y+40),'none','stroke="#f53ba8" stroke-width="2" opacity=".35"');body+=path('M480 '+(y+35)+' H425 L385 '+(y+75),'none','stroke="#29def4" stroke-width="2" opacity=".35"');}
- body+=path('M52 360 H395 L430 395 V815 H85 L50 780 Z','none','stroke="#bf48e4" stroke-width="11" opacity=".14"')+path('M52 360 H395 L430 395 V815 H85 L50 780 Z','none','stroke="#e55bbd" stroke-width="2" opacity=".8"');
- splitTime(565,785,'#e8fcff',205,'letter-spacing="-8" stroke="#8f8aff" stroke-width="1"');
- body+=line(135,613,345,613,'#54e6ff',4,'stroke-linecap="round"')+line(135,628,240,628,'#fb5aba',2,'stroke-linecap="round"');
-}else if(idx===2){
- bg([[0,'#080705'],[.42,'#2d2114'],[1,'#080705']]);glow(365,425,410,'#be7b2e',.24);stars(48,'#d8b477',0,1200,1.8);
- linear('metal',[[0,'#62421c'],[.28,'#f8dfaa'],[.5,'#95632a'],[.75,'#ffe7b5'],[1,'#6c471b']],'x1="0" y1="0" x2="1" y2="1"');
- radial('dialface',[[0,'#302314'],[.8,'#13110d'],[1,'#080706']]);
- for(j=0;j<5;j++){body+=rect(13+j*5,22+j*5,454-j*10,1156-j*10,'none','rx="4" stroke="url(#metal)" stroke-opacity="'+(.1+j*.04)+'"');}
- body+=circle(240,505,216,'url(#metal)');body+=circle(240,505,207,'#110e09');
- dial(505,198,'roman','#fff0ca','#e4bd79','url(#dialface)');
- sparkle(100,195,14,'#ffe9af');sparkle(386,805,12,'#ffe9af');
- digital(956,102,'#f6dfad','font-family="Georgia,serif" font-weight="normal" letter-spacing="-4"');
- body+=line(130,1010,350,1010,'url(#metal)',2);
-}else if(idx===3){
- bg([[0,'#06152b'],[.55,'#224a64'],[1,'#0a192f']]);glow(345,225,280,'#a8e6ff',.32);glow(80,660,290,'#628ec6',.24);
- body+=circle(350,220,85,'#d5edfb','opacity=".72"');body+=circle(368,204,78,'#21435c');
- body+=path('M0 820 L108 622 L160 710 L250 542 L352 704 L412 634 L480 787 V1200 H0 Z','#334f69');
- body+=path('M0 910 L120 740 L198 833 L320 670 L480 900 V1200 H0 Z','#132f47');
- body+=path('M0 1030 Q130 885 250 1010 T480 945 V1200 H0 Z','#091c31');
- stars(125,'#dff7ff',10,1170,2.5);
- for(j=0;j<7;j++){var a=20+j*72,b=1030+rnd()*120,h=65+rnd()*115;body+=path('M'+a+' '+(b-h)+' l'+(-h*.24)+' '+h+' h'+h*.48+' Z','#081625');}
- digital(540,119,'#f4fbff','letter-spacing="-6"');
- body+=line(130,589,350,589,'#d4f5ff',2,'opacity=".6"');
-}else if(idx===4){
- bg([[0,'#070b13'],[.5,'#111b2b'],[1,'#04070c']]);glow(240,590,355,'#367da0',.24);
- for(j=0;j<6;j++)body+=circle(240,600,156+j*11,'none','stroke="#648da9" stroke-opacity="'+(.12-j*.012)+'"');
- ring(600,198,'#98eaff','#243d52',10);
- for(j=0;j<60;j++)body+=tick(j%5===0?215:218,223,j*6,'#557b93',j%5===0?2:1);
- digital(633,110,'#e5faff','letter-spacing="-5"');
-}else if(idx===5){
- bg([[0,'#e6e0d4'],[1,'#c8c0b1']]);
- for(j=0;j<9;j++)body+=line(24+j*54,0,24+j*54,1200,'#4f504b',1,'opacity=".13"');
- for(j=0;j<15;j++)body+=line(0,40+j*80,480,40+j*80,'#4f504b',1,'opacity=".13"');
- body+=rect(24,46,432,1108,'none','stroke="#252b2a" stroke-width="2"')+rect(24,46,110,12,'#c44c2d');
- body+=rect(40,174,400,410,'#273033')+rect(40,612,400,410,'#bd4931');
- splitTime(467,905,'#f2eee2',300,'letter-spacing="-15"');
- body+=line(40,598,440,598,'#252b2a',2)+rect(40,1066,400,8,'#252b2a');
- for(j=0;j<12;j++)body+=rect(40+j*34,1094,2,32,'#252b2a');
-}else if(idx===6){
- bg([[0,'#29252b'],[.4,'#493a40'],[1,'#1d2028']]);
- radial('silk',[[0,'#d9bea6',.48],[.65,'#b08c79',.14],[1,'#171823',0]]);
- for(j=0;j<7;j++){body+=path('M-80 '+(j*178)+' C 120 '+(j*178-200)+' 350 '+(j*178+200)+' 560 '+(j*178-40)+' L560 '+(j*178+80)+' C320 '+(j*178+280)+' 100 '+(j*178-90)+' -80 '+(j*178+150)+' Z','url(#silk)');}
- glow(240,575,280,'#f4c7a5',.18);
- digital(640,119,'#fff0e0','font-family="Georgia,serif" font-weight="normal" letter-spacing="-4"');
- body+=line(195,690,285,690,'#e6c0a0',1);
-}else if(idx===7){
- bg([[0,'#050d17'],[.58,'#1d3d4a'],[1,'#07131c']]);glow(370,175,260,'#72bbdf',.28);glow(65,925,360,'#b2dbe1',.22);
- for(j=0;j<50;j++){var side=j%2?1:-1,x0=side===1?480:0,y0=20+rnd()*1160,ex=x0-side*(15+rnd()*65),ey=y0-55+rnd()*110;body+=line(x0,y0,ex,ey,'#d9f5ff',.7+rnd()*1.1,'opacity=".35"');body+=line(ex,ey,ex-side*15,ey-12,'#b5dfe9',1,'opacity=".28"');}
- stars(88,'#cbe9ef',0,1200,1.6);radial('frostface',[[0,'#213744'],[.72,'#102632'],[1,'#355764']]);dial(535,192,'minimal','#e9f7fa','#a7d9df','url(#frostface)');digital(935,92,'#e8f8fa','font-weight="normal" letter-spacing="2"');
-}else if(idx===8){
- bg([[0,'#080e24'],[.45,'#231a37'],[1,'#090b17']]);glow(240,1000,400,'#b07635',.25);glow(415,220,310,'#8a6ebd',.25);
- stars(115,'#f0d4a2',0,1200,2.2);for(j=0;j<12;j++)sparkle(f(25+rnd()*430),f(40+rnd()*280),f(3+rnd()*12),'#f8dba3');
- body+=path('M20 1070 Q240 850 460 1070','none','stroke="#ddbb87" stroke-width="1" opacity=".5"');body+=path('M0 1110 Q240 900 480 1110','none','stroke="#ddbb87" stroke-width="1" opacity=".3"');
- digital(540,116,'#fff1d6','letter-spacing="-6"');body+=line(104,587,376,587,'#e8c48c',2);
- countdown=true;body+=txt('days',240,865,118,'#f4d29b','font-family="Georgia,serif"','—');body+=txt('daylabel',240,922,25,'#f4e1c7','letter-spacing="1"','');
-}else{
- bg([[0,'#e9e6df'],[1,'#d3cec4']]);body+=rect(0,0,480,100,'#13191d')+rect(0,1100,480,100,'#13191d');
- body+=circle(393,200,115,'#e04c38');body+=path('M0 980 L480 720 V1100 H0 Z','#c5bdb0');
- splitTime(543,897,'#1a2227',320,'font-family="Georgia,serif" font-weight="normal" letter-spacing="-22"');
- body+=rect(43,588,394,4,'#1a2227')+rect(43,605,78,12,'#e04c38');
-}
-d.getElementById('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Часы"><defs>'+defs+'</defs>'+body+'</svg>';
-function set(id,value){var e=d.getElementById(id);if(e)e.textContent=value;}
-function attr(id,k,value){var e=d.getElementById(id);if(e)e.setAttribute(k,String(value));}
-var anchorUTC=null,anchorMono=null,syncing=false,lastAttempt=0,MAX_AGE=3600000,perf=w.performance;
-function mono(){return perf&&typeof perf.now==='function'?perf.now():null;}
-function blank(){set('time','--:--');set('hh','--');set('mm','--');set('days','—');set('daylabel','');attr('hands','visibility','hidden');if(hasRing){var p=d.getElementById('progress');attr('progress','stroke-dasharray','0 '+(2*Math.PI*Number(p.getAttribute('data-r'))));}}
-function draw(ms){var now=new w.Date(ms+zone*60000),h=now.getUTCHours(),m=now.getUTCMinutes(),s=now.getUTCSeconds();
- set('time',pad(h)+':'+pad(m));set('hh',pad(h));set('mm',pad(m));
- if(hasAnalog){attr('hands','visibility','visible');attr('hour','transform','rotate('+((h%12)*30+m*.5+s/120)+' '+cx+' '+cy+')');attr('minute','transform','rotate('+(m*6+s*.1)+' '+cx+' '+cy+')');attr('second','transform','rotate('+(s*6)+' '+cx+' '+cy+')');}
- if(hasRing){var r=Number(d.getElementById('progress').getAttribute('data-r')),len=2*Math.PI*r;attr('progress','stroke-dasharray',(len*s/60)+' '+len);}
- if(countdown){var target=w.Date.UTC(now.getUTCFullYear()+1,0,1),days=Math.ceil((target-now.getTime())/86400000),n=days%10,nn=days%100,word=(nn>=11&&nn<=14)?'ДНЕЙ':n===1?'ДЕНЬ':n>=2&&n<=4?'ДНЯ':'ДНЕЙ';set('days',String(days));set('daylabel',word+' ДО НОВОГО ГОДА');}
-}
-function render(){var tick=mono(),elapsed=anchorMono===null?null:tick-anchorMono;if(tick===null||anchorUTC===null||elapsed<0||elapsed>MAX_AGE){blank();return;}draw(anchorUTC+elapsed);}
-var providers=[
- {url:'https://time.exact-time.eu/api/v1/time',parse:function(j){return j.reference&&j.reference.synced===true?j.unixtime_ms:null;}},
- {url:'https://utctime.app/api/now',parse:function(j){return j.unix_ms;}}
-];
-function sync(){if(syncing||mono()===null)return;syncing=true;lastAttempt=mono();
- function request(n){if(n>=providers.length){syncing=false;render();return;}var p=providers[n],x,start=mono(),finished=false,timer;
- function finish(ok){if(finished)return;finished=true;w.clearTimeout(timer);if(!ok){try{if(x)x.abort();}catch(e){}request(n+1);return;}syncing=false;render();}
- try{x=new w.XMLHttpRequest();x.open('GET',p.url+'?nonce='+Math.floor(Math.random()*1e9),true);x.onreadystatechange=function(){if(x.readyState!==4||finished)return;try{var end=mono(),rtt=end-start,raw=p.parse(JSON.parse(x.responseText));if(x.status!==200||typeof raw!=='number'||!isFinite(raw)||raw<1704067200000||raw>4102444800000||rtt<0||rtt>4000){finish(false);return;}anchorUTC=raw+rtt/2;anchorMono=end;finish(true);}catch(e){finish(false);}};x.onerror=function(){finish(false);};timer=w.setTimeout(function(){finish(false);},4500);x.send(null);}catch(e){finish(false);}}
- request(0);
-}
-if(preview){draw(w.Date.UTC(2026,11,15,14,10,30));return;}
-var interval=900000+Math.floor(Math.random()*120000);render();sync();w.setInterval(function(){render();var tick=mono();if(tick!==null&&tick-lastAttempt>(anchorUTC===null?90000:interval))sync();},1000);
-})(window,document);</script></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GEOMETRY DCE — Winter Atmosphere</title>
+<style>html,body{width:100%;height:100%;margin:0;background:#07111c;overflow:hidden}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);overflow:hidden;background:#081727}.photo{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s linear;-webkit-transition:opacity 1.5s linear}.photo.shown{opacity:1}svg{position:absolute;left:0;top:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif}#dial{display:none}.analog #dial,.hybrid #dial{display:inline}.analog #digital{display:none}.digital #digital{transform:translateY(-246px)}.analog #countdown{transform:translateY(-56px)}text{font-variant-numeric:tabular-nums}#veil{opacity:.88}#stage[data-phase="day"] #veil{opacity:.77}#stage[data-phase="night"] #veil{opacity:.63}#stage[data-phase="dawn"] #veil,#stage[data-phase="dusk"] #veil{opacity:.82}</style></head><body><div id="stage" class="digital"><img class="photo" id="photo0" alt=""><img class="photo" id="photo1" alt=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1200" aria-label="Часы и обратный отсчёт до Нового года">
+<defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030b15" stop-opacity="0"/><stop offset=".16" stop-color="#030b15" stop-opacity=".18"/><stop offset=".34" stop-color="#030b15" stop-opacity=".72"/><stop offset=".65" stop-color="#030b15" stop-opacity=".85"/><stop offset=".86" stop-color="#030b15" stop-opacity=".69"/><stop offset="1" stop-color="#030b15" stop-opacity=".12"/></linearGradient><radialGradient id="glass"><stop offset="0" stop-color="#172c3c" stop-opacity=".64"/><stop offset="1" stop-color="#09131d" stop-opacity=".84"/></radialGradient></defs>
+<rect id="veil" width="480" height="1200" fill="url(#shade)"/>
+<g id="dial"><circle cx="240" cy="398" r="186" fill="url(#glass)" stroke="#d6ebf5" stroke-opacity=".8" stroke-width="2"/><circle cx="240" cy="398" r="177" fill="none" stroke="#fff" stroke-opacity=".24"/><g id="marks"></g><g id="hands" visibility="hidden"><line id="hour" x1="240" y1="410" x2="240" y2="309" stroke="#fff" stroke-width="12" stroke-linecap="round"/><line id="minute" x1="240" y1="414" x2="240" y2="268" stroke="#eaf6ff" stroke-width="7" stroke-linecap="round"/><line id="second" x1="240" y1="419" x2="240" y2="248" stroke="#f0c88e" stroke-width="3" stroke-linecap="round"/><circle cx="240" cy="398" r="9" fill="#f0c88e" stroke="#0a1824" stroke-width="2"/></g></g>
+<text id="digital" x="240" y="738" font-size="136" font-weight="700" letter-spacing="-5" text-anchor="middle" fill="#fff" stroke="#07131d" stroke-width=".6" paint-order="stroke">--:--</text>
+<g id="countdown"><path d="M138 814 H342" stroke="#f5d8ac" stroke-opacity=".86" stroke-width="2"/><text id="days" x="240" y="964" font-size="130" font-weight="700" text-anchor="middle" fill="#fff0d4">—</text><text id="daylabel" x="240" y="1018" font-size="25" font-weight="600" text-anchor="middle" fill="#fff" letter-spacing=".4"></text></g></svg></div><script>(function runtime(w,d,photos){
+ 'use strict';
+ function param(name){var q=w.location.search.slice(1).split('&'),i,p;for(i=0;i<q.length;i++){p=q[i].split('=');if(p[0]===name){try{return decodeURIComponent(p.slice(1).join('='));}catch(e){return '';}}}return '';}
+ function offset(v){var m=String(v||'6').replace(/^UTC/i,'').match(/^([+-]?)(\d{1,2})(?::?(\d{2}))?$/),n,z;if(!m)return 360;n=+(m[3]||0);z=(+m[2]*60+n)*(m[1]==='-'?-1:1);return n>59||z< -720||z>840?360:z;}
+ function pad(n){return n<10?'0'+n:String(n);}
+ function el(id){return d.getElementById(id);}
+ function text(id,s){el(id).textContent=s;}
+ function attr(id,k,v){el(id).setAttribute(k,String(v));}
+ function coord(k,lo,hi,fallback){var v=param(k),n=Number(v);return v!==''&&isFinite(n)&&n>=lo&&n<=hi?n:fallback;}
+ var zone=offset(param('tz')),lat=coord('lat',-90,90,zone===360?42.8746:null),lon=coord('lon',-180,180,zone===360?74.5698:null);
+ var mode=param('mode'),modes=['digital','analog','hybrid'],fixed=param('phase'),preview=param('preview')==='1';
+ if(modes.indexOf(mode)<0)mode=mode==='random'?modes[Math.floor(Math.random()*3)]:'digital';
+ var year=Number(param('year')||2027);if(!isFinite(year)||year%1!==0||year<2027||year>2100)year=2027;
+ var stage=el('stage'),lastPhase='',visiblePhoto=-1,token=0;
+ stage.className=mode;
+ function resize(){var a=w.innerWidth||480,b=w.innerHeight||1200,h=Math.min(b,a*2.5);stage.style.width=(h*.4)+'px';stage.style.height=h+'px';}
+ resize();if(w.addEventListener)w.addEventListener('resize',resize,false);
+ function solarPhase(utc,local){
+   var mins=local.getUTCHours()*60+local.getUTCMinutes();
+   if(lat===null||lon===null)return mins<360||mins>=1200?'night':mins<480?'dawn':mins<1020?'day':'dusk';
+   var rad=Math.PI/180,utcDate=new w.Date(utc),start=w.Date.UTC(utcDate.getUTCFullYear(),0,1),day=(utc-start)/86400000+1;
+   var gamma=2*Math.PI/365*(day-1+(utcDate.getUTCHours()-12)/24);
+   var eq=229.18*(.000075+.001868*Math.cos(gamma)-.032077*Math.sin(gamma)-.014615*Math.cos(2*gamma)-.040849*Math.sin(2*gamma));
+   var dec=.006918-.399912*Math.cos(gamma)+.070257*Math.sin(gamma)-.006758*Math.cos(2*gamma)+.000907*Math.sin(2*gamma)-.002697*Math.cos(3*gamma)+.00148*Math.sin(3*gamma);
+   var trueMin=((mins+eq+4*lon-zone)%1440+1440)%1440,ha=(trueMin/4-180)*rad;
+   var elevation=Math.asin(Math.sin(lat*rad)*Math.sin(dec)+Math.cos(lat*rad)*Math.cos(dec)*Math.cos(ha))/rad;
+   if(elevation< -6)return 'night';if(elevation>=12)return 'day';return trueMin<720?'dawn':'dusk';
+ }
+ function phaseFor(utc,local){return ['dawn','day','dusk','night'].indexOf(fixed)>=0?fixed:solarPhase(utc,local);}
+ function showPhase(p){
+   if(p===lastPhase)return;lastPhase=p;
+   var q,i;for(i=0;i<photos.length;i++)if(photos[i].phase===p)q=photos[i];if(!q)return;
+   var my=++token,next=visiblePhoto===0?1:0,img=el('photo'+next),previous=visiblePhoto;
+   stage.setAttribute('data-phase',p);stage.style.backgroundColor=q.fallback;
+   img.onload=function(){if(my!==token)return;img.className='photo shown';if(previous>=0)el('photo'+previous).className='photo';visiblePhoto=next;};
+   img.onerror=function(){if(my!==token)return;img.className='photo';if(previous>=0)el('photo'+previous).className='photo';visiblePhoto=-1;};
+   img.className='photo';img.src=q.image;
+ }
+ // All graphic objects are native SVG so no font downloads or canvas support are needed.
+ var dial='',cx=240,cy=398,r=166,i,a,x1,y1,x2,y2;
+ function n(v){return Math.round(v*100)/100;}
+ for(i=0;i<60;i++){a=(i*6-90)*Math.PI/180;x1=cx+Math.cos(a)*(r-(i%5===0?22:9));y1=cy+Math.sin(a)*(r-(i%5===0?22:9));x2=cx+Math.cos(a)*r;y2=cy+Math.sin(a)*r;dial+='<line x1="'+n(x1)+'" y1="'+n(y1)+'" x2="'+n(x2)+'" y2="'+n(y2)+'" stroke="#f3f7fa" stroke-opacity="'+(i%5===0?'.95':'.55')+'" stroke-width="'+(i%5===0?4:1.5)+'" stroke-linecap="round"/>';}
+ for(i=0;i<4;i++){a=(i*90-90)*Math.PI/180;dial+='<text x="'+n(cx+Math.cos(a)*125)+'" y="'+n(cy+Math.sin(a)*125+12)+'" font-size="35" font-weight="600" text-anchor="middle" fill="#fff">'+(i===0?12:i*3)+'</text>';}
+ el('marks').innerHTML=dial;
+ var anchorUTC=null,anchorMono=null,syncing=false,lastAttempt=0,MAX_AGE=3600000,perf=w.performance;
+ function mono(){return perf&&typeof perf.now==='function'?perf.now():null;}
+ function blank(){text('digital','--:--');text('days','—');text('daylabel','');attr('hands','visibility','hidden');}
+ function draw(utc){
+   var local=new w.Date(utc+zone*60000),h=local.getUTCHours(),m=local.getUTCMinutes(),s=local.getUTCSeconds(),phase=phaseFor(utc,local);
+   showPhase(phase);text('digital',pad(h)+':'+pad(m));attr('hands','visibility','visible');
+   attr('hour','transform','rotate('+((h%12)*30+m*.5+s/120)+' '+cx+' '+cy+')');
+   attr('minute','transform','rotate('+(m*6+s*.1)+' '+cx+' '+cy+')');attr('second','transform','rotate('+(s*6)+' '+cx+' '+cy+')');
+   var target=w.Date.UTC(year,0,1),remaining=target-local.getTime(),days=Math.ceil(remaining/86400000),t=days%10,tt=days%100;
+   if(remaining<=0){attr('countdown','visibility','hidden');return;}attr('countdown','visibility','visible');text('days',String(days));text('daylabel',((tt>=11&&tt<=14)?'ДНЕЙ':t===1?'ДЕНЬ':t>=2&&t<=4?'ДНЯ':'ДНЕЙ')+' ДО НОВОГО ГОДА');
+ }
+ function render(){var tick=mono(),elapsed=anchorMono===null?null:tick-anchorMono;if(tick===null||anchorUTC===null||elapsed<0||elapsed>MAX_AGE){blank();return;}draw(anchorUTC+elapsed);}
+ var providers=[
+  {url:'https://time.exact-time.eu/api/v1/time',parse:function(j){return j.reference&&j.reference.synced===true?j.unixtime_ms:null;}},
+  {url:'https://utctime.app/api/now',parse:function(j){return j.unix_ms;}}
+ ];
+ function sync(){if(syncing||mono()===null)return;syncing=true;lastAttempt=mono();
+  function request(i){if(i>=providers.length){syncing=false;render();return;}var p=providers[i],x,start=mono(),finished=false,timer;
+   function finish(ok){if(finished)return;finished=true;w.clearTimeout(timer);if(!ok){try{if(x)x.abort();}catch(e){}request(i+1);return;}syncing=false;render();}
+   try{x=new w.XMLHttpRequest();x.open('GET',p.url+'?nonce='+Math.floor(Math.random()*1e9),true);x.onreadystatechange=function(){if(x.readyState!==4||finished)return;try{var end=mono(),rtt=end-start,raw=p.parse(JSON.parse(x.responseText));if(x.status!==200||typeof raw!=='number'||!isFinite(raw)||raw<1704067200000||raw>4102444800000||rtt<0||rtt>4000){finish(false);return;}anchorUTC=raw+rtt/2;anchorMono=end;finish(true);}catch(e){finish(false);}};x.onerror=function(){finish(false);};timer=w.setTimeout(function(){finish(false);},4500);x.send(null);}catch(e){finish(false);}
+  }request(0);
+ }
+ if(preview){var hours={dawn:8,day:12,dusk:17,night:21};draw(w.Date.UTC(2026,11,15,hours[fixed]||12,10,30)-zone*60000);return;}
+ showPhase(['dawn','day','dusk','night'].indexOf(fixed)>=0?fixed:'night');
+ var interval=900000+Math.floor(Math.random()*120000);render();sync();w.setInterval(function(){render();var tick=mono();if(tick!==null&&tick-lastAttempt>(anchorUTC===null?90000:interval))sync();},1000);
+})(window,document,[{"phase":"dawn","name":"Рассвет","author":"Ivan Stepanov","page":"https://unsplash.com/photos/snow-covered-trees-at-sunrise-in-a-winter-landscape-ToNWYC-TWXk","image":"https://images.unsplash.com/photo-1772795051012-e2bc18e15406?auto=format&fit=crop&fm=jpg&w=720&h=1800&q=82","fallback":"#695565"},{"phase":"day","name":"День","author":"Rounak Ghosh","page":"https://unsplash.com/photos/snow-covered-mountains-and-forest-during-daytime-uOq37t5wIVg","image":"https://images.unsplash.com/photo-1523124259776-a58886111eb7?auto=format&fit=crop&fm=jpg&w=720&h=1800&q=82","fallback":"#b3cad5"},{"phase":"dusk","name":"Закат","author":"Max Böttinger","page":"https://unsplash.com/photos/winter-landscape-with-snow-covered-trees-at-sunset-sbVaOt_Wh54","image":"https://images.unsplash.com/photo-1771596703848-7646e094c19d?auto=format&fit=crop&fm=jpg&w=720&h=1800&q=82","fallback":"#554258"},{"phase":"night","name":"Ночь","author":"Master Unknown","page":"https://unsplash.com/photos/a-snow-covered-forest-under-a-night-sky-filled-with-stars-tAcA0skf7CQ","image":"https://images.unsplash.com/photo-1676348879583-fd7e0fd5514c?auto=format&fit=crop&fm=jpg&w=720&h=1800&q=82","fallback":"#081727"}]);</script></body></html>
