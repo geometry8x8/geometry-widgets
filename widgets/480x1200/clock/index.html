@@ -4,12 +4,12 @@
 <body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Часы">
 <defs><linearGradient id="background" x1="0" y1="0" x2="0" y2="1"><stop id="grad1" offset="0" stop-color="#102b4b"/><stop id="grad2" offset="1" stop-color="#08152a"/></linearGradient></defs>
 <rect id="bg" width="480" height="1200" fill="#08152a"/><rect width="480" height="1200" fill="url(#background)"/>
-<g text-anchor="middle" fill="#fff"><text id="heading" x="240" y="115" font-size="25" letter-spacing="3">МЕСТНОЕ ВРЕМЯ</text><text id="date" x="240" y="205" font-size="56" font-weight="bold">—</text><text id="weekday" x="240" y="254" font-size="25" letter-spacing="1">—</text></g>
-<g id="dial"></g><g id="hands"></g>
+<g id="decor"></g><g text-anchor="middle" fill="#fff"><text id="heading" x="240" y="115" font-size="25" letter-spacing="3">МЕСТНОЕ ВРЕМЯ</text><text id="date" x="240" y="205" font-size="56" font-weight="bold">—</text><text id="weekday" x="240" y="254" font-size="25" letter-spacing="1">—</text></g>
+<g id="dial"></g><g id="hands" visibility="hidden"></g>
 <text id="digital" x="240" y="938" text-anchor="middle" font-size="112" font-weight="bold" fill="#fff">--:--</text>
 <path id="accentLine" d="M156 1002 H324" stroke="#72f5df" stroke-width="3" stroke-linecap="round"/>
 <text id="zone" x="240" y="1082" text-anchor="middle" font-size="30" letter-spacing="2" fill="#8bcbe5">UTC+06:00</text>
-</svg><script>(function clockRuntime(w,d){
+<text id="syncStatus" x="240" y="1142" font-size="20" text-anchor="middle" fill="#b8c8db">Синхронизация…</text></svg><script>(function clockRuntime(w,d){
   'use strict';
   var NS='http://www.w3.org/2000/svg', cx=240, cy=530;
   var themes=[
@@ -19,11 +19,18 @@
     {id:'crystal',bg:'#0a131b',shade:'#253846',ink:'#f2f8ff',accent:'#9cd4ff',muted:'#9eaebd',face:'#15232e',type:3},
     {id:'sunrise',bg:'#170a13',shade:'#492019',ink:'#fff0d9',accent:'#ffc05c',muted:'#ff9271',face:'#24111b',type:4}
   ];
+  var holiday=[
+    {id:'frost',bg:'#071d36',shade:'#19466b',ink:'#f0fcff',accent:'#b9f1ff',muted:'#95cde3',face:'#0d304b',type:0,holiday:1},
+    {id:'fir',bg:'#061b13',shade:'#174b30',ink:'#fff5d8',accent:'#eec768',muted:'#a9d9b6',face:'#102c20',type:2,holiday:2},
+    {id:'midnight',bg:'#100c28',shade:'#32215c',ink:'#fff6da',accent:'#ffd36e',muted:'#c3b1ff',face:'#1a133c',type:1,holiday:3},
+    {id:'candy',bg:'#370a17',shade:'#85243a',ink:'#fff7ee',accent:'#f8d5bd',muted:'#ffb8ba',face:'#4d1221',type:4,holiday:4},
+    {id:'ornament',bg:'#15201f',shade:'#34433d',ink:'#fff3cb',accent:'#e9bd70',muted:'#b8d9cd',face:'#202d28',type:3,holiday:5}
+  ];
   function param(name){var p=(w.location.search||'').slice(1).split('&'),i,s;for(i=0;i<p.length;i++){s=p[i].split('=');if(s[0]===name){try{return decodeURIComponent(s.slice(1).join('='));}catch(e){return '';}}}return '';}
   function pad(n){return n<10?'0'+n:String(n);}
   function offset(v){var m=String(v||'6').replace(/^\s+|\s+$/g,'').replace(/^UTC/i,'').match(/^([+-]?)(\d{1,2})(?::?(\d{2}))?$/),h,n,total;if(!m)return 360;h=+m[2];n=+(m[3]||0);if(h>14||n>59||(h===14&&n!==0))return 360;total=(h*60+n)*(m[1]==='-'?-1:1);if(total< -720)return 360;return total;}
   function label(n){return 'UTC'+(n<0?'-':'+')+pad(Math.floor(Math.abs(n)/60))+':'+pad(Math.abs(n)%60);}
-  function choose(v){var i;for(i=0;i<themes.length;i++)if(themes[i].id===v||String(i+1)===v)return themes[i];return themes[Math.floor(Math.random()*themes.length)];}
+  function choose(v){var i,pool=param('collection')==='newyear'?holiday:themes,all=themes.concat(holiday);for(i=0;i<all.length;i++)if(all[i].id===v)return all[i];for(i=0;i<pool.length;i++)if(String(i+1)===v)return pool[i];return pool[Math.floor(Math.random()*pool.length)];}
   var zone=offset(param('tz')),t=choose(param('style').toLowerCase()),g=d.getElementById('dial');
   function el(tag,attrs,parent,txt){var e=d.createElementNS(NS,tag),k;for(k in attrs)if(Object.prototype.hasOwnProperty.call(attrs,k))e.setAttribute(k,String(attrs[k]));if(txt!==undefined)e.textContent=txt;(parent||g).appendChild(e);return e;}
   function circle(r,fill,stroke,sw,extra){var a={cx:cx,cy:cy,r:r,fill:fill,stroke:stroke||'none','stroke-width':sw||0},k;for(k in (extra||{}))a[k]=extra[k];return el('circle',a);}
@@ -38,6 +45,20 @@
   for(i=0;i<texts.length;i++)attr(texts[i],'fill',i===0||i===3?t.muted:t.ink);
   attr('accentLine','stroke',t.accent);
   content('zone',label(zone));
+  if(t.holiday){
+    var decor=d.getElementById('decor');
+    content('heading','С НОВЫМ ГОДОМ!');
+    function star(x,y,r,c){var p=[],j,a,k;for(j=0;j<10;j++){a=(j*36-90)*Math.PI/180;k=j%2?r*.42:r;p.push((x+Math.cos(a)*k)+','+(y+Math.sin(a)*k));}el('polygon',{points:p.join(' '),fill:c},decor);}
+    function snow(x,y,r){var j,a,b;for(j=0;j<6;j++){a=j*Math.PI/3;el('line',{x1:x,y1:y,x2:x+r*Math.cos(a),y2:y+r*Math.sin(a),stroke:t.accent,'stroke-width':2,'stroke-linecap':'round',opacity:.8},decor);for(b=-1;b<=1;b+=2)el('line',{x1:x+r*.65*Math.cos(a),y1:y+r*.65*Math.sin(a),x2:x+r*.65*Math.cos(a)+r*.3*Math.cos(a+b*2.35),y2:y+r*.65*Math.sin(a)+r*.3*Math.sin(a+b*2.35),stroke:t.accent,'stroke-width':2},decor);}}
+    function tree(x,y,s){el('path',{d:'M '+x+' '+y+' l '+(-s*.38)+' '+s*.48+' h '+s*.18+' l '+(-s*.33)+' '+s*.43+' h '+s*1.06+' l '+(-s*.33)+' '+(-s*.43)+' h '+s*.18+' Z',fill:'#307d50',stroke:'#7db893','stroke-width':1},decor);star(x,y-4,8,t.accent);}
+    function ball(x,y,r,c){el('line',{x1:x,y1:0,x2:x,y2:y-r,stroke:t.accent,'stroke-width':2,opacity:.65},decor);el('rect',{x:x-5,y:y-r-6,width:10,height:8,fill:t.accent},decor);el('circle',{cx:x,cy:y,r:r,fill:c,stroke:t.accent,'stroke-width':2},decor);el('path',{d:'M '+(x-r*.7)+' '+y+' Q '+x+' '+(y+r*.75)+' '+(x+r*.7)+' '+y,stroke:t.ink,'stroke-width':2,fill:'none',opacity:.8},decor);}
+    function firework(x,y,r){for(var j=0;j<12;j++){var a=j*Math.PI/6;el('line',{x1:x+r*.25*Math.cos(a),y1:y+r*.25*Math.sin(a),x2:x+r*Math.cos(a),y2:y+r*Math.sin(a),stroke:j%2?t.muted:t.accent,'stroke-width':3,'stroke-linecap':'round'},decor);}star(x,y,7,t.accent);}
+    if(t.holiday===1){snow(43,52,22);snow(430,59,27);snow(48,795,29);snow(429,799,24);snow(66,1040,14);snow(414,1036,18);}
+    if(t.holiday===2){tree(53,21,60);tree(427,16,64);tree(53,766,70);tree(427,766,70);star(240,45,18,t.accent);}
+    if(t.holiday===3){firework(62,54,38);firework(420,52,35);firework(45,804,32);firework(435,801,32);star(240,47,14,t.accent);}
+    if(t.holiday===4){for(i=0;i<10;i++){el('path',{d:'M '+(i*54-28)+' 0 l 38 52',stroke:i%2?t.accent:'#d94458','stroke-width':16},decor);el('path',{d:'M '+(i*54-28)+' 1170 l 38 30',stroke:i%2?t.accent:'#d94458','stroke-width':16},decor);}snow(44,795,22);snow(436,795,22);star(240,48,15,t.accent);}
+    if(t.holiday===5){ball(47,46,24,'#b14440');ball(433,52,26,'#487d6a');ball(240,39,16,'#bb9146');star(48,800,27,t.accent);star(432,800,27,t.accent);}
+  }
   // Five geometry systems, not merely a common palette.
   circle(213,'none',t.muted,1,{'opacity':.18});
   circle(200,t.face,t.accent,t.type===2?5:2);
@@ -78,8 +99,18 @@
   el('circle',{cx:cx,cy:cy,r:10,fill:t.accent,stroke:t.face,'stroke-width':3},hands);
   var days=['ВОСКРЕСЕНЬЕ','ПОНЕДЕЛЬНИК','ВТОРНИК','СРЕДА','ЧЕТВЕРГ','ПЯТНИЦА','СУББОТА'];
   var months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  // UTC is anchored only to a validated HTTPS response and a monotonic elapsed timer.
+  var anchorUTC=null,anchorMono=null,source='',syncing=false,lastAttempt=0,MAX_AGE=3600000;
+  var perf=w.performance;
+  function mono(){return perf&&typeof perf.now==='function'?perf.now():null;}
+  function status(s){content('syncStatus',s);}
+  function unavailable(s){attr('hands','visibility','hidden');content('digital','--:--');content('date','—');content('weekday','—');status(s);}
   function render(){
-    var now=new w.Date(new w.Date().getTime()+zone*60000),h=now.getUTCHours(),m=now.getUTCMinutes(),s=now.getUTCSeconds();
+    var tick=mono(),elapsed=anchorMono===null?null:tick-anchorMono;
+    if(tick===null||anchorUTC===null||elapsed<0||elapsed>MAX_AGE){unavailable(tick===null?'Таймер не поддерживается':syncing?'Синхронизация…':'Нет точного времени');return;}
+    attr('hands','visibility','visible');
+    status(elapsed>1800000?'Время без связи':source);
+    var now=new w.Date(anchorUTC+elapsed+zone*60000),h=now.getUTCHours(),m=now.getUTCMinutes(),s=now.getUTCSeconds();
     attr('hour','transform','rotate('+((h%12)*30+m*.5+s/120)+' '+cx+' '+cy+')');
     attr('minute','transform','rotate('+(m*6+s*.1)+' '+cx+' '+cy+')');
     attr('second','transform','rotate('+(s*6)+' '+cx+' '+cy+')');
@@ -87,5 +118,38 @@
     content('date',now.getUTCDate()+' '+months[now.getUTCMonth()]);
     content('weekday',days[now.getUTCDay()]);
   }
-  render();w.setInterval(render,1000);
+  var providers=[
+    {url:'https://time.exact-time.eu/api/v1/time',name:'UTC · Exact Time EU',parse:function(j){return j.reference&&j.reference.synced===true?j.unixtime_ms:null;}},
+    {url:'https://utctime.app/api/now',name:'UTC · UTCTime',parse:function(j){return j.unix_ms;}}
+  ];
+  function sync(){
+    if(syncing||mono()===null)return;
+    syncing=true;lastAttempt=mono();
+    function request(n){
+      if(n>=providers.length){syncing=false;render();return;}
+      var p=providers[n],x,start=mono(),finished=false,timer;
+      function finish(ok){
+        if(finished)return;finished=true;w.clearTimeout(timer);
+        if(!ok){try{if(x)x.abort();}catch(e){}request(n+1);return;}
+        syncing=false;render();
+      }
+      try{
+        x=new w.XMLHttpRequest();x.open('GET',p.url+'?nonce='+Math.floor(Math.random()*1e9),true);
+        x.onreadystatechange=function(){
+          if(x.readyState!==4||finished)return;
+          try{
+            var end=mono(),rtt=end-start,raw=p.parse(JSON.parse(x.responseText));
+            if(x.status!==200||typeof raw!=='number'||!isFinite(raw)||raw<1704067200000||raw>4102444800000||rtt<0||rtt>4000){finish(false);return;}
+            anchorUTC=raw+rtt/2;anchorMono=end;source=p.name;finish(true);
+          }catch(e){finish(false);}
+        };
+        x.onerror=function(){finish(false);};
+        timer=w.setTimeout(function(){finish(false);},4500);x.send(null);
+      }catch(e){finish(false);}
+    }
+    request(0);
+  }
+  var syncInterval=900000+Math.floor(Math.random()*120000);
+  render();sync();
+  w.setInterval(function(){render();var tick=mono();if(tick!==null&&tick-lastAttempt>(anchorUTC===null?90000:syncInterval))sync();},1000);
 })(window,document);</script></body></html>
