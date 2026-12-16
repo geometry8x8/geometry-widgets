@@ -4,6 +4,204 @@
   "status": "review",
   "entries": [
     {
+      "id": "winter-01",
+      "season": "winter",
+      "title": "Ala-Archa in winter.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ala-Archa_in_winter.jpg",
+      "label": "Ала-Арча зимой",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/winter-01.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:Ala-Archa_in_winter.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ala-Archa_in_winter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "2998ded4d82cac3bc23597f7baa3f6de2821f0c8",
+      "author": "Nuraikaaah",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "58072127e9be9f7c3e135978ba5365a5568624521fe74b03c67d117980661b65",
+      "bytes": 145122,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
+      "id": "winter-02",
+      "season": "winter",
+      "title": "Winter in Ala Archa National Park.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Winter_in_Ala_Archa_National_Park.jpg",
+      "label": "Зимний горный пейзаж",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/winter-02.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:Winter_in_Ala_Archa_National_Park.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/8/82/Winter_in_Ala_Archa_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "2547c56c1db618a4b5ee5acc3a8e9001a7d42837",
+      "author": "Vilya Shoni",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "9215946efd8127ebef140c7c6b19220c5c894d56c12d61b3337324663fb13439",
+      "bytes": 83384,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
+      "id": "spring-01",
+      "season": "spring",
+      "title": "Бишкек, тюльпаны у филармонии 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C_%D1%82%D1%8E%D0%BB%D1%8C%D0%BF%D0%B0%D0%BD%D1%8B_%D1%83_%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8_01.jpg",
+      "label": "Весенние тюльпаны Бишкека",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/spring-01.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA,_%D1%82%D1%8E%D0%BB%D1%8C%D0%BF%D0%B0%D0%BD%D1%8B_%D1%83_%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8_01.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C_%D1%82%D1%8E%D0%BB%D1%8C%D0%BF%D0%B0%D0%BD%D1%8B_%D1%83_%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "01389ff14db0a69d4d17dcc0daa0f0d70c359513",
+      "author": "Екатерина Борисова",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "75518a5ec8dbf6073b3dd91cf511e023c7be2c5e86312a8ecd97ef1c976fde77",
+      "bytes": 95790,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
+      "id": "spring-02",
+      "season": "spring",
+      "title": "Spring blooms.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Spring_blooms.jpg",
+      "label": "Цветение абрикоса (география требует подтверждения)",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "required",
+      "path": "assets/backgrounds/kgz/imported/spring-02.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:Spring_blooms.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/7/73/Spring_blooms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "984089e8e8ed66b208c7016bba1173a430a05bea",
+      "author": "IMariyal",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "a0c99d091e145c0dc12c3c7ddde6ebeb75cbf9db6efbd1cf99baabf9d5b3a413",
+      "bytes": 19726,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
+      "id": "summer-01",
+      "season": "summer",
+      "title": "Song-Kul, Kyrgyzstan (43670021735).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Song-Kul%2C_Kyrgyzstan_(43670021735).jpg",
+      "label": "Сон-Куль, юрточный лагерь",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/summer-01.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:Song-Kul,_Kyrgyzstan_(43670021735).jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/5/56/Song-Kul%2C_Kyrgyzstan_%2843670021735%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "cb954ea690e92025db92570781ba75186ac6bb6b",
+      "author": "Ninara from Helsinki, Finland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "Song-Kul, Kyrgyzstan",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "f2c502423b209df9acb60e893b2936849e8118960ecb8ab4dbcb0467bd873685",
+      "bytes": 93690,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
+      "id": "summer-02",
+      "season": "summer",
+      "title": "Ыссык кол.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%AB%D1%81%D1%81%D1%8B%D0%BA_%D0%BA%D0%BE%D0%BB.jpg",
+      "label": "Иссык-Куль",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/summer-02.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:%D0%AB%D1%81%D1%81%D1%8B%D0%BA_%D0%BA%D0%BE%D0%BB.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/5/53/%D0%AB%D1%81%D1%81%D1%8B%D0%BA_%D0%BA%D0%BE%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "f0347d5fae56ccce54976fb1089cc0eb29873cc8",
+      "author": "Elaman.toktoshev",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "a3c8f7a1a89b8cc47a273a2e14d4351b1c0d1b2a3b60396f0cb70972eb08af4b",
+      "bytes": 117094,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
       "id": "autumn-01",
       "season": "autumn",
       "title": "Autumn in Ala Archa National Park, Chuy region, Kyrgyzstan.jpg",
@@ -35,36 +233,40 @@
       "actualPhaseVerified": false,
       "depthMap": null,
       "foregroundMask": null
-    }
-  ],
-  "failures": [
-    {
-      "id": "winter-01",
-      "error": "unexpected source host"
-    },
-    {
-      "id": "winter-02",
-      "error": "unexpected source host"
-    },
-    {
-      "id": "spring-01",
-      "error": "unexpected source host"
-    },
-    {
-      "id": "spring-02",
-      "error": "unexpected source host"
-    },
-    {
-      "id": "summer-01",
-      "error": "unexpected source host"
-    },
-    {
-      "id": "summer-02",
-      "error": "unexpected source host"
     },
     {
       "id": "autumn-02",
-      "error": "license/author not on allowlist: CC0"
+      "season": "autumn",
+      "title": "Ак-Талаа районундагы күз.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BA-%D0%A2%D0%B0%D0%BB%D0%B0%D0%B0_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D2%AF%D0%B7.jpg",
+      "label": "Осень в Ак-Талинском районе",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/autumn-02.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BA-%D0%A2%D0%B0%D0%BB%D0%B0%D0%B0_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D2%AF%D0%B7.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/d/d9/%D0%90%D0%BA-%D0%A2%D0%B0%D0%BB%D0%B0%D0%B0_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D2%AF%D0%B7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "b4076e51df798ea979bc581bb3a44d0d3cf2e8f4",
+      "author": "Artelow",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "8d51b0159ca97a82bf783026a51749dd83a5c8aa969aed0ad3806d186118378d",
+      "bytes": 66146,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
     }
-  ]
+  ],
+  "failures": []
 }
