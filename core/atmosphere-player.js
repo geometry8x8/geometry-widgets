@@ -19,7 +19,7 @@
   if(!near||best>10800000||!isFinite(near.temp)){scene.weather="unknown";scene.wind=null;scene.precip=null;visible("weather",false);visible("forecast",false);visible("source",false);return;}
   scene.weather=classify(near.symbol);scene.wind=near.wind;scene.precip=near.precip;visible("weather",true);txt("temp",temp(near.temp));txt("condition",locale.weather[scene.weather]||"");if(preview||cfg.assetsApproved){visible("icon",true);img("icon",icon(scene.weather,scene.light));}else visible("icon",false);
   var days=[],localDay=R.iso(l);for(var i=1;i<=2;i++){var q=new Date(Date.UTC(l.year,l.month-1,l.day+i));days.push(q.toISOString().slice(0,10));}
-  days.forEach(function(day,i){txt("f"+(i+1)+"label",day.slice(8)+"."+day.slice(5,7));});
+  days.forEach(function(day,i){txt("f"+(i+1)+"label",Number(day.slice(8))+" "+locale.monthsShort[Number(day.slice(5,7))-1]);});
   var out=days.map(function(day){var list=rows.filter(function(r){return R.iso(R.local(r.time,geo.tz,cfg.timezoneOffsets))===day&&isFinite(r.temp);});if(list.length<3)return null;var v=list.map(function(r){return r.temp;});return {lo:Math.min.apply(null,v),hi:Math.max.apply(null,v),symbol:classify(list[Math.floor(list.length/2)].symbol)};});
   visible("forecast",!!out[0]&&!!out[1]);if(out[0]&&out[1])out.forEach(function(o,i){txt("f"+(i+1),temp(o.hi)+" / "+temp(o.lo));visible("f"+(i+1)+"icon",preview||cfg.assetsApproved);if(preview||cfg.assetsApproved)img("f"+(i+1)+"icon",icon(o.symbol,"day"));});
   visible("source",!preview);txt("source",locale.forecastSource);
