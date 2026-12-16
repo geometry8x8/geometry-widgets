@@ -25,6 +25,7 @@
   // Soft noise sprites, generated once; no per-frame blur or shader required.
   for(i=0;i<4;i++){var c=make(224,96),g=c.getContext("2d");for(var j=0;j<33;j++){var x=range(25,200),y=range(19,77),r=range(16,40),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(201,222,241,.13)");gr.addColorStop(.48,"rgba(201,222,241,.055)");gr.addColorStop(1,"rgba(201,222,241,0)");g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);}mist.push(c);}
   for(i=0;i<4;i++){var dc=make(224,96),dg=dc.getContext("2d");dg.drawImage(mist[i],0,0);dg.globalCompositeOperation="source-in";dg.fillStyle="#c8a77c";dg.fillRect(0,0,224,96);dustMist.push(dc);}
+  var volume=cfg.volume&&cfg.volume.enabled&&w.DCEVolume?w.DCEVolume.create(W,H,cfg.volume.scale,w.DCEDepth):null;
   function visibility(state,x,y,z){return w.DCEDepth&&state.depth?w.DCEDepth.visibility(state.depth,x,y,z):1;}
   function project(p){var k=F/(F+p.z);return {x:W/2+p.x*k,y:H/2+p.y*k,k:k};}
   function spawn(p,initial){p.z=range(20,1100);var k=F/(F+p.z);p.x=range(-W*.62/k,W*.62/k);p.y=initial?range(-H*.59/k,H*.59/k):(-H*.60/k);p.v=range(35,100);p.r=range(3,10);p.spin=range(-1.5,1.5);p.angle=range(0,6.28);p.phase=range(0,6.28);p.shape=Math.floor(rnd()*4);p.alpha=range(.32,.9);}
@@ -37,10 +38,17 @@
   function atmospheric(state,t){
    var a=state.atmosphere||{},kind=state.weather,night=state.light==="night",dust=/dust|sandstorm/.test(kind),fog=kind==="fog"||a.fog>10||dust,cloud=typeof a.cloud==="number"?a.cloud:(/cloud|rain|thunder|sleet|snow/.test(kind)?75:0),overcast=cloud>45||a.thunder,n=profile.layers;
    if(night&&(kind==="clear"||kind==="fair")&&cloud<40){for(var j=0;j<stars.length;j++){var s=stars[j],vis=visibility(state,s.x,s.y,1900);if(vis<=0)continue;ctx.globalAlpha=(.3+.35*(.5+.5*Math.sin(t*.67+s.p)))*vis;ctx.fillStyle="#e2f0ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill();}}
-   if(fog||cloud>0){for(j=0;j<n;j++){var near=j/(n-1),width=530+near*300,yy=(fog?H*.43:H*.10)+near*(fog?H*.31:H*.27),xx=(W-width)*.5+Math.sin(t*(.035+near*.03)+j*2.1)*(30+near*50),layer=a.cloudLayers&&a.cloudLayers[Math.min(2,Math.floor(near*3))],density=fog?clamp((a.fog||65)/100,.08,1):typeof layer==="number"?layer/100:cloud/100;ctx.globalAlpha=(fog?.36:.16)*density*(1+near*.45)*(night?.72:1);ctx.drawImage((dust?dustMist:mist)[j%4],xx,yy,width,(fog?190:135)+near*110);}}if(a.thunder){ctx.globalAlpha=.16;ctx.fillStyle="#101c35";ctx.fillRect(0,0,W,H*.68);ctx.globalAlpha=1;}
-   if(!night&&!fog&&!overcast&&state.light!=="day"){
-    var sx=state.light==="dawn"?W*.18:W*.82,sy=H*.25,gl=ctx.createRadialGradient(sx,sy,4,sx,sy,W*.85);gl.addColorStop(0,"rgba(255,203,133,.14)");gl.addColorStop(.35,"rgba(255,184,122,.065)");gl.addColorStop(1,"rgba(255,184,122,0)");ctx.globalAlpha=1;ctx.fillStyle=gl;ctx.fillRect(0,0,W,H*.75);
-    ctx.globalAlpha=.055;ctx.fillStyle="#ffd6a0";for(j=0;j<Math.min(4,n);j++){ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-110+j*125,H*.77);ctx.lineTo(sx-63+j*125,H*.77);ctx.closePath();ctx.fill();}
+   var light=state.lighting||{},settings=cfg.volume||{},cloudDepths=settings.cloudDepths||[1600,1050,620],fogDepths=settings.fogDepths||[850,490,240,100];
+   function layer(tex,x,y,wi,he,alpha,z){if(volume)volume.draw(ctx,tex,x,y,wi,he,alpha,state.depth,z);else{ctx.globalAlpha=alpha;ctx.drawImage(tex,x,y,wi,he);ctx.globalAlpha=1;}}
+   // Render high, middle, low clouds first; near fog last. No full-resolution pixel reads per frame.
+   var cn=cloud>0?Math.min(n,3):0,fn=fog?Math.min(4,Math.max(1,n-cn)):0;
+   for(j=0;j<cn;j++){var ix=cn===1?1:Math.round(j*2/(cn-1)),near=ix/2,width=510+near*280,yy=H*(.06+near*.25),xx=(W-width)*.5+Math.sin(t*(.025+near*.024)+j*2.1)*(24+near*58),fraction=a.cloudLayers&&a.cloudLayers[2-ix],density=typeof fraction==="number"?fraction/100:cloud/100;
+    layer(mist[j%4],xx,yy,width,135+near*115,.24*density*(night?.75:1),cloudDepths[ix]);}
+   for(j=0;j<fn;j++){var index=fn===1?2:Math.round(j*3/(fn-1)),fnear=index/3,fw=560+fnear*300,fy=H*(.37+fnear*.35),fx=(W-fw)*.5+Math.sin(t*(.032+fnear*.033)+j*1.7)*(35+fnear*65),fd=typeof a.fog==="number"?a.fog/100:.65;
+    layer((dust?dustMist:mist)[j%4],fx,fy,fw,190+fnear*110,.44*clamp(fd,0,1)*(night?.82:1),fogDepths[index]);}
+   if(a.thunder){ctx.globalAlpha=.12;ctx.fillStyle="#101c35";ctx.fillRect(0,0,W,H*.68);ctx.globalAlpha=1;}
+   if(!night&&!fog&&!overcast&&(light.glow||0)>.005){
+    var sx=W*(light.x===undefined?.5:light.x),sy=H*(light.y===undefined?.25:light.y),gl=ctx.createRadialGradient(sx,sy,4,sx,sy,W*.85);gl.addColorStop(0,"rgba(255,220,170,"+light.glow+")");gl.addColorStop(.35,"rgba(255,192,130,"+(light.glow*.45)+")");gl.addColorStop(1,"rgba(255,184,122,0)");ctx.globalAlpha=1;ctx.fillStyle=gl;ctx.fillRect(0,0,W,H*.75);
    }ctx.globalAlpha=1;
   }
   function precipitation(state,dt,t){
@@ -58,7 +66,7 @@
     var vis=visibility(state,q.x,q.y,p.z);if(vis<=0)continue;var size=(p.r+2)*q.k*sizeFactor,alpha=p.alpha*(.4+.6*q.k)*vis;ctx.globalAlpha=alpha;
     if(isRain){
      var length=(kind==="drizzle"?10+p.v*.17:19+p.v*.42)*q.k*sizeFactor,dx=vx/fall*length;
-     ctx.strokeStyle=kind==="freezingrain"?"#def7ff":state.light==="night"?"#c5d9f5":"#e2efff";
+     ctx.strokeStyle=kind==="freezingrain"?"#def7ff":(state.lighting&&state.lighting.particleTint||"#e2efff");
      ctx.lineWidth=Math.max(.5,(kind==="drizzle"?.85:1.8)*q.k*sizeFactor);ctx.lineCap="round";ctx.beginPath();ctx.moveTo(q.x-dx,q.y-length);ctx.lineTo(q.x,q.y);ctx.stroke();
     }else if(hail||grain||dust){
      var radius=Math.max(.6,size*(hail?.54:grain?.32:.28));ctx.fillStyle=dust?"#d3b287":hail?"#e3f0fc":"#edf7ff";ctx.beginPath();ctx.arc(q.x,q.y,radius,0,6.28);ctx.fill();

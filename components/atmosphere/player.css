@@ -6,3 +6,6 @@
 .weather>div{min-width:0;max-width:254px}.condition{font-size:26px;line-height:1.13;overflow-wrap:break-word}.weather img{flex:none;width:135px;height:128px}
 
 .asset-credit{position:absolute;left:24px;bottom:12px;font-size:11px;max-width:200px;color:#d0dce5;line-height:1.1}#main[data-exact-light=yes] .landscape{filter:none}#main[data-library-scene=yes] .landscape{transition:opacity .4s}#main[data-library-scene=yes][data-countdown=yes] .landscape{transform:translateY(-90px) scale(1.02)}
+
+/* Continuous solar/weather grade, never applied to brand or text. */
+#main[data-graded=yes] .landscape,#main[data-graded=yes][data-exact-light=yes] .landscape{filter:var(--scene-grade,none)}

@@ -1,5 +1,5 @@
 (function player(w,d){
- "use strict";var base="../../../",release="0.4.2-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,weatherBusy=false,lastWeather=-Infinity,random=Math.random();
+ "use strict";var base="../../../",release="0.4.3-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,weatherBusy=false,lastWeather=-Infinity,random=Math.random();
  (w.location.search||"").slice(1).split("&").forEach(function(p){var a=p.split("=");try{params[decodeURIComponent(a[0])]=decodeURIComponent(a.slice(1).join("="));}catch(e){}});
  preview=params.preview==="1";
  function request(path,done){var x=new XMLHttpRequest(),ended=false,timer;function finish(v){if(ended)return;ended=true;clearTimeout(timer);done(v);}try{x.open("GET",path.indexOf(base)===0?path+(path.indexOf("?")<0?"?":"&")+"v="+release:path,true);x.onreadystatechange=function(){if(x.readyState===4){var data=null;try{if(x.status===200)data=JSON.parse(x.responseText);}catch(e){}finish(data);}};x.onerror=function(){finish(null);};timer=setTimeout(function(){finish(null);try{x.abort();}catch(e){}},5000);x.send();}catch(e){finish(null);}}
@@ -28,6 +28,7 @@
    if(selected)v=selected.path;
    else if(preview||cfg.assetsApproved)v=items[Math.floor(random*items.length)];
   }
+  scene.pinned=!!pinned;scene.exactLight=!!(selected&&selected.actualPhase);
   if(!v){$("bg").className="landscape";lastBg="";depthKey="";scene.depth=null;visible("assetCredit",false);return;}
   $("main").setAttribute("data-library-scene",selected?"yes":"no");
   $("main").setAttribute("data-exact-light",selected&&selected.actualPhase?"yes":"no");
@@ -55,12 +56,13 @@
  }
  function render(ms){lastTime=ms;if(ms===null){scene.effect="";scene.weather="unknown";digital("--:--");txt("date","");visible("count",false);visible("weather",false);visible("forecast",false);visible("source",false);return;}
   var l;try{l=R.local(ms,geo.tz,cfg.timezoneOffsets);}catch(e){digital("--:--");return;}
-  scene.light=R.solar(ms,geo.lat,geo.lon);if(preview&&["dawn","day","sunset","night"].indexOf(params.light)>=0)scene.light=params.light;
+  scene.solar=R.solarPosition(ms,geo.lat,geo.lon);var override=preview&&["dawn","day","sunset","night"].indexOf(params.light)>=0;scene.light=override?params.light:scene.solar.phase;
   var event=R.active(events,l,geo.region),season=R.season(l,geo.lat),key=event&&event.phase.scene||season;scene.effect=event&&event.phase.effect||"";$("main").setAttribute("data-scene",key);$("main").setAttribute("data-countdown",event&&event.phase.countdown?"yes":"no");bg(key);
   digital(R.pad(l.hour)+":"+R.pad(l.minute));txt("date",l.day+" "+locale.months[l.month-1]);
   var countdown=event&&event.phase.countdown,mins=countdown?R.target(ms,l,geo.tz,cfg.timezoneOffsets,countdown.target):null;visible("count",mins!==null);if(mins!==null){txt("countLabel",locale[countdown.label]||"");txt("days",R.pad(Math.floor(mins/1440)));txt("hours",R.pad(Math.floor(mins/60)%24));txt("minutes",R.pad(mins%60));}
   try{weatherView(ms,l);}catch(e){visible("forecast",false);if(w.console&&w.console.error)w.console.error("DCE forecast",e);}
   $("main").setAttribute("data-light",scene.light);$("main").setAttribute("data-weather",scene.weather);
+  if(w.DCELighting&&cfg.lighting){var sun={elevation:override?({night:-15,dawn:2,day:35,sunset:2})[scene.light]:scene.solar.elevation,azimuth:override?(scene.light==="sunset"?270:90):scene.solar.azimuth,phase:scene.light};scene.lighting=w.DCELighting.calculate(sun,scene.atmosphere,cfg.lighting,scene.pinned,scene.exactLight,geo.azimuth,override);var li=scene.lighting,main=$("main");main.style.setProperty("--scene-grade","brightness("+li.exposure.toFixed(3)+") saturate("+li.saturation.toFixed(3)+") sepia("+li.warmth.toFixed(3)+")");main.setAttribute("data-graded","yes");}
   if(!preview&&cfg.weatherGateway&&w.performance&&w.performance.now()-lastWeather>600000)loadWeather();
  }
  function loadWeather(){if(weatherBusy||!cfg.weatherGateway)return;weatherBusy=true;lastWeather=w.performance.now();var u=cfg.weatherGateway.replace(/\/$/,"")+"/weather?lat="+geo.lat+"&lon="+geo.lon+"&alt="+geo.alt;request(u,function(j){weatherBusy=false;if(j&&Array.isArray(j.rows)&&typeof j.updated==="number")weather=j;render(lastTime);});}

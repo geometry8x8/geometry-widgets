@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.2-alpha",
+  "version": "0.4.3-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -91,7 +91,23 @@
     },
     "defaultProfile": "max",
     "adaptive": true,
-    "depthEnabled": true
+    "depthEnabled": true,
+    "volume": {
+      "enabled": true,
+      "scale": 0.5,
+      "cloudDepths": [
+        1600,
+        1050,
+        620
+      ],
+      "fogDepths": [
+        850,
+        490,
+        240,
+        100
+      ],
+      "maxMaskedLayers": 6
+    }
   },
   "icons": {
     "clear": "sun",
@@ -121,5 +137,36 @@
       "countdownShiftPx": 124
     }
   },
-  "depthProfiles": "assets/backgrounds/kgz/depth-profiles.json"
+  "depthProfiles": "assets/backgrounds/kgz/depth-profiles.json",
+  "lighting": {
+    "phase": {
+      "night": {
+        "exposure": 0.38,
+        "saturation": 0.65,
+        "warmth": 0,
+        "glow": 0.025
+      },
+      "dawn": {
+        "exposure": 0.76,
+        "saturation": 0.84,
+        "warmth": 0.18,
+        "glow": 0.18
+      },
+      "day": {
+        "exposure": 1.03,
+        "saturation": 1,
+        "warmth": 0.025,
+        "glow": 0.06
+      },
+      "sunset": {
+        "exposure": 0.77,
+        "saturation": 1.06,
+        "warmth": 0.22,
+        "glow": 0.2
+      }
+    },
+    "cloudExposureLoss": 0.22,
+    "fogExposureLoss": 0.08,
+    "pinnedNightExposureFloor": 0.88
+  }
 }

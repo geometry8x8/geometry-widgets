@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.4.2-alpha
+# Logo+ Atmosphere 0.4.3-alpha
 448×1344, brand 448×192, main 448×1152. Cinematic effects iteration, not yet approved for broadcast.
 Preview: ?preview=1&weather=snow&light=night&clock=segment (fixed illustrative weather/time, visibly marked). Weather: snow/rain/fog/cloud/clear; light: dawn/day/sunset/night. Runtime URL: ?lat=42.8746&lon=74.5698&alt=800&tz=Asia%2FBishkek&location=Бишкек&brand=geometriya&region=kgz. No demo data in runtime. Live weather requires deploying gateway, live images require asset approval. Source assets are provisional; two distinct scenes per group still pending. Day/night filters are interim. Other holiday definitions disabled until resources and dates approved. Clock and time engine independent. Existing 480x1200 widget unchanged.
 
@@ -20,3 +20,6 @@ Original `holiday-bishkek.webp` is pinned for the annual New Year event (Dec 1 t
 
 ## 0.4.2 — depth-aware atmospheric rendering
 Eight imported seasonal photographs plus unchanged Adilet tree have hand-annotated normalized polygon depth profiles. These are artistic depth approximations, not AI-estimated or measured metric depth maps. A 112×288 Uint16 depth grid is calculated once per crop/asset, including countdown translation and scale. Snow/rain/hail/dust particles, stars and fireworks sample depth to hide behind nearer silhouettes. Cloud/fog overlays still use their existing layered rendering; no per-pixel volumetric occlusion for those effects. Preview `depth=1` visualizes the depth zones, `depth=0` disables them for comparison. No live approval changes. Spring-02 geography remains unverified and it is excluded from automatic selection but explicitly available in the lab. Source rights for Adilet tree and lighting variants remain pending.
+
+## 0.4.3 — solar lighting and depth-aware volume
+Continuous solar elevation and azimuth, weather-adjusted grading and particle tint, protected holiday exposure. Cloud bands use high/mid/low fractions in correct order; fog uses distinct relative depth layers. Cached low-resolution alpha masks clip atmospheric textures behind nearer objects using Canvas compositing. Uses half-resolution scratch canvas and no per-frame pixel reads. Preview phases in Visual Lab are simulated lighting, not independent photographs; original holiday bytes unchanged. Real dawn/day/dusk/night images and accurate geometry remain outstanding. No live approval or deployed weather gateway.
