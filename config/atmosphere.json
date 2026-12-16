@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0-alpha",
+  "version": "0.6.1-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -174,5 +174,7 @@
     "refreshMs": 900000,
     "modelMaxAgeMs": 43200000,
     "maxCheckAgeMs": 21600000
-  }
+  },
+  "visualTestDefault": true,
+  "weatherIconsApproved": false
 }
