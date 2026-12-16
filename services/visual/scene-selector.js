@@ -3,7 +3,7 @@
  function choose(catalog,ctx,random){
   if(!catalog||!Array.isArray(catalog.entries))return null;
   var items=catalog.entries.filter(function(a){return (a.region||catalog.region)===ctx.region;}).filter(function(a){return a.season===ctx.season&&safePath(a.path)&&(ctx.preview||a.approved===true);});
-  if(ctx.id&&ctx.preview)items=items.filter(function(a){return a.id===ctx.id;});
+  if(ctx.id&&ctx.preview)items=items.filter(function(a){return a.id===ctx.id;});else items=items.filter(function(a){return a.geographyReview!=="required";});
   if(!items.length)return null;
   var exact=items.filter(function(a){return a.phase===ctx.light&&a.actualPhaseVerified===true;});
   if(exact.length)items=exact;else if(!ctx.preview)return null;

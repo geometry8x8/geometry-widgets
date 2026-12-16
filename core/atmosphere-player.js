@@ -1,5 +1,5 @@
 (function player(w,d){
- "use strict";var base="../../../",release="0.4.1-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,weatherBusy=false,lastWeather=-Infinity,random=Math.random();
+ "use strict";var base="../../../",release="0.4.2-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,weatherBusy=false,lastWeather=-Infinity,random=Math.random();
  (w.location.search||"").slice(1).split("&").forEach(function(p){var a=p.split("=");try{params[decodeURIComponent(a[0])]=decodeURIComponent(a.slice(1).join("="));}catch(e){}});
  preview=params.preview==="1";
  function request(path,done){var x=new XMLHttpRequest(),ended=false,timer;function finish(v){if(ended)return;ended=true;clearTimeout(timer);done(v);}try{x.open("GET",path.indexOf(base)===0?path+(path.indexOf("?")<0?"?":"&")+"v="+release:path,true);x.onreadystatechange=function(){if(x.readyState===4){var data=null;try{if(x.status===200)data=JSON.parse(x.responseText);}catch(e){}finish(data);}};x.onerror=function(){finish(null);};timer=setTimeout(function(){finish(null);try{x.abort();}catch(e){}},5000);x.send();}catch(e){finish(null);}}
@@ -11,6 +11,13 @@
  function icon(kind,light){var k=kind==="clear"&&light==="night"?"moon":cfg.icons[kind]||"cloud";return base+"assets/weather-icons/icon-"+k+".webp";}
  function img(id,url){var e=$(id);if(e.getAttribute("src")!==url)e.src=url;}
  function digital(value){w.DCEClock($("clock"),value,clockStyle,w.DCESegmentShapes,w.DCESegmentLit);}
+ function updateDepth(path,focus,pinned,countdown){
+  var shift=countdown?(pinned?-(pinned.countdownShiftPx||124):-90):0,zoom=countdown?1.02:1;
+  var k=path+"|"+focus.join(",")+"|"+shift+"|"+zoom;
+  if(k===depthKey)return;depthKey=k;scene.depth=null;scene.depthDebug=preview&&params.depth==="1";
+  if(!cfg.effects.depthEnabled||preview&&params.depth==="0"||!w.DCEDepth||!depthProfiles||!depthProfiles.scenes)return;
+  try{scene.depth=w.DCEDepth.build(depthProfiles.scenes[path],{width:cfg.layout.main.width,height:cfg.layout.main.height,focus:focus,shift:shift,zoom:zoom});}catch(e){if(w.console&&w.console.warn)w.console.warn("DCE depth",e);}
+ }
  function bg(key){
   var pinned=(cfg.pinnedScenes||{})[key],selected=null,sets=cfg.scenes[geo.region]||cfg.scenes.kgz,items=sets[key]||[],v=null;
   if(pinned){
@@ -21,17 +28,18 @@
    if(selected)v=selected.path;
    else if(preview||cfg.assetsApproved)v=items[Math.floor(random*items.length)];
   }
-  if(!v){$("bg").className="landscape";lastBg="";visible("assetCredit",false);return;}
+  if(!v){$("bg").className="landscape";lastBg="";depthKey="";scene.depth=null;visible("assetCredit",false);return;}
   $("main").setAttribute("data-library-scene",selected?"yes":"no");
   $("main").setAttribute("data-exact-light",selected&&selected.actualPhase?"yes":"no");
   $("bg").style.objectPosition=selected?Math.round(selected.focus[0]*100)+"% "+Math.round(selected.focus[1]*100)+"%":"";
   if(pinned)$("main").style.setProperty("--countdown-shift",String(pinned.countdownShiftPx||124)+"px");
   txt("assetCredit",selected?selected.author+" · "+selected.license:"");visible("assetCredit",!!selected);
-  if(v===lastBg)return;lastBg=v;
-  $("bg").onload=function(){$("bg").className="landscape show";};
-  $("bg").onerror=function(){$("bg").className="landscape";lastBg="";visible("assetCredit",false);};
+  var focus=selected?selected.focus:[.5,.5],countdown=$("main").getAttribute("data-countdown")==="yes";
+  if(v===lastBg){if($("bg").complete&&$("bg").naturalWidth>0)updateDepth(v,focus,pinned,countdown);return;}lastBg=v;scene.depth=null;depthKey="";
+  $("bg").onload=function(){$("bg").className="landscape show";updateDepth(v,focus,pinned,countdown);};
+  $("bg").onerror=function(){$("bg").className="landscape";lastBg="";scene.depth=null;depthKey="";visible("assetCredit",false);};
   img("bg",base+v);
-  if($("bg").complete&&$("bg").naturalWidth>0)$("bg").className="landscape show";
+  if($("bg").complete&&$("bg").naturalWidth>0){$("bg").className="landscape show";updateDepth(v,focus,pinned,countdown);}
  }
  function classify(s){return w.DCEWeather.icon(w.DCEWeather.normalize({symbol:s},geo,weatherConfig));}
  function temp(n){return (n>0?"+":"")+Math.round(n)+"°";}
@@ -65,5 +73,5 @@
   if(preview){visible("preview",true);txt("preview",locale.preview);var ms=Date.parse(params.at||"2026-12-16T07:38:00Z");if(!isFinite(ms))ms=Date.UTC(2026,11,16,7,38);var candidate=params.weather||"snow",symbol=w.DCEWeather.normalize({symbol:candidate},geo,weatherConfig).weather!=="unknown"?candidate:"snow",demo={symbol:symbol,wind:number(params.wind,0,25,5),windDirection:number(params.winddir,0,360,270),precip:number(params.precip,0,30,null),cloud:number(params.cloud,0,100,null),fog:number(params.fog,0,100,null)};weather={updated:ms,rows:[]};for(var i=-2;i<90;i++)weather.rows.push({time:ms+i*3600000,periodHours:1,temp:(/rain|drizzle/.test(symbol)?6:-4)+Math.sin(i/4)*3,symbol:symbol,wind:demo.wind,windDirection:demo.windDirection,precip:demo.precip,cloud:demo.cloud,fog:demo.fog});render(ms);}
   else{loadWeather();w.DCETime(render);}
  }
- request(base+"config/atmosphere.json",function(c){if(!c)return;cfg=c;var n=0;function ready(){if(++n===4&&locale&&events&&weatherConfig)init();}request(base+cfg.locale,function(j){locale=j;ready();});request(base+cfg.events,function(j){events=j&&j.events;ready();});request(base+cfg.weatherEffects,function(j){weatherConfig=j;ready();});if(cfg.visualCatalog)request(base+cfg.visualCatalog,function(j){visualCatalog=j;ready();});else ready();});
+ request(base+"config/atmosphere.json",function(c){if(!c)return;cfg=c;var n=0;function ready(){if(++n===5&&locale&&events&&weatherConfig)init();}request(base+cfg.locale,function(j){locale=j;ready();});request(base+cfg.events,function(j){events=j&&j.events;ready();});request(base+cfg.weatherEffects,function(j){weatherConfig=j;ready();});if(cfg.visualCatalog)request(base+cfg.visualCatalog,function(j){visualCatalog=j;ready();});else ready();if(cfg.depthProfiles)request(base+cfg.depthProfiles,function(j){depthProfiles=j;ready();});else ready();});
 })(window,document);

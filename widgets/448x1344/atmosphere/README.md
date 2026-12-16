@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.4.1-alpha
+# Logo+ Atmosphere 0.4.2-alpha
 448×1344, brand 448×192, main 448×1152. Cinematic effects iteration, not yet approved for broadcast.
 Preview: ?preview=1&weather=snow&light=night&clock=segment (fixed illustrative weather/time, visibly marked). Weather: snow/rain/fog/cloud/clear; light: dawn/day/sunset/night. Runtime URL: ?lat=42.8746&lon=74.5698&alt=800&tz=Asia%2FBishkek&location=Бишкек&brand=geometriya&region=kgz. No demo data in runtime. Live weather requires deploying gateway, live images require asset approval. Source assets are provisional; two distinct scenes per group still pending. Day/night filters are interim. Other holiday definitions disabled until resources and dates approved. Clock and time engine independent. Existing 480x1200 widget unchanged.
 
@@ -17,3 +17,6 @@ Ten candidate Wikimedia photographs, automated local crop and license metadata i
 
 ## 0.4.1 — preserved Adilet holiday composition
 Original `holiday-bishkek.webp` is pinned for the annual New Year event (Dec 1 to Jan 15 inclusive) including midnight fireworks. No imported candidate can replace it. Its rights are still pending; preview only until independently approved. Normal winter does not use this holiday image. Countdown layout is separate. Eight seasonal candidates remain; importer retries original source URL where a thumbnail host is unsupported, normalizes CC0 license metadata and preserves existing verified bytes. Seasonal preview automatically prefers imported catalog entries; live requires approved and verified phase. No exact night variants or depth maps are claimed.
+
+## 0.4.2 — depth-aware atmospheric rendering
+Eight imported seasonal photographs plus unchanged Adilet tree have hand-annotated normalized polygon depth profiles. These are artistic depth approximations, not AI-estimated or measured metric depth maps. A 112×288 Uint16 depth grid is calculated once per crop/asset, including countdown translation and scale. Snow/rain/hail/dust particles, stars and fireworks sample depth to hide behind nearer silhouettes. Cloud/fog overlays still use their existing layered rendering; no per-pixel volumetric occlusion for those effects. Preview `depth=1` visualizes the depth zones, `depth=0` disables them for comparison. No live approval changes. Spring-02 geography remains unverified and it is excluded from automatic selection but explicitly available in the lab. Source rights for Adilet tree and lighting variants remain pending.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.1-alpha",
+  "version": "0.4.2-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -90,7 +90,8 @@
       }
     },
     "defaultProfile": "max",
-    "adaptive": true
+    "adaptive": true,
+    "depthEnabled": true
   },
   "icons": {
     "clear": "sun",
@@ -119,5 +120,6 @@
       ],
       "countdownShiftPx": 124
     }
-  }
+  },
+  "depthProfiles": "assets/backgrounds/kgz/depth-profiles.json"
 }
