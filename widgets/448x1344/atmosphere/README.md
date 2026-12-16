@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.8.3-alpha
+# Logo+ Atmosphere 0.8.4-alpha
 448×1344, brand 448×192, main 448×1152. Visual design approved by operator; physical pilot acceptance pending. Live MET Norway forecast snapshots, approved original holiday scene, adaptive Canvas effects. Use the [deployment guide](../../../docs/logo-plus-deployment.md) and Test Lab for clean runtime URLs. Historical release notes below retain the state at the time of each release.
 
 ## Visual effects
@@ -49,3 +49,6 @@ GitHub Actions scheduled at :10 and :40 UTC each hour (same minute in Asia/Bishk
 
 ## 0.8.3 — optical clock centering and weather icons
 Segment clock uses actual lit polygon bounds and colon, with a uniform horizontal translation; unchanged sizes and spacing. Six original WebP icons retained; new SVG composites reuse original cloud, sun, moon, ice crystal and drop textures, with vector accents for thunder, ice, hail and wind/dust. Day/night variants for fair, partlycloudy and showers; strength and thunder preserved. All 50 supported codes map to visual families. Forecast icon is representative of the available local interval closest to noon, not an all-day weather summary. Weather Icon Lab displays each supported code and day/night preview. SVG data URI rendering and appearance on actual HUIDU remain to be verified. No changes to background, fireworks, weather collection or permanent URLs.
+
+## 0.8.4 — proportional segment spacing
+Previous centering moved the entire group but preserved empty fixed-width cells. Now each glyph is laid out by lit bounds, using 18 px visible edge spacing between all adjacent characters including the colon. All segment polygons and scales unchanged. Overall group width varies with digits and is centered, so the colon can move horizontally; this is an intentional choice for balanced spacing rather than fixed colon position. Clock Lab shows real renderer and 1440 layout checks. Weather and other widgets unchanged.
