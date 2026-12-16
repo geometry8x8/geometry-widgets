@@ -1,4 +1,8 @@
-# Weather data
-Norwegian Meteorological Institute (MET Norway), Locationforecast 2.0 complete. https://api.met.no/weatherapi/locationforecast/2.0/documentation
-CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
-GEOMETRY DCE normalizes interval precipitation to mm/h, selects local forecast times, aggregates sampled temperatures, translates conditions and produces artistic effects. No endorsement implied. Forecasts are not direct measurements at screens. Terms: https://docs.api.met.no/doc/TermsOfService. Confirm adequate on-screen attribution before launch. No approval of photographs implied.
+# Weather sources
+## Active pilot: Visual Crossing Weather
+Official no-key guide: https://www.visualcrossing.com/resources/documentation/weather-api/free-weather-api-no-key/
+Terms: https://www.visualcrossing.com/weather-service-terms/
+Cache guidance: https://www.visualcrossing.com/resources/documentation/can-i-cache-and-store-visual-crossing-weather-data/
+Checked 2026-12-16. Free commercial no-key access with visible attribution, fair-use and no pooling of allowances across IPs or devices. No fixed anonymous quota. Direct display only, no public raw-data feed or long-term archive. Informational weather, not official warnings or safety guidance. Data may be inaccurate, delayed or unavailable. Current cache <=30 min, forecast <=6 h. No API secrets, no billing. Do not scale this pilot without confirmation of aggregate allowance. Visual Crossing is not CC BY 4.0.
+## Existing MET Norway model
+CC BY 4.0; https://docs.api.met.no/doc/TermsOfService.html. Retained symbol mapping for future permitted sources; not queried by this version.

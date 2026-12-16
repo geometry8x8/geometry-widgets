@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.1-alpha",
+  "version": "0.5.2-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -167,5 +167,21 @@
     "cloudExposureLoss": 0.22,
     "fogExposureLoss": 0.08,
     "pinnedNightExposureFloor": 0.88
+  },
+  "liveWeather": {
+    "provider": "visual-crossing",
+    "mode": "pilot",
+    "locations": [
+      {
+        "lat": 42.8746,
+        "lon": 74.5698
+      }
+    ],
+    "currentTTL": 1800000,
+    "forecastTTL": 21600000,
+    "refreshMinMs": 1500000,
+    "errorBackoffMs": 3600000,
+    "limitBackoffMs": 21600000,
+    "endpoint": "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/"
   }
 }

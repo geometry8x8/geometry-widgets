@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.5.1-alpha
+# Logo+ Atmosphere 0.5.2-alpha
 448×1344, brand 448×192, main 448×1152. Cinematic effects iteration, not yet approved for broadcast.
 Preview: ?preview=1&weather=snow&light=night&clock=segment (fixed illustrative weather/time, visibly marked). Weather: snow/rain/fog/cloud/clear; light: dawn/day/sunset/night. Runtime URL: ?lat=42.8746&lon=74.5698&alt=800&tz=Asia%2FBishkek&location=Бишкек&brand=geometriya&region=kgz. No demo data in runtime. Live weather is not connected; live images require asset approval. Source assets are provisional; two distinct scenes per group still pending. Day/night filters are interim. Other holiday definitions disabled until resources and dates approved. Clock and time engine independent. Existing 480x1200 widget unchanged.
 
@@ -26,3 +26,6 @@ Continuous solar elevation and azimuth, weather-adjusted grading and particle ti
 
 ## 0.5.1 — static-only architecture
 GitHub Pages hosts all widget assets. No separately deployed backend, paid hosting or server runtime is required. The live weather provider is not connected; the weather model and all preview effects are preserved. Production mode never substitutes demonstration weather. External time sources remain unchanged. Select a free commercial-use weather data source compatible with static deployment before enabling live weather. Physical-screen validation and asset rights review remain outstanding.
+
+## 0.5.2 — direct weather pilot
+Visual Crossing anonymous Timeline API, direct HTTPS GET, no key, server, proxy or paid plan. Pilot `live=1` restricted to one configured reference coordinate (42.8746,74.5698), not a verified screen passport. Example `?live=1&lat=42.8746&lon=74.5698&tz=Asia%2FBishkek&location=Бишкек&clock=segment`. Do not replicate across screens to increase free usage. Commercial access subject to application-wide fair use; before rollout obtain confirmation of permitted total usage. Local browser short-term cache only, current TTL 30 min, daily forecast TTL 6 h, refresh ~25–26 min; request interval reserved before request, fail closed if storage unavailable, 429/403 backoff >=6 h. Current timestamp validated; dates use local time, native daily high/low. Current precipitation amount not treated as hourly rate; explicit types/intensity only, ice is not hail. No fake live weather, source attribution and informational disclaimer. Original assets still gated by rights. Actual browser/HUIDU connectivity not yet verified.

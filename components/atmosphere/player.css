@@ -9,3 +9,5 @@
 
 /* Continuous solar/weather grade, never applied to brand or text. */
 #main[data-graded=yes] .landscape,#main[data-graded=yes][data-exact-light=yes] .landscape{filter:var(--scene-grade,none)}
+
+#source{right:18px;bottom:8px;text-align:right;font-size:13px;line-height:1.13}#source a{color:inherit;text-decoration:none}#sourceTime{font-size:12px}.forecast{bottom:43px}
