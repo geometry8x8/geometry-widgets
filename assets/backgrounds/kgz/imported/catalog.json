@@ -1,6 +1,107 @@
 {
   "schemaVersion": 1,
   "region": "kgz",
-  "entries": [],
-  "status": "not-imported"
+  "status": "review",
+  "entries": [
+    {
+      "id": "autumn-01",
+      "season": "autumn",
+      "title": "Autumn in Ala Archa National Park, Chuy region, Kyrgyzstan.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Autumn_in_Ala_Archa_National_Park%2C_Chuy_region%2C_Kyrgyzstan.jpg",
+      "label": "Ала-Арча осенью",
+      "phase": "day",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/autumn-01.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:Autumn_in_Ala_Archa_National_Park,_Chuy_region,_Kyrgyzstan.jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Autumn_in_Ala_Archa_National_Park%2C_Chuy_region%2C_Kyrgyzstan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "163612bbd2251029d651fd9d7f96ed242f5863ff",
+      "author": "Vilya Shoni",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "4b48306685316c2895f515d28424c90e9c4d95993dd3e42fcb0bab0d32011aec",
+      "bytes": 145704,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    },
+    {
+      "id": "new-year-01",
+      "season": "new-year",
+      "title": "New Year in Bishkek (2017).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:New_Year_in_Bishkek_(2017).jpg",
+      "label": "Новый год в Бишкеке (2017)",
+      "phase": "night",
+      "status": "review",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownFocus": [
+        0.5,
+        0.64
+      ],
+      "geographyReview": "pending",
+      "path": "assets/backgrounds/kgz/imported/new-year-01.webp",
+      "sourceFile": "https://commons.wikimedia.org/wiki/File:New_Year_in_Bishkek_(2017).jpg",
+      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/7/74/New_Year_in_Bishkek_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceSha1": "12698b77894948e2c89dd3b35e07ff75a8e67e3f",
+      "author": "Абдырашит Сатылганов",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Own work",
+      "changes": "Crop to 448×1152; WebP compression",
+      "sha256": "54e5c485110dcf2f405c238f5a50881829ec9c1564be11c26142a1ec650872e7",
+      "bytes": 57072,
+      "approved": false,
+      "actualPhaseVerified": false,
+      "depthMap": null,
+      "foregroundMask": null
+    }
+  ],
+  "failures": [
+    {
+      "id": "winter-01",
+      "error": "unexpected source host"
+    },
+    {
+      "id": "winter-02",
+      "error": "unexpected source host"
+    },
+    {
+      "id": "spring-01",
+      "error": "unexpected source host"
+    },
+    {
+      "id": "spring-02",
+      "error": "unexpected source host"
+    },
+    {
+      "id": "summer-01",
+      "error": "unexpected source host"
+    },
+    {
+      "id": "summer-02",
+      "error": "unexpected source host"
+    },
+    {
+      "id": "autumn-02",
+      "error": "license/author not on allowlist: CC0"
+    },
+    {
+      "id": "new-year-02",
+      "error": "license/author not on allowlist: CC0"
+    }
+  ]
 }
