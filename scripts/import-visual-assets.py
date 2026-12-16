@@ -24,11 +24,33 @@ def inspect(c):
     item=page["imageinfo"][0]; m=item.get("extmetadata",{})
     get=lambda k:plain(m.get(k,{}).get("value",""))
     license=get("LicenseShortName"); url=get("LicenseUrl"); author=get("Artist") or get("Attribution")
-    if license not in ALLOWED or not author or not url.startswith("https://creativecommons.org/"): raise ValueError("license/author not on allowlist: "+license)
+    # Commons may supply protocol-relative or HTTP Creative Commons links.
+    if url.startswith("//"): url="https:"+url
+    if url.startswith("http://creativecommons.org/"): url="https://"+url[len("http://"):]
+    if license in {"CC0","CC0 1.0"} and not url: url="https://creativecommons.org/publicdomain/zero/1.0/"
+    if license not in ALLOWED or not url.startswith("https://creativecommons.org/"): raise ValueError("license not on allowlist: "+license)
+    if not author:
+        if license in {"CC0","CC0 1.0"}: author="Author not specified in Commons metadata"
+        else: raise ValueError("attribution missing")
     if get("Restrictions"): raise ValueError("additional restrictions require review: "+get("Restrictions"))
-    image_url=item.get("thumburl") or item["url"]
-    if urllib.parse.urlparse(image_url).hostname!="upload.wikimedia.org": raise ValueError("unexpected source host")
-    raw=request(image_url,30_000_000)
+    # Some Wikimedia thumbnail responses point at a thumbnail service rather than upload.wikimedia.org.
+    # Fall back to the source image; restrict the request to HTTPS on the known upload host.
+    urls=[]
+    for image_url in [item.get("thumburl"),item.get("url")]:
+        if not image_url: continue
+        if image_url.startswith("//"): image_url="https:"+image_url
+        u=urllib.parse.urlparse(image_url)
+        if u.scheme=="http" and u.hostname=="upload.wikimedia.org": image_url="https:"+image_url[5:];u=urllib.parse.urlparse(image_url)
+        if u.scheme=="https" and u.hostname=="upload.wikimedia.org" and image_url not in urls: urls.append(image_url)
+    if not urls: raise ValueError("no supported Wikimedia upload URL")
+    errors=[]
+    for image_url in urls:
+        try:
+            raw=request(image_url,40_000_000)
+            with Image.open(io.BytesIO(raw)) as trial: trial.verify()
+            break
+        except Exception as exc: errors.append(str(exc))
+    else: raise ValueError("image download failed: "+"; ".join(errors))
     with Image.open(io.BytesIO(raw)) as im:
         im=ImageOps.exif_transpose(im).convert("RGB")
         # Preserve full-height portrait crop; do not invent dawn/night from a daytime photograph.
@@ -41,12 +63,20 @@ def inspect(c):
     return {**c,"path":"assets/backgrounds/kgz/imported/"+name,"sourceFile":item.get("descriptionurl",c["source"]),"sourceImage":item["url"],"sourceSha1":item.get("sha1"),"author":author,"license":license,"licenseUrl":url,"credit":get("Credit"),"changes":"Crop to 448×1152; WebP compression","sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"bytes":path.stat().st_size,"status":"review","approved":False,"actualPhaseVerified":False,"depthMap":None,"foregroundMask":None}
 def main():
     entries=[]; failures=[]
-    for c in json.loads((BASE/"candidates.json").read_text())["candidates"]:
+    candidates=json.loads((BASE/"candidates.json").read_text())["candidates"]
+    previous={e["id"]:e for e in json.loads((OUT/"catalog.json").read_text()).get("entries",[])} if (OUT/"catalog.json").exists() else {}
+    for c in candidates:
+        if c.get("season")=="new-year": continue
+        old=previous.get(c["id"])
+        if old and old.get("title")==c["title"] and old.get("focus")==c["focus"]:
+            path=ROOT/old["path"]
+            if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==old.get("sha256"):
+                entries.append(old);print("Retained",c["id"],flush=True);continue
         try:
             entries.append(inspect(c));print("Imported",c["id"],flush=True)
         except Exception as e:
             failures.append({"id":c["id"],"error":str(e)});print("Review needed",c["id"],str(e),flush=True)
         time.sleep(1)
     (OUT/"catalog.json").write_text(json.dumps({"schemaVersion":1,"region":"kgz","status":"review","entries":entries,"failures":failures},ensure_ascii=False,indent=2)+"\n")
-    if not entries: raise SystemExit("No assets imported")
+    if not entries: raise SystemExit("No seasonal assets imported")
 if __name__=="__main__":main()

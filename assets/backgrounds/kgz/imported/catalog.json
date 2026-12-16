@@ -35,39 +35,6 @@
       "actualPhaseVerified": false,
       "depthMap": null,
       "foregroundMask": null
-    },
-    {
-      "id": "new-year-01",
-      "season": "new-year",
-      "title": "New Year in Bishkek (2017).jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:New_Year_in_Bishkek_(2017).jpg",
-      "label": "Новый год в Бишкеке (2017)",
-      "phase": "night",
-      "status": "review",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "countdownFocus": [
-        0.5,
-        0.64
-      ],
-      "geographyReview": "pending",
-      "path": "assets/backgrounds/kgz/imported/new-year-01.webp",
-      "sourceFile": "https://commons.wikimedia.org/wiki/File:New_Year_in_Bishkek_(2017).jpg",
-      "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/7/74/New_Year_in_Bishkek_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "sourceSha1": "12698b77894948e2c89dd3b35e07ff75a8e67e3f",
-      "author": "Абдырашит Сатылганов",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "credit": "Own work",
-      "changes": "Crop to 448×1152; WebP compression",
-      "sha256": "54e5c485110dcf2f405c238f5a50881829ec9c1564be11c26142a1ec650872e7",
-      "bytes": 57072,
-      "approved": false,
-      "actualPhaseVerified": false,
-      "depthMap": null,
-      "foregroundMask": null
     }
   ],
   "failures": [
@@ -97,10 +64,6 @@
     },
     {
       "id": "autumn-02",
-      "error": "license/author not on allowlist: CC0"
-    },
-    {
-      "id": "new-year-02",
       "error": "license/author not on allowlist: CC0"
     }
   ]

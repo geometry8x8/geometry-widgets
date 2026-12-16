@@ -1,5 +1,5 @@
 (function player(w,d){
- "use strict";var base="../../../",release="0.4.0-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,weatherBusy=false,lastWeather=-Infinity,random=Math.random();
+ "use strict";var base="../../../",release="0.4.1-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,weatherBusy=false,lastWeather=-Infinity,random=Math.random();
  (w.location.search||"").slice(1).split("&").forEach(function(p){var a=p.split("=");try{params[decodeURIComponent(a[0])]=decodeURIComponent(a.slice(1).join("="));}catch(e){}});
  preview=params.preview==="1";
  function request(path,done){var x=new XMLHttpRequest(),ended=false,timer;function finish(v){if(ended)return;ended=true;clearTimeout(timer);done(v);}try{x.open("GET",path.indexOf(base)===0?path+(path.indexOf("?")<0?"?":"&")+"v="+release:path,true);x.onreadystatechange=function(){if(x.readyState===4){var data=null;try{if(x.status===200)data=JSON.parse(x.responseText);}catch(e){}finish(data);}};x.onerror=function(){finish(null);};timer=setTimeout(function(){finish(null);try{x.abort();}catch(e){}},5000);x.send();}catch(e){finish(null);}}
@@ -12,14 +12,26 @@
  function img(id,url){var e=$(id);if(e.getAttribute("src")!==url)e.src=url;}
  function digital(value){w.DCEClock($("clock"),value,clockStyle,w.DCESegmentShapes,w.DCESegmentLit);}
  function bg(key){
-  var selected=(preview&&params.library==="1"||!preview)&&w.DCEVisual?w.DCEVisual.choose(visualCatalog,{region:geo.region,season:key,light:scene.light,countdown:$("main").getAttribute("data-countdown")==="yes",preview:preview,id:params.asset},random):null;
-  var sets=cfg.scenes[geo.region]||cfg.scenes.kgz,items=sets[key]||[],v=selected?selected.path:items[Math.floor(random*items.length)];
-  if(!v||(!selected&&!preview&&!cfg.assetsApproved)){ $("bg").className="landscape";visible("assetCredit",false);return;}
+  var pinned=(cfg.pinnedScenes||{})[key],selected=null,sets=cfg.scenes[geo.region]||cfg.scenes.kgz,items=sets[key]||[],v=null;
+  if(pinned){
+   // An explicit pinned holiday scene cannot be overridden by an imported asset or preview selector.
+   if((preview||pinned.approved===true)&&w.DCEVisual.safePath(pinned.path))v=pinned.path;
+  }else{
+   selected=w.DCEVisual?w.DCEVisual.choose(visualCatalog,{region:geo.region,season:key,light:scene.light,countdown:$("main").getAttribute("data-countdown")==="yes",preview:preview,id:params.library==="1"?params.asset:null},random):null;
+   if(selected)v=selected.path;
+   else if(preview||cfg.assetsApproved)v=items[Math.floor(random*items.length)];
+  }
+  if(!v){$("bg").className="landscape";lastBg="";visible("assetCredit",false);return;}
   $("main").setAttribute("data-library-scene",selected?"yes":"no");
   $("main").setAttribute("data-exact-light",selected&&selected.actualPhase?"yes":"no");
   $("bg").style.objectPosition=selected?Math.round(selected.focus[0]*100)+"% "+Math.round(selected.focus[1]*100)+"%":"";
+  if(pinned)$("main").style.setProperty("--countdown-shift",String(pinned.countdownShiftPx||124)+"px");
   txt("assetCredit",selected?selected.author+" · "+selected.license:"");visible("assetCredit",!!selected);
-  if(v===lastBg)return;lastBg=v;$("bg").onload=function(){$("bg").className="landscape show";};$("bg").onerror=function(){$("bg").className="landscape";lastBg="";visible("assetCredit",false);};img("bg",base+v);
+  if(v===lastBg)return;lastBg=v;
+  $("bg").onload=function(){$("bg").className="landscape show";};
+  $("bg").onerror=function(){$("bg").className="landscape";lastBg="";visible("assetCredit",false);};
+  img("bg",base+v);
+  if($("bg").complete&&$("bg").naturalWidth>0)$("bg").className="landscape show";
  }
  function classify(s){return w.DCEWeather.icon(w.DCEWeather.normalize({symbol:s},geo,weatherConfig));}
  function temp(n){return (n>0?"+":"")+Math.round(n)+"°";}

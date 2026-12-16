@@ -145,42 +145,6 @@
         0.64
       ],
       "geographyReview": "pending"
-    },
-    {
-      "id": "new-year-01",
-      "season": "new-year",
-      "title": "New Year in Bishkek (2017).jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:New_Year_in_Bishkek_(2017).jpg",
-      "label": "Новый год в Бишкеке (2017)",
-      "phase": "night",
-      "status": "candidate",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "countdownFocus": [
-        0.5,
-        0.64
-      ],
-      "geographyReview": "pending"
-    },
-    {
-      "id": "new-year-02",
-      "season": "new-year",
-      "title": "New Year's Tree in Bishkek Yntymak Park.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:New_Year's_Tree_in_Bishkek_Yntymak_Park.jpg",
-      "label": "Ёлка в парке Ынтымак",
-      "phase": "night",
-      "status": "candidate",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "countdownFocus": [
-        0.5,
-        0.64
-      ],
-      "geographyReview": "pending"
     }
   ]
 }

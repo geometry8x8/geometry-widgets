@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.0-alpha",
+  "version": "0.4.1-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -44,9 +44,7 @@
   "weatherMaxAgeMs": 21600000,
   "scenes": {
     "kgz": {
-      "winter": [
-        "assets/backgrounds/kgz/prototype/holiday-bishkek.webp"
-      ],
+      "winter": [],
       "spring": [
         "assets/backgrounds/kgz/prototype/spring.webp"
       ],
@@ -106,5 +104,20 @@
   "events": "events/registry.json",
   "locale": "config/locales/ru.json",
   "weatherEffects": "config/weather-effects.json",
-  "visualCatalog": "assets/backgrounds/kgz/imported/catalog.json"
+  "visualCatalog": "assets/backgrounds/kgz/imported/catalog.json",
+  "pinnedScenes": {
+    "new-year": {
+      "id": "adilet-original",
+      "path": "assets/backgrounds/kgz/prototype/holiday-bishkek.webp",
+      "approved": false,
+      "phase": "night",
+      "source": "LogoPlus-Holiday.html",
+      "gitBlob": "6dd150ff1780394198d1931bcd7b21b3701cebfd",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "countdownShiftPx": 124
+    }
+  }
 }
