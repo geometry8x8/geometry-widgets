@@ -1,0 +1,8 @@
+{
+  "environment": "staging",
+  "version": "0.8.5-alpha",
+  "sourceCommit": "8027344702263fa6f49a59895aebea8ba397f0c3",
+  "productionBaseline": "77c210317ca4eee3efa540abae52df5a8ebae255",
+  "approval": "not approved for broadcast",
+  "weather": "shared snapshot only"
+}
