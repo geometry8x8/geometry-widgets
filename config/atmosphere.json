@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha",
+  "layout": {
+    "width": 448,
+    "height": 1344,
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 448,
+      "height": 192
+    },
+    "main": {
+      "x": 0,
+      "y": 192,
+      "width": 448,
+      "height": 1152
+    }
+  },
+  "defaults": {
+    "brand": "geometriya",
+    "lang": "ru",
+    "region": "kgz",
+    "timezone": "Asia/Bishkek",
+    "lat": 42.8746,
+    "lon": 74.5698,
+    "location": "Бишкек"
+  },
+  "timezoneOffsets": {
+    "Asia/Bishkek": 360,
+    "Asia/Dushanbe": 300,
+    "Asia/Almaty": 300,
+    "Asia/Tashkent": 300
+  },
+  "clockStyles": [
+    "modern",
+    "cinematic",
+    "technical",
+    "minimal",
+    "segment"
+  ],
+  "assetsApproved": false,
+  "weatherGateway": "",
+  "weatherMaxAgeMs": 21600000,
+  "scenes": {
+    "kgz": {
+      "winter": [
+        "assets/backgrounds/kgz/prototype/holiday-bishkek.webp"
+      ],
+      "spring": [
+        "assets/backgrounds/kgz/prototype/spring.webp"
+      ],
+      "summer": [
+        "assets/backgrounds/kgz/prototype/summer.webp"
+      ],
+      "autumn": [
+        "assets/backgrounds/kgz/prototype/autumn.webp"
+      ],
+      "new-year": [
+        "assets/backgrounds/kgz/prototype/holiday-bishkek.webp"
+      ]
+    }
+  },
+  "effects": {
+    "fps": 24,
+    "particles": 94,
+    "cloud": "assets/effects/cloud.webp",
+    "snowCount": 69,
+    "rainCount": 92,
+    "fireworks": null
+  },
+  "icons": {
+    "clear": "sun",
+    "cloud": "cloud",
+    "rain": "rain",
+    "snow": "snow",
+    "fog": "fog",
+    "thunder": "rain",
+    "sleet": "snow"
+  },
+  "events": "events/registry.json",
+  "locale": "config/locales/ru.json"
+}
