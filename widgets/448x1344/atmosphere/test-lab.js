@@ -1,5 +1,5 @@
 (function(){"use strict";
- var $=function(id){return document.getElementById(id);},M=window.DCETestModel,scenarios=[],zones=[],active=null,activeUrl="",cycleTimer=null,cycling=false,cycles=0,measure=false,measureStart=0,samples=[],summary=null,records=[],storageKey="dce-acceptance-v1",lastInspect=null;
+ var $=function(id){return document.getElementById(id);},M=window.DCETestModel,scenarios=[],zones=[],active=null,activeUrl="",cycleTimer=null,cycling=false,cycles=0,measure=false,measureStart=0,samples=[],summary=null,records=[],storageKey=(/\/staging\//.test(window.location.pathname||"")?"dce-staging-":"")+"dce-acceptance-v1",lastInspect=null;
  function text(id,v){$(id).textContent=String(v);}
  function status(v){text("status",v);}
  function addOption(el,value,label){var o=document.createElement("option");o.value=value;o.textContent=label;el.appendChild(o);}

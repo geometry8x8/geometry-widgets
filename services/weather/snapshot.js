@@ -9,7 +9,7 @@
   return valid(record,id,now,c)?record:null;
  }
  function create(g,c,onData){
-  var id=zone(g),key="dce-weather-v2:"+id,record=null,next=0,busy=false,latest=null,delivered=undefined,storage=null,loaded=false,stat={status:"idle",requests:0,bytes:0,cache:false,zone:id,errors:0};
+  var id=zone(g),key=((w.location&&/\/staging\//.test(w.location.pathname||""))?"dce-staging-":"")+"dce-weather-v2:"+id,record=null,next=0,busy=false,latest=null,delivered=undefined,storage=null,loaded=false,stat={status:"idle",requests:0,bytes:0,cache:false,zone:id,errors:0};
   try{if(c.storage!==false)storage=w.localStorage;}catch(e){}
   function load(now){if(loaded)return;loaded=true;try{if(!storage)return;var raw=storage.getItem(key);if(!raw||raw.length>150000)return;var s=JSON.parse(raw);if(valid(s.record,id,now,c)){record=s.record;stat.cache=true;}if(typeof s.next==="number"&&s.next>=now&&s.next<=now+c.refreshMs)next=s.next;}catch(e){}}
   function save(){try{if(storage)storage.setItem(key,JSON.stringify({record:record,next:next}));}catch(e){}}
