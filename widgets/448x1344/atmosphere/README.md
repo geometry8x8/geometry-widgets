@@ -52,3 +52,6 @@ Segment clock uses actual lit polygon bounds and colon, with a uniform horizonta
 
 ## 0.8.4 — proportional segment spacing
 Previous centering moved the entire group but preserved empty fixed-width cells. Now each glyph is laid out by lit bounds, using 18 px visible edge spacing between all adjacent characters including the colon. All segment polygons and scales unchanged. Overall group width varies with digits and is centered, so the colon can move horizontally; this is an intentional choice for balanced spacing rather than fixed colon position. Clock Lab shows real renderer and 1440 layout checks. Weather and other widgets unchanged.
+
+### Laboratory synchronization
+All laboratory labels, resource cache tokens and test URL version parameters use the current widget release (0.8.4-alpha). Test Lab reports the actual inspected runtime version separately and stores it in new acceptance records when available. Existing records retain their original versions. When releasing a new widget version, synchronize lab labels and cache tokens as part of the release checklist. No runtime code changes in this documentation/tooling patch.
