@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.8.4-alpha
+# Logo+ Atmosphere 0.8.5-alpha
 448×1344, brand 448×192, main 448×1152. Visual design approved by operator; physical pilot acceptance pending. Live MET Norway forecast snapshots, approved original holiday scene, adaptive Canvas effects. Use the [deployment guide](../../../docs/logo-plus-deployment.md) and Test Lab for clean runtime URLs. Historical release notes below retain the state at the time of each release.
 
 ## Visual effects
@@ -55,3 +55,6 @@ Previous centering moved the entire group but preserved empty fixed-width cells.
 
 ### Laboratory synchronization
 All laboratory labels, resource cache tokens and test URL version parameters use the current widget release (0.8.4-alpha). Test Lab reports the actual inspected runtime version separately and stores it in new acceptance records when available. Existing records retain their original versions. When releasing a new widget version, synchronize lab labels and cache tokens as part of the release checklist. No runtime code changes in this documentation/tooling patch.
+
+## 0.8.5 — full local date
+Main date displays day, full Russian month and local calendar year (e.g. 16 декабря 2026). Forecast short dates, font size, positioning, clocks and visual assets unchanged. All laboratory version labels and cache tokens synchronized.
