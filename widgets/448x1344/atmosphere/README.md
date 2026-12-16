@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.8.0-alpha
+# Logo+ Atmosphere 0.8.1-alpha
 448×1344, brand 448×192, main 448×1152. Visual design approved by operator; physical pilot acceptance pending. Live MET Norway forecast snapshots, approved original holiday scene, adaptive Canvas effects. Use the [deployment guide](../../../docs/logo-plus-deployment.md) and Test Lab for clean runtime URLs. Historical release notes below retain the state at the time of each release.
 
 ## Visual effects
@@ -40,3 +40,6 @@ Dedicated XYZ perspective module, ten procedural burst families, climbing rocket
 
 ## 0.8.0-alpha — acceptance tooling
 Unified Test Lab (`test-lab.html`): 22 named scenarios, all 50 weather codes, three quality profiles, five clocks, registered weather cells/custom coordinates, fixed local event-boundary previews, diagnostic or clean live URLs, same-origin iframe metrics, simulated reload cycles, local acceptance log and JSON export. `diagnostics=1` exposes a read-only diagnostic snapshot function; preview overlay updates once per second without modifying fixed preview time. Browser measurements are not controller measurements. No design or asset changes. Physical acceptance remains pending.
+
+## 0.8.1 — compact weather footer
+One line: local last successful weather snapshot check time and MET Norway. Full license and modification credits remain in the linked weather-data register. No change to update interval, weather semantics, scenes or effects.
