@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-alpha",
+  "version": "0.2.0-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -67,7 +67,32 @@
     "cloud": "assets/effects/cloud.webp",
     "snowCount": 69,
     "rainCount": 92,
-    "fireworks": null
+    "fireworks": "procedural-xyz",
+    "profiles": {
+      "lite": {
+        "fps": 15,
+        "snow": 55,
+        "rain": 75,
+        "layers": 2,
+        "sparks": 75
+      },
+      "cinematic": {
+        "fps": 24,
+        "snow": 130,
+        "rain": 170,
+        "layers": 4,
+        "sparks": 130
+      },
+      "max": {
+        "fps": 30,
+        "snow": 215,
+        "rain": 290,
+        "layers": 6,
+        "sparks": 210
+      }
+    },
+    "defaultProfile": "max",
+    "adaptive": true
   },
   "icons": {
     "clear": "sun",
