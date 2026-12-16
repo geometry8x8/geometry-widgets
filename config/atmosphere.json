@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.1-alpha",
+  "version": "0.3.0-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -104,5 +104,6 @@
     "sleet": "snow"
   },
   "events": "events/registry.json",
-  "locale": "config/locales/ru.json"
+  "locale": "config/locales/ru.json",
+  "weatherEffects": "config/weather-effects.json"
 }

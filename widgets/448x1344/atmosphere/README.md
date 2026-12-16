@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.2.1-alpha
+# Logo+ Atmosphere 0.3.0-alpha
 448×1344, brand 448×192, main 448×1152. Cinematic effects iteration, not yet approved for broadcast.
 Preview: ?preview=1&weather=snow&light=night&clock=segment (fixed illustrative weather/time, visibly marked). Weather: snow/rain/fog/cloud/clear; light: dawn/day/sunset/night. Runtime URL: ?lat=42.8746&lon=74.5698&alt=800&tz=Asia%2FBishkek&location=Бишкек&brand=geometriya&region=kgz. No demo data in runtime. Live weather requires deploying gateway, live images require asset approval. Source assets are provisional; two distinct scenes per group still pending. Day/night filters are interim. Other holiday definitions disabled until resources and dates approved. Clock and time engine independent. Existing 480x1200 widget unchanged.
 
@@ -8,3 +8,6 @@ Preview only: ?preview=1&at=2026-12-31T18%3A15%3A00Z&light=night&weather=clear&q
 
 ## 0.2.1-alpha
 Cache-busted scripts, CSS and local JSON; localized short dates are compatible with older dictionaries. Calendar countdown renders independently of the forecast. Regression tests cover both dictionary versions and January boundary.
+
+## Advanced weather 0.3
+All 41 official MET Norway legend IDs including day/night/polartwilight suffixes. Extra states (hail, freezing rain, drizzle, snow grains, blizzard, dust/sandstorm) require a source explicitly reporting them or preview. Code-driven light/moderate/heavy density, showers pulse (visual interpretation), wind from direction projected to optional surface azimuth, cloud layers, fog. MET Norway complete endpoint through gateway; period precipitation normalized mm/h. Missing optional measurements handled as unknown with visual presets, not inferred meteorological facts. Preview-only parameters weather, wind, winddir, precip, cloud, fog. Live link retains geographic parameters plus azimuth. Gateway remains undeployed. No lightning flashes.
