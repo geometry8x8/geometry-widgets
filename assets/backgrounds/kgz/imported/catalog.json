@@ -31,10 +31,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "58072127e9be9f7c3e135978ba5365a5568624521fe74b03c67d117980661b65",
       "bytes": 145122,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "winter-02",
@@ -64,10 +65,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "9215946efd8127ebef140c7c6b19220c5c894d56c12d61b3337324663fb13439",
       "bytes": 83384,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "spring-01",
@@ -97,10 +99,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "75518a5ec8dbf6073b3dd91cf511e023c7be2c5e86312a8ecd97ef1c976fde77",
       "bytes": 95790,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "spring-02",
@@ -130,10 +133,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "a0c99d091e145c0dc12c3c7ddde6ebeb75cbf9db6efbd1cf99baabf9d5b3a413",
       "bytes": 19726,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "summer-01",
@@ -163,10 +167,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "f2c502423b209df9acb60e893b2936849e8118960ecb8ab4dbcb0467bd873685",
       "bytes": 93690,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "summer-02",
@@ -196,10 +201,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "a3c8f7a1a89b8cc47a273a2e14d4351b1c0d1b2a3b60396f0cb70972eb08af4b",
       "bytes": 117094,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "autumn-01",
@@ -229,10 +235,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "4b48306685316c2895f515d28424c90e9c4d95993dd3e42fcb0bab0d32011aec",
       "bytes": 145704,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     },
     {
       "id": "autumn-02",
@@ -262,10 +269,11 @@
       "changes": "Crop to 448×1152; WebP compression",
       "sha256": "8d51b0159ca97a82bf783026a51749dd83a5c8aa969aed0ad3806d186118378d",
       "bytes": 66146,
-      "approved": false,
+      "approved": true,
       "actualPhaseVerified": false,
       "depthMap": null,
-      "foregroundMask": null
+      "foregroundMask": null,
+      "approvalBasis": "Operator confirmation 2026-12-16"
     }
   ],
   "failures": []

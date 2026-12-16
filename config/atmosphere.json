@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.1-alpha",
+  "version": "0.6.2-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -39,7 +39,7 @@
     "minimal",
     "segment"
   ],
-  "assetsApproved": false,
+  "assetsApproved": true,
   "weatherMaxAgeMs": 21600000,
   "scenes": {
     "kgz": {
@@ -125,7 +125,7 @@
     "new-year": {
       "id": "adilet-original",
       "path": "assets/backgrounds/kgz/prototype/holiday-bishkek.webp",
-      "approved": false,
+      "approved": true,
       "phase": "night",
       "source": "LogoPlus-Holiday.html",
       "gitBlob": "6dd150ff1780394198d1931bcd7b21b3701cebfd",
@@ -175,6 +175,5 @@
     "modelMaxAgeMs": 43200000,
     "maxCheckAgeMs": 21600000
   },
-  "visualTestDefault": true,
-  "weatherIconsApproved": false
+  "weatherIconsApproved": true
 }

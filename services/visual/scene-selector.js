@@ -6,7 +6,7 @@
   if(ctx.id&&ctx.preview)items=items.filter(function(a){return a.id===ctx.id;});else items=items.filter(function(a){return a.geographyReview!=="required";});
   if(!items.length)return null;
   var exact=items.filter(function(a){return a.phase===ctx.light&&a.actualPhaseVerified===true;});
-  if(exact.length)items=exact;else if(!ctx.preview)return null;
+  if(exact.length)items=exact; // Approved day photographs may be graded for other solar phases.
   var a=items[Math.min(items.length-1,Math.max(0,Math.floor(random*items.length)))];
   var focus=ctx.countdown&&a.countdownFocus||a.focus||[.5,.5];
   return {id:a.id,path:a.path,author:a.author||"",license:a.license||"",licenseUrl:a.licenseUrl||"",source:a.sourceFile||a.source||"",focus:focus,actualPhase:a.actualPhaseVerified===true&&a.phase===ctx.light,depthMap:safePath(a.depthMap)?a.depthMap:null,foregroundMask:safePath(a.foregroundMask)?a.foregroundMask:null};
