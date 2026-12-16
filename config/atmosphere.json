@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.0-alpha",
+  "version": "0.4.0-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -105,5 +105,6 @@
   },
   "events": "events/registry.json",
   "locale": "config/locales/ru.json",
-  "weatherEffects": "config/weather-effects.json"
+  "weatherEffects": "config/weather-effects.json",
+  "visualCatalog": "assets/backgrounds/kgz/imported/catalog.json"
 }

@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.3.0-alpha
+# Logo+ Atmosphere 0.4.0-alpha
 448×1344, brand 448×192, main 448×1152. Cinematic effects iteration, not yet approved for broadcast.
 Preview: ?preview=1&weather=snow&light=night&clock=segment (fixed illustrative weather/time, visibly marked). Weather: snow/rain/fog/cloud/clear; light: dawn/day/sunset/night. Runtime URL: ?lat=42.8746&lon=74.5698&alt=800&tz=Asia%2FBishkek&location=Бишкек&brand=geometriya&region=kgz. No demo data in runtime. Live weather requires deploying gateway, live images require asset approval. Source assets are provisional; two distinct scenes per group still pending. Day/night filters are interim. Other holiday definitions disabled until resources and dates approved. Clock and time engine independent. Existing 480x1200 widget unchanged.
 
@@ -11,3 +11,6 @@ Cache-busted scripts, CSS and local JSON; localized short dates are compatible w
 
 ## Advanced weather 0.3
 All 41 official MET Norway legend IDs including day/night/polartwilight suffixes. Extra states (hail, freezing rain, drizzle, snow grains, blizzard, dust/sandstorm) require a source explicitly reporting them or preview. Code-driven light/moderate/heavy density, showers pulse (visual interpretation), wind from direction projected to optional surface azimuth, cloud layers, fog. MET Norway complete endpoint through gateway; period precipitation normalized mm/h. Missing optional measurements handled as unknown with visual presets, not inferred meteorological facts. Preview-only parameters weather, wind, winddir, precip, cloud, fog. Live link retains geographic parameters plus azimuth. Gateway remains undeployed. No lightning flashes.
+
+## Visual library 0.4
+Ten candidate Wikimedia photographs, automated local crop and license metadata importer. Preview only via visual-lab.html or `library=1`. Existing provisional scenes unchanged by default; imported candidates never go live until individually approved, geography/phase confirmed and attribution verified. Selector prefers exact verified lighting; preview fallback may use color grading, never described as true relighting. Depth map and foreground mask fields are reserved; no real maps or occlusion rendering yet. Forty matching phase resources remain to be prepared. Import script: `python -m pip install Pillow`, then `python scripts/import-visual-assets.py`. See assets/backgrounds/kgz/candidates.json and imported/catalog.json.
