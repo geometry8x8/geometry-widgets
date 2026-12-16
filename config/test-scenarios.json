@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.0-alpha",
+  "timezone": "Asia/Bishkek",
+  "scenarios": [
+    {
+      "id": "live",
+      "label": "Реальная погода",
+      "mode": "live",
+      "params": {},
+      "expected": [
+        "Фон, часы, температура и прогноз",
+        "Актуальность данных и иконок"
+      ]
+    },
+    {
+      "id": "live-off",
+      "label": "Работа без погоды",
+      "mode": "live",
+      "params": {
+        "live": "0"
+      },
+      "expected": [
+        "Часы и сезонный фон остаются",
+        "Погодные блоки скрыты"
+      ]
+    },
+    {
+      "id": "unknown-zone",
+      "label": "Неизвестная погодная зона",
+      "mode": "live",
+      "params": {
+        "lat": "40.1",
+        "lon": "72.1",
+        "location": "Тестовая зона"
+      },
+      "expected": [
+        "Нет подстановки чужой погоды",
+        "Часы продолжают работать"
+      ]
+    },
+    {
+      "id": "winter",
+      "label": "Зима · ясная погода",
+      "mode": "demo",
+      "params": {
+        "at": "2027-01-20T06:00:00Z",
+        "weather": "clearsky",
+        "light": "day"
+      },
+      "expected": [
+        "Обычный зимний пейзаж без ёлки"
+      ]
+    },
+    {
+      "id": "spring",
+      "label": "Весна",
+      "mode": "demo",
+      "params": {
+        "at": "2027-04-15T06:00:00Z",
+        "weather": "fair",
+        "light": "day"
+      },
+      "expected": [
+        "Весенняя сцена"
+      ]
+    },
+    {
+      "id": "summer",
+      "label": "Лето",
+      "mode": "demo",
+      "params": {
+        "at": "2027-07-15T06:00:00Z",
+        "weather": "clearsky",
+        "light": "day"
+      },
+      "expected": [
+        "Летняя сцена"
+      ]
+    },
+    {
+      "id": "autumn",
+      "label": "Осень",
+      "mode": "demo",
+      "params": {
+        "at": "2027-10-15T06:00:00Z",
+        "weather": "partlycloudy",
+        "light": "day"
+      },
+      "expected": [
+        "Осенняя сцена"
+      ]
+    },
+    {
+      "id": "snow",
+      "label": "Сильный снег",
+      "mode": "demo",
+      "params": {
+        "weather": "heavysnow",
+        "light": "night",
+        "wind": "10"
+      },
+      "expected": [
+        "Объёмные снежинки, плавность"
+      ]
+    },
+    {
+      "id": "rain",
+      "label": "Сильный дождь",
+      "mode": "demo",
+      "params": {
+        "weather": "heavyrain",
+        "light": "day",
+        "wind": "12"
+      },
+      "expected": [
+        "Направление и интенсивность дождя"
+      ]
+    },
+    {
+      "id": "fog",
+      "label": "Плотный туман",
+      "mode": "demo",
+      "params": {
+        "weather": "fog",
+        "fog": "95",
+        "light": "dawn"
+      },
+      "expected": [
+        "Слои тумана и читаемость"
+      ]
+    },
+    {
+      "id": "hail",
+      "label": "Град",
+      "mode": "demo",
+      "params": {
+        "weather": "heavyhail",
+        "light": "day"
+      },
+      "expected": [
+        "Градины, отличие от дождя"
+      ]
+    },
+    {
+      "id": "sleet",
+      "label": "Мокрый снег",
+      "mode": "demo",
+      "params": {
+        "weather": "heavysleet",
+        "light": "sunset"
+      },
+      "expected": [
+        "Смешанные осадки"
+      ]
+    },
+    {
+      "id": "storm",
+      "label": "Гроза",
+      "mode": "demo",
+      "params": {
+        "weather": "heavyrainandthunder",
+        "light": "night"
+      },
+      "expected": [
+        "Без резких полноэкранных вспышек"
+      ]
+    },
+    {
+      "id": "blizzard",
+      "label": "Метель",
+      "mode": "demo",
+      "params": {
+        "weather": "blizzard",
+        "wind": "25",
+        "light": "night"
+      },
+      "expected": [
+        "Ветер и плотность частиц"
+      ]
+    },
+    {
+      "id": "count-start",
+      "label": "1 декабря · начало отсчёта",
+      "mode": "demo",
+      "params": {
+        "at": "2026-11-30T18:00:00Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "Ёлка и отсчёт появляются"
+      ]
+    },
+    {
+      "id": "count-last",
+      "label": "31 декабря · 23:59",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-31T17:59:00Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "Последняя минута отсчёта"
+      ]
+    },
+    {
+      "id": "finale",
+      "label": "1 января · 00:00",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-31T18:00:00Z",
+        "weather": "clearsky",
+        "light": "night"
+      },
+      "expected": [
+        "Салют Finale, отсчёт отсутствует"
+      ]
+    },
+    {
+      "id": "celebration",
+      "label": "1 января · 00:10",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-31T18:10:00Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "Салют Celebration и снег"
+      ]
+    },
+    {
+      "id": "encore",
+      "label": "1 января · 00:35",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-31T18:35:00Z",
+        "weather": "clearsky",
+        "light": "night"
+      },
+      "expected": [
+        "Салют Encore"
+      ]
+    },
+    {
+      "id": "fire-stop",
+      "label": "1 января · 01:00",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-31T19:00:00Z",
+        "weather": "clearsky",
+        "light": "night"
+      },
+      "expected": [
+        "Салют выключен, ёлка остаётся"
+      ]
+    },
+    {
+      "id": "last-tree",
+      "label": "15 января · 23:59",
+      "mode": "demo",
+      "params": {
+        "at": "2027-01-15T17:59:00Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "Ёлка остаётся без отсчёта"
+      ]
+    },
+    {
+      "id": "tree-stop",
+      "label": "16 января · 00:00",
+      "mode": "demo",
+      "params": {
+        "at": "2027-01-15T18:00:00Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "Ёлка сменяется обычной зимней сценой"
+      ]
+    }
+  ]
+}
