@@ -25,3 +25,6 @@ Use a test program or copy of the existing program, preserve the previous playli
 ## 4. Gate before expansion
 Verify time, location, original tree, forecast, icons and animation physically; verify 10-second repeated slots and network recovery, then record HD-A3L/HD-A5L firmware and actual FPS. Use diagnostics=1 only on a test program. Complete the acceptance checklist (including 24h stability) before broad rollout. Rollback by restoring the previous program. No claim of production acceptance yet.
 Weather is fetched from the static MET snapshot. If the actual surface falls outside configured zones, add a coarse cell and obtain a fresh snapshot before accepting weather display. No separate hosting or server required.
+
+## Weather update schedule (0.8.2-alpha)
+GitHub Actions checks eligibility at :10 and :40 each hour. MET Norway requests no earlier than 60 minutes after the last successful check and provider cache limits. Widget checks JSON every 5 minutes; failures retry after 60 seconds. On-screen update time is the last successful provider check, including HTTP 304, not the model generation time. Scheduled jobs can be delayed. Existing HUIDU Hold/Refresh settings and permanent URLs are unchanged.

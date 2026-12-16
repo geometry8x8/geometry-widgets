@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.8.1-alpha
+# Logo+ Atmosphere 0.8.2-alpha
 448×1344, brand 448×192, main 448×1152. Visual design approved by operator; physical pilot acceptance pending. Live MET Norway forecast snapshots, approved original holiday scene, adaptive Canvas effects. Use the [deployment guide](../../../docs/logo-plus-deployment.md) and Test Lab for clean runtime URLs. Historical release notes below retain the state at the time of each release.
 
 ## Visual effects
@@ -43,3 +43,6 @@ Unified Test Lab (`test-lab.html`): 22 named scenarios, all 50 weather codes, th
 
 ## 0.8.1 — compact weather footer
 One line: local last successful weather snapshot check time and MET Norway. Full license and modification credits remain in the linked weather-data register. No change to update interval, weather semantics, scenes or effects.
+
+## 0.8.2 — weather refresh cadence
+GitHub Actions scheduled at :10 and :40 UTC each hour (same minute in Asia/Bishkek). Collector minimum 60 minutes per zone, with upstream Expires, Cache-Control, Retry-After and blocking respected; this is an eligibility check, not guaranteed hourly new model data. Player checks static JSON every 5 minutes after success, retries failures after 60 seconds. GitHub scheduling delays remain possible. Existing URLs unchanged. No changes to time sync or display.

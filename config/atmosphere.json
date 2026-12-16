@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.8.1-alpha",
+  "version": "0.8.2-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -216,7 +216,7 @@
   "liveWeather": {
     "provider": "MET Norway",
     "url": "https://raw.githubusercontent.com/geometry8x8/geometry-widgets/weather-data/weather.json",
-    "refreshMs": 900000,
+    "refreshMs": 300000,
     "modelMaxAgeMs": 43200000,
     "maxCheckAgeMs": 21600000,
     "retryMs": 60000,
