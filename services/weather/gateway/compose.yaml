@@ -1,0 +1,13 @@
+services:
+  weather:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DCE_CACHE_DIR: /data
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - weather-data:/data
+volumes:
+  weather-data:

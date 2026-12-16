@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.4.3-alpha
+# Logo+ Atmosphere 0.5.0-alpha
 448×1344, brand 448×192, main 448×1152. Cinematic effects iteration, not yet approved for broadcast.
 Preview: ?preview=1&weather=snow&light=night&clock=segment (fixed illustrative weather/time, visibly marked). Weather: snow/rain/fog/cloud/clear; light: dawn/day/sunset/night. Runtime URL: ?lat=42.8746&lon=74.5698&alt=800&tz=Asia%2FBishkek&location=Бишкек&brand=geometriya&region=kgz. No demo data in runtime. Live weather requires deploying gateway, live images require asset approval. Source assets are provisional; two distinct scenes per group still pending. Day/night filters are interim. Other holiday definitions disabled until resources and dates approved. Clock and time engine independent. Existing 480x1200 widget unchanged.
 
@@ -23,3 +23,6 @@ Eight imported seasonal photographs plus unchanged Adilet tree have hand-annotat
 
 ## 0.4.3 — solar lighting and depth-aware volume
 Continuous solar elevation and azimuth, weather-adjusted grading and particle tint, protected holiday exposure. Cloud bands use high/mid/low fractions in correct order; fog uses distinct relative depth layers. Cached low-resolution alpha masks clip atmospheric textures behind nearer objects using Canvas compositing. Uses half-resolution scratch canvas and no per-frame pixel reads. Preview phases in Visual Lab are simulated lighting, not independent photographs; original holiday bytes unchanged. Real dawn/day/dusk/night images and accurate geometry remain outstanding. No live approval or deployed weather gateway.
+
+## 0.5 deployment candidate
+Node 22 gateway with persistent cache, Docker/Compose, health/readiness, diagnostic page and CI. HTTPS gateway URL intentionally empty until deployed; weather requires explicit valid coordinates; model altitude optional. Actual provider connection and HUIDU tests outstanding.

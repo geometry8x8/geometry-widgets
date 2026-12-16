@@ -1,0 +1,13 @@
+{
+  "name": "geometry-dce-weather",
+  "version": "0.5.0-alpha",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
