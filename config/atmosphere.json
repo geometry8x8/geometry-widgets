@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.0-alpha",
+  "version": "0.5.1-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -40,7 +40,6 @@
     "segment"
   ],
   "assetsApproved": false,
-  "weatherGateway": "",
   "weatherMaxAgeMs": 21600000,
   "scenes": {
     "kgz": {
@@ -168,7 +167,5 @@
     "cloudExposureLoss": 0.22,
     "fogExposureLoss": 0.08,
     "pinnedNightExposureFloor": 0.88
-  },
-  "weatherRetryMs": 30000,
-  "weatherRefreshMs": 600000
+  }
 }
