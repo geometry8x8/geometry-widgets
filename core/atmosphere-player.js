@@ -1,5 +1,5 @@
 (function player(w,d){
- "use strict";var base="../../../",release="0.7.0-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,liveClient=null,timeClient=null,effectClient=null,weatherKey=null,weatherObject=undefined,bgRetry=0,bgFailed="",diagnostics=false,random=Math.random();
+ "use strict";var base="../../../",release="0.7.1-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,liveClient=null,timeClient=null,effectClient=null,weatherKey=null,weatherObject=undefined,bgRetry=0,bgFailed="",diagnostics=false,random=Math.random();
  (w.location.search||"").slice(1).split("&").forEach(function(p){var a=p.split("=");try{params[decodeURIComponent(a[0])]=decodeURIComponent(a.slice(1).join("="));}catch(e){}});
  preview=params.preview==="1";diagnostics=params.diagnostics==="1";
  function request(path,done,timeout){var local=path.indexOf(base)===0,key="dce-config:"+release+":"+path;function cached(){if(!local)return null;try{return JSON.parse(w.localStorage.getItem(key)||"null");}catch(e){return null;}}function remember(v){if(!local||!v)return;try{w.localStorage.setItem(key,JSON.stringify(v));}catch(e){}}var x=new XMLHttpRequest(),ended=false,timer;function finish(v){if(ended)return;ended=true;clearTimeout(timer);if(v)remember(v);done(v||cached());}try{x.open("GET",path.indexOf(base)===0?path+(path.indexOf("?")<0?"?":"&")+"v="+release:path,true);x.onreadystatechange=function(){if(x.readyState===4){var data=null;try{if(x.status===200)data=JSON.parse(x.responseText);}catch(e){}finish(data);}};x.onerror=function(){finish(null);};timer=setTimeout(function(){finish(null);try{x.abort();}catch(e){}},timeout||5000);x.send();}catch(e){finish(null);}}
@@ -59,7 +59,7 @@
  function render(ms){lastTime=ms;if(ms===null){weatherKey=null;weatherObject=undefined;scene.effect="";scene.weather="unknown";scene.atmosphere=null;scene.lighting=null;digital("--:--");txt("date","");visible("count",false);visible("weather",false);visible("forecast",false);visible("source",false);showDiagnostics();return;}
   var l;try{l=R.local(ms,geo.tz,cfg.timezoneOffsets);}catch(e){digital("--:--");return;}
   scene.solar=R.solarPosition(ms,geo.lat,geo.lon);var override=preview&&["dawn","day","sunset","night"].indexOf(params.light)>=0;scene.light=override?params.light:scene.solar.phase;
-  var event=R.active(events,l,geo.region),season=R.season(l,geo.lat),key=event&&event.phase.scene||season;scene.effect=event&&event.phase.effect||"";$("main").setAttribute("data-scene",key);$("main").setAttribute("data-countdown",event&&event.phase.countdown?"yes":"no");bg(key);
+  var event=R.active(events,l,geo.region),season=R.season(l,geo.lat),key=event&&event.phase.scene||season;scene.effect=event&&event.phase.effect||"";scene.fireworksMinute=l.minute;$("main").setAttribute("data-scene",key);$("main").setAttribute("data-countdown",event&&event.phase.countdown?"yes":"no");bg(key);
   digital(R.pad(l.hour)+":"+R.pad(l.minute));txt("date",l.day+" "+locale.months[l.month-1]);
   var countdown=event&&event.phase.countdown,mins=countdown?R.target(ms,l,geo.tz,cfg.timezoneOffsets,countdown.target):null;visible("count",mins!==null);if(mins!==null){txt("countLabel",locale[countdown.label]||"");txt("days",R.pad(Math.floor(mins/1440)));txt("hours",R.pad(Math.floor(mins/60)%24));txt("minutes",R.pad(mins%60));}
   if(liveClient)liveClient.tick(ms);
@@ -72,6 +72,7 @@
  "DCE "+release+" | "+(preview?"DEMO":"LIVE"),
  "FPS "+(q.fps||"—")+" / "+(q.quality||"—")+" | draw "+(q.frameMs===undefined?"—":q.frameMs)+" ms",
  "Particles "+(q.particles||0)+" | layers "+(q.layers||0),
+ "Fireworks "+(q.fireworks?q.fireworks.phase+" | sparks "+q.fireworks.active+" | rockets "+q.fireworks.rockets:"off"),
  "Clock "+(preview?"fixed":t.status||"starting")+" "+(t.source||"")+" | age "+(t.ageMs==null?"—":Math.floor(t.ageMs/1000)+"s"),
  "Weather "+(n.status||"—")+" | "+(n.zone||"—")+" | "+(n.requests||0)+" req / "+Math.round((n.bytes||0)/1024)+" Ki chars",
  "JS heap "+(heap==null?"n/a":Math.round(heap/1048576)+" MiB")+" | bg "+(lastBg?"set":"fallback")

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.7.0-alpha",
+  "version": "0.7.1-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -64,7 +64,7 @@
     "cloud": "assets/effects/cloud.webp",
     "snowCount": 69,
     "rainCount": 92,
-    "fireworks": "procedural-xyz",
+    "fireworks": "cinematic-xyz-v2",
     "profiles": {
       "lite": {
         "fps": 15,
@@ -106,6 +106,51 @@
         100
       ],
       "maxMaskedLayers": 6
+    },
+    "fireworksConfig": {
+      "profiles": {
+        "lite": {
+          "particles": 480,
+          "perBurst": 100,
+          "rockets": 3,
+          "intervalScale": 1.18
+        },
+        "cinematic": {
+          "particles": 960,
+          "perBurst": 155,
+          "rockets": 5,
+          "intervalScale": 1
+        },
+        "max": {
+          "particles": 1650,
+          "perBurst": 220,
+          "rockets": 8,
+          "intervalScale": 0.82
+        }
+      },
+      "phases": {
+        "finale": {
+          "volley": 3,
+          "interval": [
+            0.65,
+            1
+          ]
+        },
+        "celebration": {
+          "volley": 2,
+          "interval": [
+            0.95,
+            1.45
+          ]
+        },
+        "encore": {
+          "volley": 1,
+          "interval": [
+            1.25,
+            2
+          ]
+        }
+      }
     }
   },
   "icons": {

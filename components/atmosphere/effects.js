@@ -77,8 +77,7 @@
     }
    }ctx.globalAlpha=1;
   }
-  function newBurst(){var center={x:range(-175,175),y:range(-490,-280),z:range(130,370)},color=["#ffd18d","#f8e6bf","#d4e8ff","#ffb4a6"][Math.floor(rnd()*4)],particles=[],n=profile.sparks;for(var i=0;i<n;i++){var u=range(-1,1),a=range(0,6.28),r=Math.sqrt(1-u*u),v=range(75,165);particles.push({x:center.x,y:center.y,z:center.z,vx:r*Math.cos(a)*v,vy:u*v,vz:r*Math.sin(a)*v,life:range(1.65,3.2),r:range(.8,2.2)});}bursts.push({p:particles,age:0,color:color});}
-  function fireworks(dt,t,state){fireTime+=dt;if(fireTime>3.3||(!bursts.length&&fireTime>.25)){fireTime=0;if(bursts.length<2)newBurst();}for(var i=bursts.length-1;i>=0;i--){var b=bursts[i];b.age+=dt;for(var j=0;j<b.p.length;j++){var p=b.p[j];if(b.age>p.life)continue;var old=project(p);p.x+=p.vx*dt;p.y+=p.vy*dt;p.z=Math.max(10,p.z+p.vz*dt);p.vx*=Math.pow(.76,dt);p.vy+=33*dt;p.vz*=Math.pow(.76,dt);var a=project(p);var vis=visibility(state,a.x,a.y,p.z);if(vis<=0)continue;ctx.globalAlpha=Math.pow(1-b.age/p.life,1.4)*.78*vis;ctx.strokeStyle=b.color;ctx.lineWidth=Math.max(.65,p.r*a.k);ctx.beginPath();ctx.moveTo(old.x,old.y);ctx.lineTo(a.x,a.y);ctx.stroke();ctx.globalAlpha*=.7;ctx.fillStyle="#fff0ca";ctx.beginPath();ctx.arc(a.x,a.y,Math.max(.5,p.r*a.k*.55),0,6.28);ctx.fill();}if(b.age>3.25)bursts.splice(i,1);}ctx.globalAlpha=1;}
+  var fireEngine=cfg.fireworksConfig&&w.DCEFireworks?w.DCEFireworks.create(ctx,W,H,cfg.fireworksConfig):null;
   var raf=w.requestAnimationFrame||function(fn){return w.setTimeout(function(){fn(Date.now());},33);};
   function frame(ms){raf(frame);if(d.hidden){last=null;due=null;measure=0;frames=0;slow=0;good=0;return;}var interval=1000/profile.fps;
    if(due!==null&&ms+1<due)return;
@@ -87,7 +86,7 @@
    var s=scene()||{},start=w.performance&&w.performance.now?w.performance.now():null;
    if(s.weather!==kindLast){kindLast=s.weather;for(var j=0;j<pts.length;j++)spawn(pts[j],true);}
    ctx.clearRect(0,0,W,H);atmospheric(s,elapsed);precipitation(s,dt,elapsed);
-   if(s.effect==="fireworks"&&s.light==="night"){fireworks(dt,elapsed,s);}else{if(bursts.length)bursts=[];fireTime=0;}if(s.depthDebug&&w.DCEDepth)w.DCEDepth.debug(ctx,s.depth);previousEvent=s.effect;ctx.globalAlpha=1;
+   if(s.effect==="fireworks"&&s.light==="night"&&fireEngine){fireEngine.draw(dt,s,order[level]);}else if(fireEngine&&previousEvent==="fireworks")fireEngine.reset();if(fireEngine)stats.fireworks=fireEngine.stats();if(s.depthDebug&&w.DCEDepth)w.DCEDepth.debug(ctx,s.depth);previousEvent=s.effect;ctx.globalAlpha=1;
    stats.frames++;if(start!==null)stats.frameMs=Math.round((w.performance.now()-start)*10)/10;
   }raf(frame);return {stats:function(){return stats;}};
  };
