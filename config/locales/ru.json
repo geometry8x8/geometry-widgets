@@ -14,7 +14,7 @@
     "thunder": "Гроза",
     "sleet": "Мокрый снег"
   },
-  "forecastSource": "Прогноз: MET Norway · CC BY 4.0",
+  "forecastSource": "MET Norway · CC BY 4.0 · DCE",
   "preview": "ДЕМОНСТРАЦИЯ · НЕ ДЛЯ ЭФИРА",
   "months": [
     "января",
@@ -100,6 +100,5 @@
         "heavy": "Сильные смешанные осадки"
       }
     }
-  },
-  "visualCrossingSource": "Данные: Visual Crossing Weather"
+  }
 }
