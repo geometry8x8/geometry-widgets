@@ -18,6 +18,6 @@
   if(precipitation){var names=l.intensity||{},set=names[s.weather]||{};base=set[s.strength]||base;if(s.shower){var sh=l.showers||{};base=(sh[s.weather]||{})[s.strength]||base;}}
   return base+(s.thunder&&s.weather!=="thunder"?(l.withThunder||" с грозой"):"");
  }
- function icon(s){return /^(clear|fair)$/.test(s.weather)?"clear":/^(partlycloudy|cloud|dust|sandstorm|unknown)$/.test(s.weather)?"cloud":/^(snow|snowgrains|blizzard|hail)$/.test(s.weather)?"snow":/^(rain|drizzle|freezingrain|thunder)$/.test(s.weather)?"rain":s.weather;}
+ function icon(s,light){return w.DCEWeatherIcons?w.DCEWeatherIcons.key(s,light):s.weather;}
  w.DCEWeather={normalize:normalize,label:label,icon:icon};
 })(window);

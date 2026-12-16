@@ -1,4 +1,4 @@
-# Logo+ Atmosphere 0.8.2-alpha
+# Logo+ Atmosphere 0.8.3-alpha
 448×1344, brand 448×192, main 448×1152. Visual design approved by operator; physical pilot acceptance pending. Live MET Norway forecast snapshots, approved original holiday scene, adaptive Canvas effects. Use the [deployment guide](../../../docs/logo-plus-deployment.md) and Test Lab for clean runtime URLs. Historical release notes below retain the state at the time of each release.
 
 ## Visual effects
@@ -46,3 +46,6 @@ One line: local last successful weather snapshot check time and MET Norway. Full
 
 ## 0.8.2 — weather refresh cadence
 GitHub Actions scheduled at :10 and :40 UTC each hour (same minute in Asia/Bishkek). Collector minimum 60 minutes per zone, with upstream Expires, Cache-Control, Retry-After and blocking respected; this is an eligibility check, not guaranteed hourly new model data. Player checks static JSON every 5 minutes after success, retries failures after 60 seconds. GitHub scheduling delays remain possible. Existing URLs unchanged. No changes to time sync or display.
+
+## 0.8.3 — optical clock centering and weather icons
+Segment clock uses actual lit polygon bounds and colon, with a uniform horizontal translation; unchanged sizes and spacing. Six original WebP icons retained; new SVG composites reuse original cloud, sun, moon, ice crystal and drop textures, with vector accents for thunder, ice, hail and wind/dust. Day/night variants for fair, partlycloudy and showers; strength and thunder preserved. All 50 supported codes map to visual families. Forecast icon is representative of the available local interval closest to noon, not an all-day weather summary. Weather Icon Lab displays each supported code and day/night preview. SVG data URI rendering and appearance on actual HUIDU remain to be verified. No changes to background, fireworks, weather collection or permanent URLs.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.8.2-alpha",
+  "version": "0.8.3-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -152,15 +152,6 @@
         }
       }
     }
-  },
-  "icons": {
-    "clear": "sun",
-    "cloud": "cloud",
-    "rain": "rain",
-    "snow": "snow",
-    "fog": "fog",
-    "thunder": "rain",
-    "sleet": "snow"
   },
   "events": "events/registry.json",
   "locale": "config/locales/ru.json",
