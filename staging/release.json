@@ -1,8 +1,9 @@
 {
   "environment": "staging",
-  "version": "0.8.5-alpha",
-  "sourceCommit": "8027344702263fa6f49a59895aebea8ba397f0c3",
+  "version": "0.8.6-alpha",
+  "sourceCommit": "88ff932ba8c65384261fe89bff7622ef3de4b6e4",
   "productionBaseline": "77c210317ca4eee3efa540abae52df5a8ebae255",
   "approval": "not approved for broadcast",
-  "weather": "shared snapshot only"
+  "weather": "shared snapshot only",
+  "validation": "deterministic runtime regression passed; real browser and HUIDU pending"
 }
