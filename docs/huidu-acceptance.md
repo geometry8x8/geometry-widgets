@@ -8,7 +8,7 @@ Test HD-A3L and HD-A5L separately with the actual firmware/webview and 448×1344
 4. Disconnect WAN after successful time/data sync. Existing open page should keep monotonic clock up to 6 h, weather only within valid model/check ages. Restore WAN; weather retry within ~60 s after failed fetch, time retry ~90 s or online event. Cold offline startup is not guaranteed.
 5. Stress 24 h on representative controller. Record firmware, controller, URL, time, observed failures, restart counts, FPS, network usage and screenshots. Test actual countdown transition using preview dates (not production clock modification).
 6. Verify hourly GitHub Actions history and weather-data freshness. Scheduler may be delayed. No contractual SLA.
-Do not call v1.0 accepted before on-device evidence. Remove diagnostics parameter for broadcast. Preserve original 480×1200 widget.
+Do not call v1.0 accepted before on-device evidence. Remove diagnostics parameter for broadcast.
 
 ## DCE Test Lab
 Open https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/test-lab.html. Select scenario, coordinates, quality and clock; use diagnostic URL on the controller and record device firmware and observed metrics. The browser iframe is a separate preflight; its automatic telemetry is not remote device evidence. Save results locally, export JSON, attach screenshots/recordings separately. The 10 s / 5 s cyclic test is an iframe reload simulation, not the actual advertising schedule. All manual acceptance criteria must be observed on both controller models. Test fixed boundary scenarios separately (00:00, 01:00, Jan 16); no alteration of production clock. Do not mark passed solely from browser measurements.

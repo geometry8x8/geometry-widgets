@@ -40,37 +40,6 @@
         "scripts/test-startup.cjs"
       ],
       "preserve": true
-    },
-    {
-      "id": "clock",
-      "name": "Winter Atmosphere Clock",
-      "category": "content",
-      "status": "retained-prototype",
-      "resolution": {
-        "width": 480,
-        "height": 1200
-      },
-      "entry": "widgets/480x1200/clock/index.html",
-      "versionSource": "widgets/480x1200/clock/README.md",
-      "documentation": "widgets/480x1200/clock/README.md",
-      "productionPath": "widgets/480x1200/clock/",
-      "preserve": true
-    },
-    {
-      "id": "diagnostics",
-      "name": "HUIDU Diagnostics",
-      "category": "engineering-tool",
-      "status": "retained-tool",
-      "resolution": {
-        "width": 384,
-        "height": 1152
-      },
-      "entry": "widgets/384x1152/diagnostics/index.html",
-      "productionPath": "widgets/384x1152/diagnostics/",
-      "resources": [
-        "widgets/384x1152/diagnostics/probe.json"
-      ],
-      "preserve": true
     }
   ]
 }
