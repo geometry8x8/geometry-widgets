@@ -113,5 +113,144 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifestDigest mismatch"):
             gate.verify_production(self.repo, self.source, self.baseline, self.staging, self.git("rev-parse", "HEAD"))
 
+    def test_pr_classifies_staging_and_production(self):
+        s = gate.verify_pr(self.repo, self.baseline, self.staging)
+        self.assertEqual(s["kind"], "staging")
+        self.assertEqual(s["sourceCommit"], self.source)
+        c = self.promotion()
+        p = gate.verify_pr(self.repo, self.staging, c)
+        self.assertEqual(p["kind"], "production")
+        self.assertEqual(p["manifestDigest"], s["manifestDigest"])
+        self.assertEqual(p["prHeadCommit"], c)
+
+    def test_pr_stale_or_multiple_commits_blocked(self):
+        c = self.promotion()
+        with self.assertRaisesRegex(ValueError, "current Pages base"):
+            gate.verify_pr(self.repo, self.baseline, c)
+
+    def test_pr_mixed_staging_and_root_changes_blocked(self):
+        self.promotion()
+        self.write("staging/widgets/448x1344/atmosphere/index.html", "mixed")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "mixed publication")
+        with self.assertRaisesRegex(ValueError, "non-scope"):
+            gate.verify_pr(self.repo, self.staging, self.git("rev-parse", "HEAD"))
+
+    def test_pr_no_approval_blocked(self):
+        with self.assertRaisesRegex(ValueError, "missing release/approval.json"):
+            gate.verify_pr(self.repo, self.staging, self.promotion(False))
+
+    def test_pr_invalid_manifest_blocked(self):
+        self.write(gate.MANIFEST, "[]")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "invalid manifest")
+        with self.assertRaisesRegex(ValueError, "invalid JSON object"):
+            gate.verify_pr(self.repo, self.baseline, self.git("rev-parse", "HEAD"))
+
+    def test_pr_empty_commit_blocked(self):
+        self.git("commit", "--allow-empty", "-qm", "empty")
+        with self.assertRaisesRegex(ValueError, "empty publication PR"):
+            gate.verify_pr(self.repo, self.staging, self.git("rev-parse", "HEAD"))
+
+    def test_pr_staging_squash_sha_changes_only_identity(self):
+        # GitHub squash generates a new SHA. Subsequent approval must bind to
+        # the actual landed staging commit, not the old PR head.
+        self.git("commit", "--amend", "-qm", "landed squash")
+        landed = self.git("rev-parse", "HEAD")
+        self.assertNotEqual(landed, self.staging)
+        self.assertEqual(gate.verify_pr(self.repo, self.baseline, landed)["manifestDigest"], gate.digest(self.m))
+        self.staging = landed
+        c = self.promotion()
+        self.assertEqual(gate.verify_pr(self.repo, landed, c)["kind"], "production")
+
+    def rollback(self, base, target=None, record=True):
+        target = target or self.baseline
+        old = gate.scope(gate.root(gate.tree(self.repo, target)))
+        for path in gate.scope(gate.root(gate.tree(self.repo, base))):
+            if path not in old:
+                (self.repo / path).unlink()
+        for path, item in old.items():
+            self.write(path, gate.blob(self.repo, item))
+        if record:
+            self.write(gate.ROLLBACK, json.dumps({
+                "schemaVersion": 1, "status": "approved", "fromCommit": base,
+                "restoreCommit": target, "approvedBy": "fixture-operator",
+                "approvedAt": "2026-12-18T00:00:00Z", "reason": "synthetic regression",
+                "evidence": ["test fixture only"]}))
+        return self.save("rollback")
+
+    def test_pr_rollback_exact_baseline(self):
+        base = self.promotion()
+        candidate = self.rollback(base)
+        result = gate.verify_pr(self.repo, base, candidate)
+        self.assertEqual(result["kind"], "rollback")
+        self.assertEqual(result["restoreCommit"], self.baseline)
+        self.assertEqual(gate.stage_subset(gate.tree(self.repo, base)), gate.stage_subset(gate.tree(self.repo, candidate)))
+
+    def test_rollback_after_next_staging_preserves_it(self):
+        base = self.promotion()
+        # New unapproved staging may coexist with the last production approval.
+        self.write("staging/release.json", '{"new":"candidate"}')
+        self.write("staging/widgets/448x1344/atmosphere/index.html", "future")
+        base = self.save("next staging")
+        self.assertEqual(gate.verify_pr(self.repo, base, self.rollback(base))["kind"], "rollback")
+
+    def test_rollback_unapproved_target_blocked(self):
+        base = self.promotion()
+        with self.assertRaisesRegex(ValueError, "approved previous baseline"):
+            gate.verify_pr(self.repo, base, self.rollback(base, self.source))
+
+    def test_rollback_mixed_staging_blocked(self):
+        base = self.promotion()
+        self.rollback(base)
+        self.write("staging/index.html", "modified")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "mixed rollback")
+        with self.assertRaisesRegex(ValueError, "non-scope"):
+            gate.verify_pr(self.repo, base, self.git("rev-parse", "HEAD"))
+
+    def test_rollback_modified_bytes_blocked(self):
+        base = self.promotion()
+        self.rollback(base)
+        self.write("assets/old.webp", "not the old asset")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "modified rollback")
+        with self.assertRaisesRegex(ValueError, "differs from previous baseline"):
+            gate.verify_pr(self.repo, base, self.git("rev-parse", "HEAD"))
+
+    def test_rollback_without_record_blocked(self):
+        base = self.promotion()
+        with self.assertRaises(ValueError):
+            gate.verify_pr(self.repo, base, self.rollback(base, record=False))
+
+    def test_rollback_repeated_or_stale_approval_blocked(self):
+        base = self.promotion()
+        landed = self.rollback(base)
+        record = json.loads((self.repo / gate.ROLLBACK).read_text())
+        record["fromCommit"] = landed
+        self.write(gate.ROLLBACK, json.dumps(record))
+        candidate = self.save("repeat rollback")
+        with self.assertRaisesRegex(ValueError, "does not match its approval"):
+            gate.verify_pr(self.repo, landed, candidate)
+
+    def test_legacy_trial_rollback_only_exact_snapshot(self):
+        # Historical trial predates the approval schema. Test the pinned
+        # exception without replacing actual repository constants.
+        from unittest.mock import patch
+        base = self.promotion(False)
+        candidate = self.rollback(base)
+        with patch.object(gate, "LEGACY_TRIAL", base), patch.object(gate, "LEGACY_BASELINE", self.baseline):
+            self.assertEqual(gate.verify_pr(self.repo, base, candidate)["restoreCommit"], self.baseline)
+
+    def test_rollback_rejects_legacy_runtime_altered_after_trial(self):
+        from unittest.mock import patch
+        legacy = self.promotion(False)
+        self.write("assets/new.webp", "unknown production")
+        base = self.save("unapproved runtime")
+        candidate = self.rollback(base)
+        with patch.object(gate, "LEGACY_TRIAL", legacy), patch.object(gate, "LEGACY_BASELINE", self.baseline):
+            with self.assertRaisesRegex(ValueError, "unknown legacy production runtime"):
+                gate.verify_pr(self.repo, base, candidate)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

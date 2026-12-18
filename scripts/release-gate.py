@@ -12,6 +12,11 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/")
 MANIFEST = "staging/release.json"
 APPROVAL = "release/approval.json"
+ROLLBACK = "release/rollback.json"
+# The pre-gate trial is documented in the 2026-12-17 operator approval.
+# Restrict the legacy exception to these exact, already published snapshots.
+LEGACY_TRIAL = "ada362e1ca6112e7fb37966c1feed6c87c9f0fe9"
+LEGACY_BASELINE = "77c210317ca4eee3efa540abae52df5a8ebae255"
 
 def require(condition, explanation):
     if not condition:
@@ -42,7 +47,9 @@ def blob(repo, item):
 
 def json_file(repo, files, path):
     require(path in files, f"missing {path}")
-    return json.loads(blob(repo, files[path]))
+    value = json.loads(blob(repo, files[path]))
+    require(isinstance(value, dict), f"invalid JSON object: {path}")
+    return value
 
 def allowed(path):
     return path.startswith(PREFIXES)
@@ -95,13 +102,7 @@ def verify_staging(repo, source, baseline, staging):
     require(json_file(repo, s, MANIFEST) == m, "staging manifest mismatch")
     return m
 
-def verify_production(repo, source, baseline, staging, candidate):
-    m = verify_staging(repo, source, baseline, staging)
-    s, c = tree(repo, staging), tree(repo, candidate)
-    require(parent(repo, candidate) == [staging], "production candidate must be one commit on exact staging HEAD")
-    require(remainder(s, False) == remainder(c, False), "production changed staging or non-scope paths")
-    require(scope(root(c)) == m["files"], "production bytes/modes differ from tested staging scope")
-    a = json_file(repo, c, APPROVAL)
+def verify_approval(a, m, source, baseline, staging):
     require(a.get("schemaVersion") == 1 and a.get("version") == m["version"], "approval version mismatch")
     for key, expected in (("sourceCommit", source), ("stagingCommit", staging),
                           ("previousProductionCommit", baseline), ("manifestDigest", digest(m))):
@@ -113,7 +114,79 @@ def verify_production(repo, source, baseline, staging, candidate):
     evidence = a.get("evidence")
     require(isinstance(evidence, list) and evidence and all(isinstance(x, str) and x.strip() for x in evidence),
             "evidence references required")
+
+def verify_production(repo, source, baseline, staging, candidate):
+    m = verify_staging(repo, source, baseline, staging)
+    s, c = tree(repo, staging), tree(repo, candidate)
+    require(parent(repo, candidate) == [staging], "production candidate must be one commit on exact staging HEAD")
+    require(remainder(s, False) == remainder(c, False), "production changed staging or non-scope paths")
+    require(scope(root(c)) == m["files"], "production bytes/modes differ from tested staging scope")
+    verify_approval(json_file(repo, c, APPROVAL), m, source, baseline, staging)
     return m
+
+def ancestor(repo, earlier, later):
+    return subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor",
+                           commit(repo, earlier), commit(repo, later)], check=False).returncode == 0
+
+def rollback_target(repo, base, files):
+    if APPROVAL not in files:
+        require(ancestor(repo, LEGACY_TRIAL, base), "unknown legacy production lineage")
+        require(scope(root(files)) == scope(root(tree(repo, LEGACY_TRIAL))), "unknown legacy production runtime")
+        return LEGACY_BASELINE
+    a = json_file(repo, files, APPROVAL)
+    source, staging, baseline = (a[k] for k in ("sourceCommit", "stagingCommit", "previousProductionCommit"))
+    require(ancestor(repo, staging, base), "approved staging is not in published history")
+    m = verify_staging(repo, source, baseline, staging)
+    verify_approval(a, m, source, baseline, staging)
+    require(scope(root(files)) == m["files"], "current production does not match its approval")
+    return baseline
+
+def verify_rollback(repo, base, candidate):
+    b, c = tree(repo, base), tree(repo, candidate)
+    require(parent(repo, candidate) == [base], "rollback candidate must be one commit on exact Pages base")
+    a = json_file(repo, c, ROLLBACK)
+    require(a.get("schemaVersion") == 1 and a.get("status") == "approved", "rollback is not approved")
+    require(a.get("fromCommit") == base, "rollback base mismatch")
+    target = rollback_target(repo, base, b)
+    require(a.get("restoreCommit") == target and ancestor(repo, target, base), "rollback target is not the approved previous baseline")
+    for key in ("approvedBy", "approvedAt", "reason"):
+        require(isinstance(a.get(key), str) and a[key].strip(), f"rollback {key} required")
+    evidence = a.get("evidence")
+    require(isinstance(evidence, list) and evidence and all(isinstance(x, str) and x.strip() for x in evidence),
+            "rollback evidence references required")
+    unchanged = lambda files: {p: e for p, e in files.items() if p != ROLLBACK and not allowed(p)}
+    require(unchanged(b) == unchanged(c), "rollback changed staging or non-scope paths")
+    t = tree(repo, target)
+    restored = scope(root(t))
+    require(scope(root(c)) == restored, "rollback runtime differs from previous baseline")
+    require(scope(root(b)) != restored, "rollback does not change runtime")
+    return {"kind": "rollback", "restoreCommit": target,
+            "version": json_file(repo, t, "config/atmosphere.json")["version"],
+            "prBaseCommit": base, "prHeadCommit": candidate, "restoredScopeDigest": digest(restored)}
+
+def verify_pr(repo, base, candidate):
+    """Classify a proposed publication PR from exact Git trees, never its title.
+
+    The caller must supply the actual current widgets base and PR head. The
+    publication workflow must separately verify the source CI and approval.
+    Engineering-only bootstrap is outside the runtime release protocol.
+    """
+    b, c = tree(repo, base), tree(repo, candidate)
+    require(parent(repo, candidate) == [base], "PR must be one commit on current Pages base")
+    require(b != c, "empty publication PR")
+    if b.get(ROLLBACK) != c.get(ROLLBACK):
+        return verify_rollback(repo, base, candidate)
+    if root(b) == root(c):
+        m = json_file(repo, c, MANIFEST)
+        m = verify_staging(repo, m["sourceCommit"], base, candidate)
+        kind = "staging"
+    else:
+        m = json_file(repo, b, MANIFEST)
+        m = verify_production(repo, m["sourceCommit"], m["productionBaseline"], base, candidate)
+        kind = "production"
+    return {"kind": kind, "sourceCommit": m["sourceCommit"],
+            "version": m["version"], "prBaseCommit": base,
+            "prHeadCommit": candidate, "manifestDigest": digest(m)}
 
 def prepare(repo, source, baseline, out):
     m = manifest(repo, source, baseline)
@@ -131,15 +204,24 @@ def prepare(repo, source, baseline, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-production"))
+    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-production", "verify-pr"))
     p.add_argument("--repo", default=".", type=Path)
-    p.add_argument("--source", required=True)
-    p.add_argument("--baseline", required=True)
+    p.add_argument("--source")
+    p.add_argument("--baseline")
+    p.add_argument("--base", help="current Pages base (verify-pr)")
     p.add_argument("--staging")
     p.add_argument("--candidate")
     p.add_argument("--out", type=Path)
     args = p.parse_args()
     try:
+        if args.mode == "verify-pr":
+            require(args.base is not None and args.candidate is not None, "--base and --candidate required")
+            require(args.source is None and args.baseline is None and args.staging is None and args.out is None,
+                    "verify-pr derives source and manifest from Git trees")
+            print(json.dumps(verify_pr(args.repo, args.base, args.candidate), sort_keys=True))
+            return
+        require(args.source is not None and args.baseline is not None, "--source and --baseline required")
+        require(args.base is None, "--base is only for verify-pr")
         if args.mode == "prepare":
             require(args.out is not None, "--out required")
             m = prepare(args.repo, args.source, args.baseline, args.out)

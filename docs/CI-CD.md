@@ -24,7 +24,7 @@ Workflow: `.github/workflows/dce-release-gate.yml`. Только main, три р
 
 ## 3. Операционный порядок
 1. Development commit → зелёный CI (G1).
-2. Использовать автоматически подготовленный artifact из успешного development CI, если baseline всё ещё актуален; иначе запустить prepare с текущим baseline. Создать **один candidate commit, parent=baseline**, изменяющий только scope внутри staging/ и staging/release.json. Старые файлы scope, которых нет в манифесте, удалить только там; сохранить staging/index.html и вспомогательные файлы вне scope, production root и архив. Не выкладывать zip поверх всего widgets. Режим verify-staging на этом SHA должен дать PASS, затем authorised maintainer переносит точный проверенный commit в widgets с expected SHA, без force. Проверить Pages и staging lab; при неудаче дальше не идти.
+2. Использовать автоматически подготовленный artifact из успешного development CI, если baseline всё ещё актуален; иначе запустить prepare с текущим baseline. Создать **один candidate commit, parent=baseline**, изменяющий только scope внутри staging/ и staging/release.json. Старые файлы scope, которых нет в манифесте, удалить только там; сохранить staging/index.html и вспомогательные файлы вне scope, production root и архив. Не выкладывать zip поверх всего widgets. Режим verify-staging на этом SHA должен дать PASS, затем authorised maintainer открывает PR в widgets и, после зелёного Publication candidate integrity, выполняет squash; проверить совпадение landed tree с кандидатом, новый точный staging SHA, Pages и staging lab; при неудаче дальше не идти.
 3. G2/G3: staging lab, cold/warm, сеть, цикл эфира, аппаратная приёмка согласно риску; записать доказательства. G4: явное решение оператора для этого неизменного manifest/source/staging SHA.
 4. Сделать **один production candidate commit, parent=staging_sha**: перенести тот же манифестированный scope из staging в корень (включая согласованные удаления только в scope), сохранить staging целиком, добавить `release/approval.json`. Проверить verify-production на candidate SHA до смены widgets HEAD. Пример записи (не реальное согласование):
 ```json
@@ -43,9 +43,51 @@ Workflow: `.github/workflows/dce-release-gate.yml`. Только main, три р
 }
 ```
 Никогда не заполнять примерные значения или G3/G4 pass без доказательств/разрешения; JSON не доказывает личность согласовавшего. Техническая проверка связывает решение и точный артефакт, а не самостоятельно утверждает его.
-5. При PASS оператор/authorized maintainer выполняет non-force update widgets с expected SHA=staging_sha, публикуя именно candidate_sha; source main синхронизируется только согласованными файлами по release protocol. Если refs сдвинулись — остановиться и повторить gate от актуального baseline. Проверить Pages success и фактический эфир; при дефекте rollback новым коммитом, сохраняя staging и погодные данные.
+5. При PASS оператор открывает PR в widgets, ожидает Publication candidate integrity и выполняет только согласованный squash одного commit. Проверить, что landed commit имеет ожидаемого parent и дерево кандидата; source main синхронизируется только согласованными файлами по release protocol. Если refs сдвинулись — остановиться и повторить gate от актуального baseline. Проверить Pages success и фактический эфир; при дефекте rollback новым коммитом, сохраняя staging и погодные данные.
 
 ## 4. Границы автоматизации
-- Пока publication steps выполняются оператором, не workflow. Read-only workflow не обладает возможностью изменения refs; поэтому случайный запуск или тест не изменит эфир. Запрещено публиковать вручную в обход gate; **branch protection/обязательные PR status checks** пока не настроены. Это означает, что администратор технически может обойти регламент прямым push. Настройка защищённой publication branch/PR проверки — последующий этап после подтверждения реального CI; потребует безопасной установки проверочного workflow в publication branch и настройки правил, без изменения runtime. Не выдавать текущую автоматику за непреодолимую защиту.
+- Пока publication steps выполняются оператором, не workflow. Read-only workflow не обладает возможностью изменения refs; поэтому случайный запуск или тест не изменит эфир. Запрещено публиковать вручную в обход gate; **branch protection/обязательные PR status checks** пока не настроены. Это означает, что администратор технически может обойти регламент прямым push. Проверочный workflow установлен и испытан, осталось сделать check обязательным через правила GitHub. Не выдавать текущую автоматику за непреодолимую защиту.
 - Не включать auto-deploy из development, auto merge, GITHUB_TOKEN push в Pages или хранение долгоживущего PAT. Погодный workflow независим.
 - Нет автоматической физической приёмки или proof-of-play: обязательны Lab/оператор/HUIDU evidence. Стадийные тесты не меняют программы в HUIDU.
+
+## 5. PR-барьер публикации (установлен, обязательность пока не включена)
+`.github/workflows/dce-publication-pr.yml` и команда `release-gate.py verify-pr --base <actual-widgets-base> --candidate <PR-head>` установлены в widgets после изолированных GitHub smoke-тестов. Они не изменяют refs, Pages или HUIDU. Проверка Publication candidate integrity выполняется на PR в widgets, но пока не обязательна на уровне ruleset; она дополняет ручной release gate.
+
+- Проверка классифицирует PR по точным Git-деревьям, а не названию: изменение только staging проходит verify-staging, изменение production — verify-production с фактическим staging SHA и approval. Один parent = актуальный base; пустой PR, смешанное обновление staging/production, чужие файлы, невалидный manifest, отсутствие approval и устаревший base отклоняются.
+- Workflow проверяет только PR из этого репозитория, сверяет актуальные refs, запускает verifier с base commit (не исполняет кандидатный код), требует последний успешный push-run DCE CI для точного source SHA на main/development из GitHub Actions API. Нет contents:write, provider calls или deploy.
+- При внедрении PR-механизма нужен linear history и одно-коммитный candidate; squash меняет commit SHA даже при идентичном дереве. Следующий production approval обязан ссылаться на фактический landed staging SHA, а post-merge gate проверяет идентичность дерева. Не использовать merge-коммит как staging SHA.
+- **Осталось на уровне GitHub Settings**: включить правила обязательного PR и проверки Publication candidate integrity на widgets, Source validation на main, strict up-to-date, linear history/squash и запрет force-push/deletion. Не применять эти правила к weather-data. Настроить review для изменения workflow/проверочного кода; если есть независимый reviewer, требовать его approval, не создавать блокировку единственного администратора. Проверки GitHub Actions подтверждены на head SHA, поэтому подготовительные работы завершены. Изменения защиты требуют отдельной административной операции. PR check не является доказательством физической приёмки, а файл approval не удостоверяет личность сам по себе.
+- Текущий срок жизни артефакта и HUIDU Hold/Refresh не меняются. Использовать PR + разделы 1–4; не делать прямое продвижение в обход проверки. Правила не обеспечивают защиту от владельца, который изменит настройки; сохранять ограниченные права, явное одобрение и контроль.
+
+## 6. Аварийный rollback проверенного runtime
+`python3 scripts/release-gate.py verify-pr --base <current-pages-sha> --candidate <rollback-candidate-sha>` автоматически распознаёт rollback по изменению `release/rollback.json`.
+- Цель — только `previousProductionCommit` последнего применённого корректного approval, ancestor текущего Pages; действующий runtime обязан совпадать с этим утверждением. Для исторического 0.8.6-alpha trial без нового approval разрешён исключительно документированный снимок 0.8.5-alpha из release protocol, если текущий scope точно совпадает с опубликованным trial и история подтверждается. Новые версии не проходят через это исключение.
+- Один commit на актуальный base, полный scope по blob SHA и mode восстанавливается из target; существующие staging, погодные данные, другие форматы, workflows и approval не изменяются. Предыдущий approval остаётся исторической записью, повторный rollback с устаревшим approval блокируется.
+- PR-проверка exact-source CI для rollback заменяется проверкой уже утверждённого предыдущего baseline. Никакой новый runtime через rollback не допускается. Нужны явное одобрение оператора, причина, время, evidence; не подставлять вымышленные записи. Пример схемы (плейсхолдеры, не разрешение):
+```json
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "fromCommit": "CURRENT_PAGES_SHA",
+  "restoreCommit": "APPROVED_PREVIOUS_BASELINE_SHA",
+  "approvedBy": "operator",
+  "approvedAt": "YYYY-MM-DDTHH:mm:ss+06:00",
+  "reason": "described incident",
+  "evidence": ["actual incident and baseline record"]
+}
+```
+Контроль после rollback: Pages success, реальный виджет и экран, статус данных; не откатывать weather-data, не делать force-push.
+
+## 7. Непубликуемый интеграционный тест
+`ci/publication-gate-test` — долговременная тестовая ветка для GitHub PR check; её runtime не привязан к GitHub Pages. Можно создать candidate PR только в неё. Проверять метаданные Pages/source перед любым тестом; не сливать test PR в widgets/main. Тестовая ветка и PR не подменяют G3/G4. Для будущего расширения форматов scope пересматривается при добавлении первого нового content widget, с тестом всех потребителей shared runtime; не включать prototype/diagnostics автоматически.
+
+### Результаты инженерной приёмки 18.12.2026
+| Проверка | Результат |
+|---|---|
+| Source CI и staging artifact, 23 unit tests | [PASS](https://github.com/geometry8x8/geometry-widgets/actions/runs/50259416303) |
+| Staging PR, неизменный root, точный source CI | [PASS](https://github.com/geometry8x8/geometry-widgets/actions/runs/50259649780) |
+| Rollback PR, реальный исторический baseline, синтетическая запись на sandbox | [PASS](https://github.com/geometry8x8/geometry-widgets/actions/runs/50259829619) |
+| PR с лишним commit | [BLOCKED as expected](https://github.com/geometry8x8/geometry-widgets/actions/runs/50260034779): PR must be one commit on current Pages base |
+| Установка исключительно служебных файлов в widgets | [ee0204a](https://github.com/geometry8x8/geometry-widgets/commit/ee0204a775e2033e60d719769782f8a0313519be), 140 старых файлов неизменны, только +workflow, +verifier, -obsolete importer |
+| Pages после инженерной установки | [PASS](https://github.com/geometry8x8/geometry-widgets/actions/runs/50260208369) |
+PR #1 и #2 закрыты без merge в production. Ветки `ci/publication-gate-test` и `ci/publication-gate-candidate` оставлены как воспроизводимые непубликуемые evidence; последняя содержит намеренно ошибочный тест. Не использовать их для эфира и не переносить синтетический approval/rollback record в widgets. Физическая приёмка не проводилась; runtime и погодный workflow не изменены. Дальнейшая работа над новыми форматами — development.
