@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.0-alpha",
+  "sourceCommit": "92a44ce029c64c432539c2cb0e37b79617ed151b",
+  "stagingCommit": "7bc14073277adf174d100a26ea5d60fbfe550004",
+  "previousProductionCommit": "70434682591e04f210f83da29c905cf7de99ff00",
+  "manifestDigest": "d9e73a0f4c505fd4f9fbf3ceaa3a227519f5ebf8aa278837864ea99c581d57d2",
+  "status": "approved",
+  "approvedBy": "GEOMETRY operator",
+  "approvedAt": "2026-12-18T15:53:54+06:00",
+  "gates": {
+    "G1": "pass",
+    "G2": "pass",
+    "G3": "pass",
+    "G4": "pass"
+  },
+  "evidence": [
+    "DCE CI: https://github.com/geometry8x8/geometry-widgets/actions/runs/50266478732",
+    "Staging manifest and deployed HTML, layout, player and configuration verified against Git blobs. Local source validation, startup regression for both formats, and 25 release-gate tests passed.",
+    "Operator reported a successful physical HUIDU check of 480×1200 and of both operating 448×1344 displays on the same staging candidate, and explicitly approved promotion of both formats on 2026-12-18. Controller firmware, duration and measurements were not supplied. This is an alpha field release."
+  ]
+}
