@@ -40,7 +40,7 @@ UTC HTTPS → services/time → trusted time → rules/player ← static weather
 | `services/diagnostics/test-model.js`, `config/test-scenarios.json` | Модель инженерной диагностики/приёмки и сценарии Test Lab |
 | `scripts/test-startup.cjs` | Детерминированный Node VM тест времени, кэша, погоды, отсутствия сети; не тест физического рендера |
 | `scripts/collect-weather.py`, `.github/workflows/weather-snapshot.yml` | Сбор → нормализация → атомарная запись → weather-data; TTL, заголовки, backoff |
-| `scripts/import-visual-assets.py`, `.github/workflows/import-visual-assets.yml` | Импорт кандидатов с метаданными лицензии; текущий путь автопубликации требует модернизации, не запускать необдуманно |
+| `scripts/import-visual-assets.py` | Ручной импорт кандидатов с метаданными лицензии в development; автоматический workflow с direct push удалён из исходных веток. Ресурсы проходят review и release gates |
 | `licenses/`, `docs/` | Атрибуция, нормативы, текущее состояние, свидетельства и история |
 | `index.html`, `.nojekyll` | Публичная галерея, статическая публикация без Jekyll |
 
@@ -57,7 +57,7 @@ UTC HTTPS → services/time → trusted time → rules/player ← static weather
 Конструктор для сотрудников — отдельный будущий контур, который выбирает шаблоны, проверяет типы/размеры объектов, данные и сроки событий, формирует валидную конфигурацию/URL, предпросмотр и управляемое утверждение. Не совмещать свободный ввод конструктора с production-кодом.
 
 ## Композиция виджетов по одной постоянной ссылке
-Целевой контур: публичный widget manifest → versioned composition profile → selector/scheduler → один активный player. Режим single сохраняет прямой URL; select выбирает один виджет по условиям в пределах выделенного слота, sequence опционально проигрывает несколько в пределах подтверждённого бюджета. Это не управление всей рекламной лентой HUIDU и не деление экрана на области. Пока не реализовано; не изменять активные ссылки. Подробнее: [COMPOSITION.md](COMPOSITION.md).
+Целевой контур: одна точка входа на разрешение (например `widgets/448x1344/`) → параметр `widget=<id>` или `widget=random` → runtime manifest с допустимым списком → selector → один player на весь показ. HUIDU Cloud определяет длительность, refresh и ленту; DCE не устанавливает duration и не переключает тип внутри слота. Пока не реализовано; существующие прямые URL неизменны. Подробнее: [COMPOSITION.md](COMPOSITION.md).
 
 ## Где искать ответ
 | Задача | Первые файлы |
