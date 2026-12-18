@@ -1,0 +1,90 @@
+name: DCE release gate
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Read-only release action
+        required: true
+        type: choice
+        options:
+          - prepare
+          - verify-staging
+          - verify-production
+      source_sha:
+        description: Exact tested source commit (40 hex)
+        required: true
+        type: string
+      baseline_sha:
+        description: Exact widgets HEAD before staging (40 hex)
+        required: true
+        type: string
+      staging_sha:
+        description: Staging candidate commit (required for verify modes)
+        required: false
+        type: string
+      candidate_sha:
+        description: Production candidate commit (required for verify-production)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: dce-release-gate
+  cancel-in-progress: false
+jobs:
+  release-check:
+    name: Read-only release verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate exact source
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse --verify "$SOURCE_SHA^{commit}")" = "$SOURCE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/dce-source" "$SOURCE_SHA"
+          python3 scripts/validate-repository.py "$RUNNER_TEMP/dce-source"
+          (cd "$RUNNER_TEMP/dce-source" && node scripts/test-startup.cjs .)
+          python3 scripts/test-release-gate.py
+      - name: Prepare or verify candidate
+        env:
+          MODE: ${{ inputs.mode }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          BASELINE_SHA: ${{ inputs.baseline_sha }}
+          STAGING_SHA: ${{ inputs.staging_sha }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/widgets:refs/remotes/origin/widgets
+          current="$(git rev-parse refs/remotes/origin/widgets)"
+          args=( "$MODE" --source "$SOURCE_SHA" --baseline "$BASELINE_SHA" )
+          case "$MODE" in
+            prepare) test "$current" = "$BASELINE_SHA"; args+=(--out "$RUNNER_TEMP/dce-artifact") ;;
+            verify-staging) [[ "$current" == "$BASELINE_SHA" || "$current" == "$STAGING_SHA" ]]; args+=(--staging "$STAGING_SHA") ;;
+            verify-production) test "$current" = "$STAGING_SHA"; args+=(--staging "$STAGING_SHA" --candidate "$CANDIDATE_SHA") ;;
+            *) exit 1 ;;
+          esac
+          python3 scripts/release-gate.py "${args[@]}"
+      - name: Upload staging artifact
+        if: inputs.mode == 'prepare'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dce-staging-${{ inputs.source_sha }}
+          path: ${{ runner.temp }}/dce-artifact/
+          if-no-files-found: error
+          retention-days: 14

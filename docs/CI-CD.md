@@ -1,0 +1,49 @@
+# DCE — CI/CD и контролируемый выпуск
+
+Автоматизация этапа G1 и read-only барьеров G2/G4/G5 (см. [release-protocol.md](release-protocol.md)). Никакая новая workflow не пишет в main, widgets или weather-data, не использует PAT/секреты и не обращается к поставщикам данных. Действующий production, расписание погоды и способ публикации GitHub Pages не меняются. GitHub Pages не запускает обычную branch-source публикацию при push с GITHUB_TOKEN; поэтому техническая проверка и подготовка артефакта отделены от утверждённого оператором коммита публикации.
+
+## 1. DCE CI (автоматический)
+Workflow: `.github/workflows/dce-ci.yml`. Push main/development, PR в эти ветки, manual dispatch; read-only.
+1. JS syntax, Python AST, JSON parse, registry, пути локальных ресурсов/HTML, проверка alpha/beta/rc версий Atmosphere.
+2. `node scripts/test-startup.cjs .`: детерминированное время, погода, кэш, отказ сети. Нет сетевых запросов.
+3. `python3 scripts/test-release-gate.py`: положительный и отрицательные сценарии релизного барьера на синтетических Git histories.
+ 
+Результат "Source validation" — обязательная проверка G1. При fail/blocked не публиковать. Сам по себе PASS не означает визуальную или физическую приёмку. Для локального запуска: `python3 scripts/validate-repository.py .`, `node scripts/test-startup.cjs .`, `python3 scripts/test-release-gate.py`. Последний тест создаёт временные Git-репозитории, не меняет реальные refs.
+
+## 2. DCE release gate (запуск вручную из main)
+Workflow: `.github/workflows/dce-release-gate.yml`. Только main, три режима. [Actions](https://github.com/geometry8x8/geometry-widgets/actions). Inputs: точные 40-символьные commit SHA, не плавающие refs. Источник проверяется снова, перед стадией проверяется текущее состояние origin/widgets. Код и данные эфира не обновляются автоматически.
+| Режим | Ввод | Результат |
+|---|---|---|
+| prepare | source_sha (точный исходник), baseline_sha (текущий widgets HEAD) | Stage artifact с исходными файлами и staging/release.json: версия, source SHA, предыдущий Pages SHA, digest корня, список всех release scope путей / blob SHA / mode. Не пишет в репозиторий |
+| verify-staging | source_sha, baseline_sha, staging_sha (предложенный кандидат) | Проверяет одного parent на baseline, неизменность всех production/root и непредусмотренных путей, полное совпадение staging scope и манифеста |
+| verify-production | source_sha, baseline_sha, staging_sha, candidate_sha (предложенный production commit) | Требует текущий widgets HEAD = staging_sha, неизменность staging и путей вне scope, побайтовое соответствие staging, корректный approval record. Без успешной проверки не публиковать |
+ 
+Кандидатный commit должен быть доступен в Git до проверки, например отдельная временная ветка release-candidate/…; не обновлять widgets для проверки ещё не утверждённого production. Артефакт хранится 14 дней. Контроллером release scope пока является Atmosphere 448×1344 + общие компоненты/assets/config/services/events/licenses. Другие форматы (Clock/Diagnostics) и независимые root файлы вне scope защищены от изменения. При расширении scope — оценить всех потребителей общих модулей и адаптировать gate; никаких broad sync всего исходника в Pages.
+
+## 3. Операционный порядок
+1. Development commit → зелёный CI (G1).
+2. Запустить prepare с текущим baseline. Создать **один candidate commit, parent=baseline**, изменяющий только scope внутри staging/ и staging/release.json. Старые файлы scope, которых нет в манифесте, удалить только там; сохранить staging/index.html и вспомогательные файлы вне scope, production root и архив. Не выкладывать zip поверх всего widgets. Режим verify-staging на этом SHA должен дать PASS, затем authorised maintainer переносит точный проверенный commit в widgets с expected SHA, без force. Проверить Pages и staging lab; при неудаче дальше не идти.
+3. G2/G3: staging lab, cold/warm, сеть, цикл эфира, аппаратная приёмка согласно риску; записать доказательства. G4: явное решение оператора для этого неизменного manifest/source/staging SHA.
+4. Сделать **один production candidate commit, parent=staging_sha**: перенести тот же манифестированный scope из staging в корень (включая согласованные удаления только в scope), сохранить staging целиком, добавить `release/approval.json`. Проверить verify-production на candidate SHA до смены widgets HEAD. Пример записи (не реальное согласование):
+```json
+{
+  "schemaVersion": 1,
+  "version": "0.8.6-alpha",
+  "sourceCommit": "FULL_SOURCE_SHA",
+  "stagingCommit": "FULL_STAGING_SHA",
+  "previousProductionCommit": "FULL_BASELINE_SHA",
+  "manifestDigest": "SHA256_FROM_GATE_OUTPUT",
+  "status": "approved",
+  "approvedBy": "public operator role or account",
+  "approvedAt": "YYYY-MM-DDTHH:mm:ss+06:00",
+  "gates": {"G1":"pass","G2":"pass","G3":"pass","G4":"pass"},
+  "evidence": ["actual CI run, staging check and physical acceptance references"]
+}
+```
+Никогда не заполнять примерные значения или G3/G4 pass без доказательств/разрешения; JSON не доказывает личность согласовавшего. Техническая проверка связывает решение и точный артефакт, а не самостоятельно утверждает его.
+5. При PASS оператор/authorized maintainer выполняет non-force update widgets с expected SHA=staging_sha, публикуя именно candidate_sha; source main синхронизируется только согласованными файлами по release protocol. Если refs сдвинулись — остановиться и повторить gate от актуального baseline. Проверить Pages success и фактический эфир; при дефекте rollback новым коммитом, сохраняя staging и погодные данные.
+
+## 4. Границы автоматизации
+- Пока publication steps выполняются оператором, не workflow. Read-only workflow не обладает возможностью изменения refs; поэтому случайный запуск или тест не изменит эфир. Запрещено публиковать вручную в обход gate; **branch protection/обязательные PR status checks** пока не настроены. Это означает, что администратор технически может обойти регламент прямым push. Настройка защищённой publication branch/PR проверки — последующий этап после подтверждения реального CI; потребует безопасной установки проверочного workflow в publication branch и настройки правил, без изменения runtime. Не выдавать текущую автоматику за непреодолимую защиту.
+- Не включать auto-deploy из development, auto merge, GITHUB_TOKEN push в Pages или хранение долгоживущего PAT. Погодный workflow независим.
+- Нет автоматической физической приёмки или proof-of-play: обязательны Lab/оператор/HUIDU evidence. Стадийные тесты не меняют программы в HUIDU.

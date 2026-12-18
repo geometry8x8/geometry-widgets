@@ -1,0 +1,155 @@
+"""Read-only tree verification + staging artifact generation. Never pushes refs."""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+# Current first-class release scope. Shared runtime is included; expand only
+# after testing all consumers of any shared changes. Legacy widgets stay put.
+PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
+            "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/")
+MANIFEST = "staging/release.json"
+APPROVAL = "release/approval.json"
+
+def require(condition, explanation):
+    if not condition:
+        raise ValueError(explanation)
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args])
+
+def commit(repo, ref):
+    require(bool(re.fullmatch(r"[a-f0-9]{40}", ref or "")), "full commit SHA required")
+    actual = git(repo, "rev-parse", "--verify", ref + "^{commit}").decode().strip()
+    require(actual == ref, "not an exact commit")
+    return ref
+
+def tree(repo, ref):
+    result = {}
+    for entry in git(repo, "ls-tree", "-r", "-z", "--full-tree", commit(repo, ref)).split(b"\0"):
+        if not entry:
+            continue
+        meta, path = entry.split(b"\t", 1)
+        mode, kind, sha = meta.decode().split()
+        result[path.decode()] = {"mode": mode, "type": kind, "sha": sha}
+    return result
+
+def blob(repo, item):
+    require(item["type"] == "blob", "non-blob object")
+    return git(repo, "cat-file", "blob", item["sha"])
+
+def json_file(repo, files, path):
+    require(path in files, f"missing {path}")
+    return json.loads(blob(repo, files[path]))
+
+def allowed(path):
+    return path.startswith(PREFIXES)
+
+def scope(files):
+    result = {p: e for p, e in files.items() if allowed(p)}
+    for p, e in result.items():
+        require(e["mode"] in {"100644", "100755"} and e["type"] == "blob", f"unsafe artifact {p}")
+        require(not any(x in {"", ".", ".."} for x in p.split("/")), f"unsafe path {p}")
+    require("widgets/448x1344/atmosphere/index.html" in result, "missing entry")
+    require("config/atmosphere.json" in result, "missing config")
+    return result
+
+def root(files):
+    return {p: e for p, e in files.items() if not p.startswith("staging/")}
+
+def digest(files):
+    return hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+def manifest(repo, source, baseline):
+    src = tree(repo, source)
+    b = tree(repo, baseline)
+    version = json_file(repo, src, "config/atmosphere.json")["version"]
+    require(isinstance(version, str) and re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version), "bad version")
+    return {"schemaVersion": 1, "environment": "staging", "version": version,
+            "sourceCommit": source, "productionBaseline": baseline,
+            "productionRootDigest": digest(root(b)),
+            "approval": "not approved for broadcast", "files": scope(src)}
+
+def stage_subset(files):
+    return {p[len("staging/"):]: e for p, e in files.items()
+            if p.startswith("staging/") and allowed(p[len("staging/"):])}
+
+def remainder(files, staging):
+    if staging:
+        return {p: e for p, e in files.items() if p != MANIFEST and
+                not (p.startswith("staging/") and allowed(p[len("staging/"):]))}
+    return {p: e for p, e in files.items() if p != APPROVAL and not allowed(p)}
+
+def parent(repo, sha):
+    return git(repo, "rev-list", "--parents", "-n", "1", commit(repo, sha)).decode().strip().split()[1:]
+
+def verify_staging(repo, source, baseline, staging):
+    b, s = tree(repo, baseline), tree(repo, staging)
+    m = manifest(repo, source, baseline)
+    require(parent(repo, staging) == [baseline], "staging candidate must be one commit on exact Pages baseline")
+    require(root(b) == root(s), "staging altered production/root")
+    require(remainder(b, True) == remainder(s, True), "staging changed unscoped files")
+    require(stage_subset(s) == m["files"], "staging runtime differs from candidate manifest")
+    require(json_file(repo, s, MANIFEST) == m, "staging manifest mismatch")
+    return m
+
+def verify_production(repo, source, baseline, staging, candidate):
+    m = verify_staging(repo, source, baseline, staging)
+    s, c = tree(repo, staging), tree(repo, candidate)
+    require(parent(repo, candidate) == [staging], "production candidate must be one commit on exact staging HEAD")
+    require(remainder(s, False) == remainder(c, False), "production changed staging or non-scope paths")
+    require(scope(root(c)) == m["files"], "production bytes/modes differ from tested staging scope")
+    a = json_file(repo, c, APPROVAL)
+    require(a.get("schemaVersion") == 1 and a.get("version") == m["version"], "approval version mismatch")
+    for key, expected in (("sourceCommit", source), ("stagingCommit", staging),
+                          ("previousProductionCommit", baseline), ("manifestDigest", digest(m))):
+        require(a.get(key) == expected, f"approval {key} mismatch")
+    require(a.get("status") == "approved", "candidate not approved")
+    require(isinstance(a.get("approvedBy"), str) and a["approvedBy"].strip(), "operator name required")
+    require(isinstance(a.get("approvedAt"), str) and a["approvedAt"].strip(), "approval time required")
+    require(a.get("gates") == {g: "pass" for g in ("G1", "G2", "G3", "G4")}, "all prepublication gates must pass")
+    evidence = a.get("evidence")
+    require(isinstance(evidence, list) and evidence and all(isinstance(x, str) and x.strip() for x in evidence),
+            "evidence references required")
+    return m
+
+def prepare(repo, source, baseline, out):
+    m = manifest(repo, source, baseline)
+    out.mkdir(parents=True, exist_ok=False)
+    for p, item in m["files"].items():
+        dest = out / "staging" / p
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(blob(repo, item))
+        if item["mode"] == "100755":
+            dest.chmod(0o755)
+    dst = out / MANIFEST
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(json.dumps(m, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    return m
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-production"))
+    p.add_argument("--repo", default=".", type=Path)
+    p.add_argument("--source", required=True)
+    p.add_argument("--baseline", required=True)
+    p.add_argument("--staging")
+    p.add_argument("--candidate")
+    p.add_argument("--out", type=Path)
+    args = p.parse_args()
+    try:
+        if args.mode == "prepare":
+            require(args.out is not None, "--out required")
+            m = prepare(args.repo, args.source, args.baseline, args.out)
+        elif args.mode == "verify-staging":
+            m = verify_staging(args.repo, args.source, args.baseline, args.staging)
+        else:
+            m = verify_production(args.repo, args.source, args.baseline, args.staging, args.candidate)
+        print(f"PASS {args.mode}: version={m['version']} files={len(m['files'])} manifestDigest={digest(m)}")
+    except (ValueError, OSError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        p.exit(1, f"BLOCKED: {exc}\n")
+
+if __name__ == "__main__":
+    main()

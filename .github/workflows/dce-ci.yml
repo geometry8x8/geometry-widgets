@@ -1,0 +1,33 @@
+name: DCE CI
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dce-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    name: Source validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static checks
+        run: python3 scripts/validate-repository.py .
+      - name: Runtime regression (synthetic, no provider calls)
+        run: node scripts/test-startup.cjs .
+      - name: Release gate negative and positive tests
+        run: python3 scripts/test-release-gate.py
