@@ -1,4 +1,6 @@
 # 0.8.6-alpha startup optimization — staging only
+
+> Историческая запись этапа; статус и эксплуатационные параметры на сегодня проверять по актуальному состоянию. [Актуальное состояние проекта](PROJECT-STATE.md).
 ## Changes
 - Prefetch standard configuration JSON files concurrently; deduplicate within each boot, use authoritative paths from atmosphere.json. Same-version immutable config and brand metadata are read from the isolated versioned cache first; cache miss/error falls back to network.
 - Every config change must bump the release version and all references. Do not edit immutable versioned config in place. The weather cache, its freshness checks, collector and time service remain unchanged.

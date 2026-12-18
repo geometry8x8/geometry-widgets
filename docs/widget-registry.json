@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Developer and AI widget inventory; current release version derives from versionSource, not duplicated here. Not consumed by player or lab yet.",
+  "widgets": [
+    {
+      "id": "atmosphere",
+      "name": "Logo+ Atmosphere",
+      "category": "content",
+      "status": "controlled-production-trial",
+      "resolution": {
+        "width": 448,
+        "height": 1344
+      },
+      "entry": "widgets/448x1344/atmosphere/index.html",
+      "versionSource": "config/atmosphere.json#version",
+      "documentation": "widgets/448x1344/atmosphere/README.md",
+      "productionPath": "widgets/448x1344/atmosphere/",
+      "stagingPath": "staging/widgets/448x1344/atmosphere/",
+      "laboratory": {
+        "entry": "widgets/448x1344/atmosphere/test-lab.html",
+        "controller": "widgets/448x1344/atmosphere/test-lab.js",
+        "scenarios": "config/test-scenarios.json",
+        "diagnostics": "services/diagnostics/test-model.js",
+        "specialized": [
+          "widgets/448x1344/atmosphere/clock-lab.html",
+          "widgets/448x1344/atmosphere/weather-lab.html",
+          "widgets/448x1344/atmosphere/weather-icon-lab.html",
+          "widgets/448x1344/atmosphere/visual-lab.html",
+          "widgets/448x1344/atmosphere/fireworks-lab.html"
+        ]
+      },
+      "config": [
+        "config/atmosphere.json",
+        "config/locales/ru.json",
+        "config/weather-effects.json",
+        "config/weather-zones.json",
+        "events/registry.json"
+      ],
+      "tests": [
+        "scripts/test-startup.cjs"
+      ],
+      "preserve": true
+    },
+    {
+      "id": "clock",
+      "name": "Winter Atmosphere Clock",
+      "category": "content",
+      "status": "retained-prototype",
+      "resolution": {
+        "width": 480,
+        "height": 1200
+      },
+      "entry": "widgets/480x1200/clock/index.html",
+      "versionSource": "widgets/480x1200/clock/README.md",
+      "documentation": "widgets/480x1200/clock/README.md",
+      "productionPath": "widgets/480x1200/clock/",
+      "preserve": true
+    },
+    {
+      "id": "diagnostics",
+      "name": "HUIDU Diagnostics",
+      "category": "engineering-tool",
+      "status": "retained-tool",
+      "resolution": {
+        "width": 384,
+        "height": 1152
+      },
+      "entry": "widgets/384x1152/diagnostics/index.html",
+      "productionPath": "widgets/384x1152/diagnostics/",
+      "resources": [
+        "widgets/384x1152/diagnostics/probe.json"
+      ],
+      "preserve": true
+    }
+  ]
+}

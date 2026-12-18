@@ -1,4 +1,6 @@
 # Logo+ Atmosphere 0.8.6-alpha
+
+> Ниже — история реализации по версиям; старые статусы не являются действующими ограничениями. [Актуальное состояние проекта](../../../docs/PROJECT-STATE.md).
 448×1344, brand 448×192, main 448×1152. Visual design approved by operator; physical pilot acceptance pending. Live MET Norway forecast snapshots, approved original holiday scene, adaptive Canvas effects. Use the [deployment guide](../../../docs/logo-plus-deployment.md) and Test Lab for clean runtime URLs. Historical release notes below retain the state at the time of each release.
 
 ## Visual effects
