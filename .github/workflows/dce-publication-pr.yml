@@ -1,7 +1,7 @@
 name: DCE publication PR
 on:
   pull_request:
-    branches: [widgets]
+    branches: [widgets, ci/publication-gate-test]
     types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
@@ -35,11 +35,11 @@ jobs:
         run: |
           set -euo pipefail
           test "$PR_REPOSITORY" = "$GITHUB_REPOSITORY"
-          test "$BASE_BRANCH" = widgets
+          case "$BASE_BRANCH" in widgets|ci/publication-gate-test) ;; *) exit 1 ;; esac
           [[ "$PR_BASE" =~ ^[0-9a-f]{40}$ && "$PR_HEAD" =~ ^[0-9a-f]{40}$ && "$PR_NUMBER" =~ ^[0-9]+$ ]]
           test "$(git rev-parse HEAD)" = "$PR_BASE"
-          git fetch --no-tags origin refs/heads/widgets:refs/remotes/origin/widgets "refs/pull/$PR_NUMBER/head:refs/remotes/origin/dce-pr-head"
-          test "$(git rev-parse refs/remotes/origin/widgets)" = "$PR_BASE"
+          git fetch --no-tags origin "refs/heads/$BASE_BRANCH:refs/remotes/origin/dce-pr-base" "refs/pull/$PR_NUMBER/head:refs/remotes/origin/dce-pr-head"
+          test "$(git rev-parse refs/remotes/origin/dce-pr-base)" = "$PR_BASE"
           test "$(git rev-parse refs/remotes/origin/dce-pr-head)" = "$PR_HEAD"
           python3 scripts/release-gate.py verify-pr --base "$PR_BASE" --candidate "$PR_HEAD" > "$RUNNER_TEMP/dce-pr.json"
           cat "$RUNNER_TEMP/dce-pr.json"
@@ -49,6 +49,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Rollback restores only a previously approved, exact Git baseline;
+          # historical releases can predate DCE CI. No new source is accepted.
+          if [ "$(jq -er '.kind' "$RUNNER_TEMP/dce-pr.json")" = rollback ]; then
+            echo 'Verified exact previous production baseline; no new source CI required.'
+            exit 0
+          fi
+          jq -e '.kind == "staging" or .kind == "production"' "$RUNNER_TEMP/dce-pr.json"
           source="$(jq -er '.sourceCommit' "$RUNNER_TEMP/dce-pr.json")"
           [[ "$source" =~ ^[0-9a-f]{40}$ ]]
           gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/dce-ci.yml/runs" -f head_sha="$source" -f event=push -f per_page=100 |

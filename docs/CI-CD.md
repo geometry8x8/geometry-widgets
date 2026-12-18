@@ -50,11 +50,33 @@ Workflow: `.github/workflows/dce-release-gate.yml`. Только main, три р
 - Не включать auto-deploy из development, auto merge, GITHUB_TOKEN push в Pages или хранение долгоживущего PAT. Погодный workflow независим.
 - Нет автоматической физической приёмки или proof-of-play: обязательны Lab/оператор/HUIDU evidence. Стадийные тесты не меняют программы в HUIDU.
 
-## 5. Проект PR-барьера публикации (development, не активирован)
+## 5. PR-барьер публикации (development, до активации)
 В исходниках development подготовлена `.github/workflows/dce-publication-pr.yml` и команда `release-gate.py verify-pr --base <actual-widgets-base> --candidate <PR-head>`. Они не изменяют refs, Pages или HUIDU. Workflow ещё не установлен в ветку widgets и не зарегистрирован обязательным check; он не заменяет текущий ручной release gate.
 
 - Проверка классифицирует PR по точным Git-деревьям, а не названию: изменение только staging проходит verify-staging, изменение production — verify-production с фактическим staging SHA и approval. Один parent = актуальный base; пустой PR, смешанное обновление staging/production, чужие файлы, невалидный manifest, отсутствие approval и устаревший base отклоняются.
 - Будущий workflow проверяет только PR из этого репозитория, сверяет актуальные refs, запускает verifier с base commit (не исполняет кандидатный код), требует последний успешный push-run DCE CI для точного source SHA на main/development из GitHub Actions API. Нет contents:write, provider calls или deploy.
 - При внедрении PR-механизма нужен linear history и одно-коммитный candidate; squash меняет commit SHA даже при идентичном дереве. Следующий production approval обязан ссылаться на фактический landed staging SHA, а post-merge gate проверяет идентичность дерева. Не использовать merge-коммит как staging SHA.
-- **До активации**: реализовать и проверить PR-путь аварийного rollback (текущий verify-pr намеренно fail-closed для rollback/engineering bootstrap), провести GitHub smoke в непубликуемой тестовой ветке, подтвердить что статус доступен для required checks, защитить workflow/проверочный код от подмены через review/rules, затем настроить правила. Изменения самой защиты требуют отдельной административной операции. PR check не является доказательством физической приёмки, а файл approval не удостоверяет личность сам по себе.
+- **До активации**: проверить PR-путь staging и rollback в непубликуемой тестовой ветке, подтвердить что статус доступен для required checks, защитить workflow/проверочный код от подмены через review/rules, затем настроить правила. Изменения самой защиты требуют отдельной административной операции. PR check не является доказательством физической приёмки, а файл approval не удостоверяет личность сам по себе.
 - Текущий срок жизни артефакта и HUIDU Hold/Refresh не меняются. До внедрения использовать разделы 1–4. Правила не обеспечивают защиту от владельца, который изменит настройки; сохранять ограниченные права, явное одобрение и контроль.
+
+## 6. Аварийный rollback проверенного runtime
+`python3 scripts/release-gate.py verify-pr --base <current-pages-sha> --candidate <rollback-candidate-sha>` автоматически распознаёт rollback по изменению `release/rollback.json`.
+- Цель — только `previousProductionCommit` последнего применённого корректного approval, ancestor текущего Pages; действующий runtime обязан совпадать с этим утверждением. Для исторического 0.8.6-alpha trial без нового approval разрешён исключительно документированный снимок 0.8.5-alpha из release protocol, если текущий scope точно совпадает с опубликованным trial и история подтверждается. Новые версии не проходят через это исключение.
+- Один commit на актуальный base, полный scope по blob SHA и mode восстанавливается из target; существующие staging, погодные данные, другие форматы, workflows и approval не изменяются. Предыдущий approval остаётся исторической записью, повторный rollback с устаревшим approval блокируется.
+- PR-проверка exact-source CI для rollback заменяется проверкой уже утверждённого предыдущего baseline. Никакой новый runtime через rollback не допускается. Нужны явное одобрение оператора, причина, время, evidence; не подставлять вымышленные записи. Пример схемы (плейсхолдеры, не разрешение):
+```json
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "fromCommit": "CURRENT_PAGES_SHA",
+  "restoreCommit": "APPROVED_PREVIOUS_BASELINE_SHA",
+  "approvedBy": "operator",
+  "approvedAt": "YYYY-MM-DDTHH:mm:ss+06:00",
+  "reason": "described incident",
+  "evidence": ["actual incident and baseline record"]
+}
+```
+Контроль после rollback: Pages success, реальный виджет и экран, статус данных; не откатывать weather-data, не делать force-push.
+
+## 7. Непубликуемый интеграционный тест
+`ci/publication-gate-test` — долговременная тестовая ветка для GitHub PR check; её runtime не привязан к GitHub Pages. Можно создать candidate PR только в неё. Проверять метаданные Pages/source перед любым тестом; не сливать test PR в widgets/main. Тестовая ветка и PR не подменяют G3/G4. Для будущего расширения форматов scope пересматривается при добавлении первого нового content widget, с тестом всех потребителей shared runtime; не включать prototype/diagnostics автоматически.
