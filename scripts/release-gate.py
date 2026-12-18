@@ -9,7 +9,8 @@ from pathlib import Path
 # Current first-class release scope. Shared runtime is included; expand only
 # after testing all consumers of any shared changes. Legacy widgets stay put.
 PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
-            "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/")
+            "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
+            "widgets/480x1200/atmosphere/")
 MANIFEST = "staging/release.json"
 APPROVAL = "release/approval.json"
 ROLLBACK = "release/rollback.json"
