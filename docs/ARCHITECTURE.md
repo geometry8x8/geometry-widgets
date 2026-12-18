@@ -21,7 +21,7 @@ UTC HTTPS → services/time → trusted time → rules/player ← static weather
 |---|---|
 | `widgets/<width>x<height>/<id>/` | Точка входа каждого разрешения, специфичная разметка, README, лабораторные страницы текущего виджета |
 | `core/atmosphere-player.js` | Оркестрация: параметры URL, загрузка/кэш конфигов, запуск сервисов, сцена, погодные поля/прогноз, рендер DOM, диагностика. Большой и плотный по стилю; делить постепенно только в отдельном рефакторинге |
-| `core/atmosphere-rules.js` | Локальная дата, часовой пояс, солнце, сезоны, активные события, countdown; логика без I/O |
+| `core/atmosphere-rules.js` | Локальная дата, часовой пояс, солнце, сезоны, активные события, countdown, выбор русской формы существительного по числу; логика без I/O |
 | `components/atmosphere/player.css` | базовая компоновка 448×1344, общий визуальный стиль, разделение бренда и сцены |
 | `widgets/480x1200/atmosphere/layout.css`, `scripts/generate-atmosphere-480.py` | Общие стили для ширины 480 px и генерация страниц и лабораторий для пяти и шести кабинетов 480×240 |
 | `components/atmosphere/effects.js`, `fireworks.js` | Canvas, частицы, профили FPS, адаптация, XYZ-проекция и салют |
@@ -31,7 +31,7 @@ UTC HTTPS → services/time → trusted time → rules/player ← static weather
 | `services/weather/normalize.js`, `icons.js` | Нормализованные погодные состояния, подписи, day/night, составные иконки. icons.js ~149.5 KB: содержит base64, читать только нужные функции |
 | `services/visual/scene-selector.js`, `lighting.js`, `depth-field.js`, `volume.js` | Выбор утверждённых сцен, solar grading, приближённое Z-поле и маски облаков/тумана |
 | `config/atmosphere.json` | Версия, профиль layout, defaults, сцены/fallback, пути, эффекты, сети, TTL. Изменить версию при любом изменении кэшируемой конфигурации |
-| `config/locales/ru.json` | Подписи и названия месяцев/состояний |
+| `config/locales/ru.json` | Подписи, формы единиц отсчёта и названия месяцев/состояний |
 | `config/weather-effects.json` | Сопоставление погодных символов и эффектов |
 | `config/weather-zones.json` | Укрупнённые клетки для коллектора; не передавать закрытый реестр инвентаря |
 | `events/registry.json` | Праздники: id, region, enabled, priority, recurrence, phases start/end, scene, countdown/effect. Новые сцены и тексты добавлять отдельно |
