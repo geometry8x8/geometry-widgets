@@ -42,7 +42,9 @@ def blob(repo, item):
 
 def json_file(repo, files, path):
     require(path in files, f"missing {path}")
-    return json.loads(blob(repo, files[path]))
+    value = json.loads(blob(repo, files[path]))
+    require(isinstance(value, dict), f"invalid JSON object: {path}")
+    return value
 
 def allowed(path):
     return path.startswith(PREFIXES)
@@ -115,6 +117,28 @@ def verify_production(repo, source, baseline, staging, candidate):
             "evidence references required")
     return m
 
+def verify_pr(repo, base, candidate):
+    """Classify a proposed publication PR from exact Git trees, never its title.
+
+    The caller must supply the actual current widgets base and PR head. The
+    publication workflow must separately verify the source CI and approval.
+    Rollback and engineering-only bootstrap need their own reviewed gates.
+    """
+    b, c = tree(repo, base), tree(repo, candidate)
+    require(parent(repo, candidate) == [base], "PR must be one commit on current Pages base")
+    require(b != c, "empty publication PR")
+    if root(b) == root(c):
+        m = json_file(repo, c, MANIFEST)
+        m = verify_staging(repo, m["sourceCommit"], base, candidate)
+        kind = "staging"
+    else:
+        m = json_file(repo, b, MANIFEST)
+        m = verify_production(repo, m["sourceCommit"], m["productionBaseline"], base, candidate)
+        kind = "production"
+    return {"kind": kind, "sourceCommit": m["sourceCommit"],
+            "version": m["version"], "prBaseCommit": base,
+            "prHeadCommit": candidate, "manifestDigest": digest(m)}
+
 def prepare(repo, source, baseline, out):
     m = manifest(repo, source, baseline)
     out.mkdir(parents=True, exist_ok=False)
@@ -131,15 +155,24 @@ def prepare(repo, source, baseline, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-production"))
+    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-production", "verify-pr"))
     p.add_argument("--repo", default=".", type=Path)
-    p.add_argument("--source", required=True)
-    p.add_argument("--baseline", required=True)
+    p.add_argument("--source")
+    p.add_argument("--baseline")
+    p.add_argument("--base", help="current Pages base (verify-pr)")
     p.add_argument("--staging")
     p.add_argument("--candidate")
     p.add_argument("--out", type=Path)
     args = p.parse_args()
     try:
+        if args.mode == "verify-pr":
+            require(args.base is not None and args.candidate is not None, "--base and --candidate required")
+            require(args.source is None and args.baseline is None and args.staging is None and args.out is None,
+                    "verify-pr derives source and manifest from Git trees")
+            print(json.dumps(verify_pr(args.repo, args.base, args.candidate), sort_keys=True))
+            return
+        require(args.source is not None and args.baseline is not None, "--source and --baseline required")
+        require(args.base is None, "--base is only for verify-pr")
         if args.mode == "prepare":
             require(args.out is not None, "--out required")
             m = prepare(args.repo, args.source, args.baseline, args.out)

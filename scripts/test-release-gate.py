@@ -113,5 +113,55 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifestDigest mismatch"):
             gate.verify_production(self.repo, self.source, self.baseline, self.staging, self.git("rev-parse", "HEAD"))
 
+    def test_pr_classifies_staging_and_production(self):
+        s = gate.verify_pr(self.repo, self.baseline, self.staging)
+        self.assertEqual(s["kind"], "staging")
+        self.assertEqual(s["sourceCommit"], self.source)
+        c = self.promotion()
+        p = gate.verify_pr(self.repo, self.staging, c)
+        self.assertEqual(p["kind"], "production")
+        self.assertEqual(p["manifestDigest"], s["manifestDigest"])
+        self.assertEqual(p["prHeadCommit"], c)
+
+    def test_pr_stale_or_multiple_commits_blocked(self):
+        c = self.promotion()
+        with self.assertRaisesRegex(ValueError, "current Pages base"):
+            gate.verify_pr(self.repo, self.baseline, c)
+
+    def test_pr_mixed_staging_and_root_changes_blocked(self):
+        self.promotion()
+        self.write("staging/widgets/448x1344/atmosphere/index.html", "mixed")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "mixed publication")
+        with self.assertRaisesRegex(ValueError, "non-scope"):
+            gate.verify_pr(self.repo, self.staging, self.git("rev-parse", "HEAD"))
+
+    def test_pr_no_approval_blocked(self):
+        with self.assertRaisesRegex(ValueError, "missing release/approval.json"):
+            gate.verify_pr(self.repo, self.staging, self.promotion(False))
+
+    def test_pr_invalid_manifest_blocked(self):
+        self.write(gate.MANIFEST, "[]")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "invalid manifest")
+        with self.assertRaisesRegex(ValueError, "invalid JSON object"):
+            gate.verify_pr(self.repo, self.baseline, self.git("rev-parse", "HEAD"))
+
+    def test_pr_empty_commit_blocked(self):
+        self.git("commit", "--allow-empty", "-qm", "empty")
+        with self.assertRaisesRegex(ValueError, "empty publication PR"):
+            gate.verify_pr(self.repo, self.staging, self.git("rev-parse", "HEAD"))
+
+    def test_pr_staging_squash_sha_changes_only_identity(self):
+        # GitHub squash generates a new SHA. Subsequent approval must bind to
+        # the actual landed staging commit, not the old PR head.
+        self.git("commit", "--amend", "-qm", "landed squash")
+        landed = self.git("rev-parse", "HEAD")
+        self.assertNotEqual(landed, self.staging)
+        self.assertEqual(gate.verify_pr(self.repo, self.baseline, landed)["manifestDigest"], gate.digest(self.m))
+        self.staging = landed
+        c = self.promotion()
+        self.assertEqual(gate.verify_pr(self.repo, landed, c)["kind"], "production")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
