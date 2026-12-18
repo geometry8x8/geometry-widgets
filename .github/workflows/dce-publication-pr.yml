@@ -1,0 +1,62 @@
+name: DCE publication PR
+on:
+  pull_request:
+    branches: [widgets, ci/publication-gate-test]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dce-publication-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Publication candidate integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Run the verifier from the existing publication base, not PR code.
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact candidate and protected release scope
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$PR_REPOSITORY" = "$GITHUB_REPOSITORY"
+          case "$BASE_BRANCH" in widgets|ci/publication-gate-test) ;; *) exit 1 ;; esac
+          [[ "$PR_BASE" =~ ^[0-9a-f]{40}$ && "$PR_HEAD" =~ ^[0-9a-f]{40}$ && "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$PR_BASE"
+          git fetch --no-tags origin "refs/heads/$BASE_BRANCH:refs/remotes/origin/dce-pr-base" "refs/pull/$PR_NUMBER/head:refs/remotes/origin/dce-pr-head"
+          test "$(git rev-parse refs/remotes/origin/dce-pr-base)" = "$PR_BASE"
+          test "$(git rev-parse refs/remotes/origin/dce-pr-head)" = "$PR_HEAD"
+          python3 scripts/release-gate.py verify-pr --base "$PR_BASE" --candidate "$PR_HEAD" > "$RUNNER_TEMP/dce-pr.json"
+          cat "$RUNNER_TEMP/dce-pr.json"
+      - name: Require successful exact-source DCE CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Rollback restores only a previously approved, exact Git baseline;
+          # historical releases can predate DCE CI. No new source is accepted.
+          if [ "$(jq -er '.kind' "$RUNNER_TEMP/dce-pr.json")" = rollback ]; then
+            echo 'Verified exact previous production baseline; no new source CI required.'
+            exit 0
+          fi
+          jq -e '.kind == "staging" or .kind == "production"' "$RUNNER_TEMP/dce-pr.json"
+          source="$(jq -er '.sourceCommit' "$RUNNER_TEMP/dce-pr.json")"
+          [[ "$source" =~ ^[0-9a-f]{40}$ ]]
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/dce-ci.yml/runs" -f head_sha="$source" -f event=push -f per_page=100 |
+            jq -e --arg sha "$source" '[.workflow_runs[] | select(.head_sha == $sha and .event == "push" and (.head_branch == "main" or .head_branch == "development"))] | sort_by(.created_at, .id) | last | . != null and .status == "completed" and .conclusion == "success"'
