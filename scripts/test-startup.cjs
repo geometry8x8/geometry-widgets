@@ -1,9 +1,9 @@
 "use strict";
 // Deterministic runtime regression; DOM, image decode and XHR delays are simulated. Not a browser/LED benchmark.
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const T=Date.UTC(2026,11,17,4), zone="42.85,74.60";
+const T=Date.UTC(2026,11,17,4), zone="42.85,74.60", balykchyZone="42.45,76.20";
 const rows=Array.from({length:93},(_,i)=>({time:T+(i-3)*3600000,periodHours:1,temp:-3+i%6,symbol:"snow",wind:4,precip:.3}));
-const weather={schemaVersion:1,provider:"MET Norway",locations:{[zone]:{zone:{id:zone},updated:T-120000,checkedAt:T-60000,rows}}};
+const weather={schemaVersion:1,provider:"MET Norway",locations:Object.fromEntries([zone,balykchyZone].map(id=>[id,{zone:{id},updated:T-120000,checkedAt:T-60000,rows}]))};
 const modules=['core/atmosphere-rules.js','services/visual/depth-field.js','services/visual/lighting.js','services/time/index.js','components/clock/segment.js','services/weather/icons.js','services/weather/normalize.js','services/visual/scene-selector.js','services/weather/snapshot.js','core/atmosphere-player.js'];
 const fastBackground = root => fs.readFileSync(root+'/core/atmosphere-player.js','utf8').includes('first-frame');
 function run(root, storage={}, opts={}){
@@ -13,6 +13,9 @@ function run(root, storage={}, opts={}){
  const [width,height]=format.split('x').map(Number);
  const path='/widgets/'+format+'/atmosphere/index.html';
  const entry=fs.readFileSync(root+path,'utf8');
+ const locationQuery=opts.balykchy?'?lat=42.45&lon=76.20&location=Балыкчы':
+  opts.statusSite?'?lat=42.829248&lon=74.578755&alt=860&azimuth=283&location=Бишкек':
+  '?lat=42.829518&lon=74.579048&alt=857&azimuth=103&location=Бишкек';
  const [,canvasWidth,canvasHeight]=entry.match(/id="sky" width="(\d+)" height="(\d+)"/).map(Number);
  let effectGeometry, effectScene;
  const time=(fn,ms,repeat=0)=>{let id=nextId++;queue.push({at:t+ms,id,fn,repeat});return id;};
@@ -38,7 +41,7 @@ function run(root, storage={}, opts={}){
   }
   abort(){this.aborted=true;}
  }
- let win={document:doc,location:{pathname:'/staging'+path,search:(opts.statusSite?'?lat=42.829248&lon=74.578755&alt=860&azimuth=283':'?lat=42.829518&lon=74.579048&alt=857&azimuth=103')+'&location=Бишкек&tz=Asia%2FBishkek&clock=segment&quality=max&brand=geometriya&region=kgz&diagnostics=1'+(opts.preview||'')},localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>storage[k]=v},performance:{now:()=>t},innerWidth:width*(opts.viewportScale||1),innerHeight:height*(opts.viewportScale||1),addEventListener(){},console:{error:(...a)=>errors.push(a.join(' ')),warn:(...a)=>errors.push(a.join(' '))},setTimeout:(f,m)=>time(f,m),setInterval:(f,m)=>time(f,m,m)};
+ let win={document:doc,location:{pathname:'/staging'+path,search:locationQuery+'&tz=Asia%2FBishkek&clock=segment&quality=max&brand=geometriya&region=kgz&diagnostics=1'+(opts.preview||'')},localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>storage[k]=v},performance:{now:()=>t},innerWidth:width*(opts.viewportScale||1),innerHeight:height*(opts.viewportScale||1),addEventListener(){},console:{error:(...a)=>errors.push(a.join(' ')),warn:(...a)=>errors.push(a.join(' '))},setTimeout:(f,m)=>time(f,m),setInterval:(f,m)=>time(f,m,m)};
  win.DCEEffects=(canvas, scene)=>{
   effectGeometry=[canvas.width,canvas.height];
   effectScene=scene;
@@ -59,7 +62,7 @@ for(const root of roots){
  const optimized=fastBackground(root);
  let storage={}; const cold=run(root,storage),warm=run(root,storage), offline=run(root,storage,{configFail:true,weatherFail:true}),noTime=run(root,storage,{timeFail:true}),fallback=run(root,storage,{primaryFail:true});
  const warmNoCache=run(root,{}, {weatherFail:true});
- let stale=JSON.parse(JSON.stringify(weather));stale.locations[zone].checkedAt=T-7*3600000;const bad=run(root,{}, {weather:stale});
+ let stale=JSON.parse(JSON.stringify(weather));for(const place of Object.values(stale.locations))place.checkedAt=T-7*3600000;const bad=run(root,{}, {weather:stale});
  for(const r of [cold,warm,offline,fallback]){assert.equal(r.date,'17 декабря 2026');assert(r.weatherVisible);assert(r.forecastVisible);assert.equal(r.clock,'10:00');assert.equal(r.errors.length,0,r.errors.join('|'));assert.equal(r.temperature,'+0°'.replace('+',''));assert(r.track.clock>=0);}
  assert(!noTime.date&&!noTime.weatherVisible&&!noTime.forecastVisible);
  assert(!warmNoCache.weatherVisible&&!bad.weatherVisible);
@@ -67,26 +70,26 @@ for(const root of roots){
  const status=run(root,{}, {statusSite:true});assert.equal(status.date,cold.date);assert.deepStrictEqual(status.forecast,cold.forecast);assert(status.weatherVisible);
  const ny=run(root,{}, {preview:'&preview=1&at=2026-12-31T18%3A05%3A00Z'});assert.equal(ny.date,'1 января 2027');assert(!ny.inspect.countdown);assert.equal(ny.inspect.scene,'new-year');assert(!ny.reqs.some(x=>x.path.includes('exact-time')||x.path.includes('raw.githubusercontent.com')));
  if(optimized){assert(cold.track.weather<cold.track.clock+400);assert(warm.track.clock<cold.track.clock);assert.equal(warm.reqs.filter(x=>x.path.startsWith('../../../')).length,0);assert(!noTime.track.clock);}
- const format='480x1200';
- if(fs.existsSync(root+'/widgets/'+format+'/atmosphere/index.html')){
-  const live=run(root,{}, {format});
+ for(const [format,sceneHeight,shift,balykchy] of [['480x1200',960,'103px',false],['480x1440',1200,'129px',true]]){
+  if(!fs.existsSync(root+'/widgets/'+format+'/atmosphere/index.html'))continue;
+  const live=run(root,{}, {format,balykchy});
   assert.equal(live.zoom,1);
-  assert.deepStrictEqual(live.effectGeometry,[480,960]);
-  assert.equal(live.countdownShift,'103px');
+  assert.deepStrictEqual(live.effectGeometry,[480,sceneHeight]);
+  assert.equal(live.countdownShift,shift);
   assert.equal(live.clock,cold.clock);
   assert.equal(live.date,cold.date);
   assert.equal(live.temperature,cold.temperature);
   assert.deepStrictEqual(live.forecast,cold.forecast);
   assert(live.weatherVisible&&live.forecastVisible&&live.inspect.countdown);
   assert.equal(live.errors.length,0,live.errors.join('|'));
-  const demo=run(root,{}, {format,viewportScale:.5,preview:'&preview=1&at=2026-12-31T18%3A05%3A00Z'});
+  const demo=run(root,{}, {format,balykchy,viewportScale:.5,preview:'&preview=1&at=2026-12-31T18%3A05%3A00Z'});
   assert.equal(demo.zoom,.5);
   assert.equal(demo.effect,'fireworks');
   assert(!demo.inspect.countdown);
   assert.equal(demo.inspect.scene,'new-year');
   assert(!demo.reqs.some(x=>x.path.includes('exact-time')||x.path.includes('raw.githubusercontent.com')));
-  assert(!run(root,{}, {format,weather:stale}).weatherVisible);
-  console.log('PASS 480×1200 native and scaled geometry, live data parity, stale weather and New Year mode');
+  assert(!run(root,{}, {format,balykchy,weather:stale}).weatherVisible);
+  console.log('PASS',format,'native and scaled geometry, live data parity, stale weather and New Year mode');
  }
 }
 if(roots.length===2){let a=run(roots[0]),b=run(roots[1]);assert.deepStrictEqual(a.forecast,b.forecast);assert.deepStrictEqual(a.temperature,b.temperature);}
