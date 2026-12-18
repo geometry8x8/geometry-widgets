@@ -1,4 +1,6 @@
 # Logo+ acceptance checklist (v0.8.0-alpha)
+
+> Чек-лист применяется и к будущим версиям; номера версии и первоначальные условия относятся к исходному пилоту. [Актуальное состояние проекта](PROJECT-STATE.md).
 Test HD-A3L and HD-A5L separately with the actual firmware/webview and 448×1344 layout. Use real URL with diagnostics=1; separately use preview=1&weather=heavysnow and rain/fog scenarios. No extra servers.
 1. Baseline: clock, Adilet tree, current and two-day icons, date and countdown; verify no clipping at native pixels.
 2. Observe diagnostics at least 5 min for each quality; record actual FPS, draw duration, quality changes, heap if available, visible stutter. Initial targets (not measured): lite >=12 FPS, cinematic >=18 FPS, max >=24 FPS, no reset or progressive heap growth.

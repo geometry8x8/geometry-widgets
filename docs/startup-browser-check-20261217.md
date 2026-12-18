@@ -1,4 +1,6 @@
 # Staging 0.8.6-alpha — browser smoke test 2026-12-17 (Asia/Bishkek)
+
+> Историческая запись этапа; статус и эксплуатационные параметры на сегодня проверять по актуальному состоянию. [Актуальное состояние проекта](PROJECT-STATE.md).
 Runtime source: 88ff932ba8c65384261fe89bff7622ef3de4b6e4
 Pages publication: 887c97bb387ff89c1dbfb2ae5a46383359249cce; run 49979889754 completed successfully.
 Production baseline 77c210317ca4eee3efa540abae52df5a8ebae255 is unchanged; all 106 non-staging entries match previous Pages tree. Production read-only browser check reported 0.8.5-alpha and matching live weather/forecast.

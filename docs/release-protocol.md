@@ -1,5 +1,5 @@
 # DCE release and deployment protocol
-Production baseline: 0.8.5-alpha, commit 77c210317ca4eee3efa540abae52df5a8ebae255, validated on two operational Logo+ displays as reported by operator 2026-12-16. No full 24h acceptance recorded yet.
+Current production: 0.8.6-alpha controlled field trial approved 2026-12-17; see [PROJECT-STATE.md](PROJECT-STATE.md) and [trial record](production-v0.8.6-alpha-trial-20261217.md). Previous rollback baseline: 0.8.5-alpha, commit 77c210317ca4eee3efa540abae52df5a8ebae255, validated on two operational Logo+ displays as reported by operator 2026-12-16. No full 24h acceptance recorded yet.
 ## Environments
 - `main`: approved production source and existing MET Norway collector; no unapproved feature changes.
 - `widgets`: GitHub Pages publication; root is production, `staging/` is isolated static test copy. Never replace root with development tree.
@@ -15,3 +15,6 @@ Create a commit on widgets based on its current head; replace only staging/ tree
 4. Roll back via a new commit restoring previous production tree while preserving current staging directory, then verify Pages deployment and physical displays. Do not force push or restore weather-data; retain current weather JSON and all permanent URLs. For 0.8.5 exact root restore use baseline 77c210317ca4eee3efa540abae52df5a8ebae255.
 ## Gates
 Compare tree hashes before publishing, run JS syntax and functional regression, record actual startup metrics (cold/warm, clock visible, background ready, weather visible), no fake/live fallback data. No new provider requests from test clients; they read existing JSON. No new paid infrastructure. Branch permissions not enforced by this document; authorized maintainers must follow it until repository protections are configured.
+
+## Documentation-only changes
+Source documentation (AGENTS, README, docs) can be committed independently to main/development without deploying Pages or changing runtime versions. Source docs and published docs may differ; compare actual runtime/assets/config paths by hash, not blanket equality of source and publication. Preserve all root runtime blobs when publishing staging. Current state, exact source/release refs and operator approval are recorded in PROJECT-STATE.md; do not move archived production refs. All branch updates require inspecting the current head and non-force updates. See [ENGINEERING.md](ENGINEERING.md).

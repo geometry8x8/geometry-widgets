@@ -1,4 +1,6 @@
 # Logo+ Atmosphere — Pilot deployment
+
+> Историческая запись этапа; статус и эксплуатационные параметры на сегодня проверять по актуальному состоянию. [Актуальное состояние проекта](PROJECT-STATE.md).
 **Release:** 0.8.0-alpha. Visual design approved by Adilet as reported by the operator on 2026-12-16. Physical acceptance not yet recorded. Approved code baseline: eaac8ab4859da4757e03454be3719b5317c710a4.
 
 ## 1. Scope
