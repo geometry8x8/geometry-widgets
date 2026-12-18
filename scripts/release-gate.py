@@ -164,6 +164,33 @@ def verify_rollback(repo, base, candidate):
             "version": json_file(repo, t, "config/atmosphere.json")["version"],
             "prBaseCommit": base, "prHeadCommit": candidate, "restoredScopeDigest": digest(restored)}
 
+RETIRED_FORMAT_PATHS = ("widgets/480x1200/", "widgets/384x1152/")
+RETIREMENT_RECORD = "release/retired-formats.json"
+RETIREMENT_NAVIGATION = {"index.html", "README.md", "docs/huidu-acceptance.md"}
+
+def verify_format_retirement(repo, base_files, candidate_files):
+    """Allow the one-time removal of both retired formats and their navigation."""
+    for prefix in RETIRED_FORMAT_PATHS:
+        require(any(p.startswith(prefix) for p in base_files), f"no files to retire: {prefix}")
+        require(not any(p.startswith(prefix) for p in candidate_files), f"incomplete retirement: {prefix}")
+    changed = {p for p in base_files.keys() | candidate_files.keys()
+               if base_files.get(p) != candidate_files.get(p)}
+    allowed_changes = RETIREMENT_NAVIGATION | {RETIREMENT_RECORD}
+    require(all(p in allowed_changes or p.startswith(RETIRED_FORMAT_PATHS) for p in changed),
+            "format retirement changed unrelated files")
+    require(RETIREMENT_RECORD not in base_files, "format retirement already applied")
+    require(candidate_files[RETIREMENT_RECORD]["mode"] == "100644", "invalid retirement record mode")
+    record = json_file(repo, candidate_files, RETIREMENT_RECORD)
+    require(set(record) == {"sourceCommit"}, "invalid retirement record")
+    source = commit(repo, record["sourceCommit"])
+    source_files = tree(repo, source)
+    require(not any(p.startswith(RETIRED_FORMAT_PATHS) for p in source_files),
+            "retired formats still exist in tested source")
+    for path in RETIREMENT_NAVIGATION:
+        require(path in candidate_files and candidate_files[path] == source_files.get(path),
+                f"retirement navigation differs from tested source: {path}")
+    return {"kind": "retire-formats", "sourceCommit": source}
+
 def verify_pr(repo, base, candidate):
     """Classify a proposed publication PR from exact Git trees, never its title.
 
@@ -174,6 +201,8 @@ def verify_pr(repo, base, candidate):
     b, c = tree(repo, base), tree(repo, candidate)
     require(parent(repo, candidate) == [base], "PR must be one commit on current Pages base")
     require(b != c, "empty publication PR")
+    if b.get(RETIREMENT_RECORD) != c.get(RETIREMENT_RECORD):
+        return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
         return verify_rollback(repo, base, candidate)
     if root(b) == root(c):
