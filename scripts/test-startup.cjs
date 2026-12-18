@@ -33,7 +33,7 @@ function run(root, storage={}, opts={}){
   send(){const u=this.url,p=u.split('?')[0],cfg=p.startsWith('../../../'),exact=u.includes('exact-time'),utc=u.includes('utctime.app'),remote=!cfg&&!exact&&!utc; reqs.push({t,path:p});const delay=cfg?120:remote?350:220;
    time(()=>{if(this.aborted)return;let val=null,status=200;
     try {if(cfg){if(opts.configFail)throw Error('offline');val=JSON.parse(fs.readFileSync(root+'/'+p.slice(9),'utf8'));}
-     else if(exact||utc){if(opts.timeFail||(exact&&opts.primaryFail))throw Error('time offline');val={reference:{synced:true},unixtime_ms:T+t,unix_ms:T+t};}
+     else if(exact||utc){if(opts.timeFail||(exact&&opts.primaryFail))throw Error('time offline');const now=(opts.now??T)+t;val={reference:{synced:true},unixtime_ms:now,unix_ms:now};}
      else {if(opts.weatherFail)throw Error('weather offline');val=opts.weather||weather;}
     }catch(e){status=503;}
     this.status=status;this.responseText=JSON.stringify(val);this.readyState=4;this.onreadystatechange?.();
@@ -53,9 +53,49 @@ function run(root, storage={}, opts={}){
  const limit=opts.limit||1800; while(queue.length){queue.sort((a,b)=>a.at-b.at||a.id-b.id);let q=queue.shift();if(q.at>limit)break;if(cleared.has(q.id))continue;t=q.at;q.fn();if(q.repeat&&!cleared.has(q.id))queue.push({...q,at:t+q.repeat});}
  const q=win.DCEInspect?.(), text=id=>doc.getElementById(id).textContent;
  return {track,reqs,errors,date:text('date'),temperature:text('temp'),forecast:[text('f1'),text('f2')],clock:doc.getElementById('clock').getAttribute('data-clock-value'),inspect:q,weatherVisible:!doc.getElementById('weather').classList.contains('hidden'),forecastVisible:!doc.getElementById('forecast').classList.contains('hidden'),storage,
+  countdownText:['days','hours','minutes'].map(unit=>text(unit)+' '+text(unit+'Label')),
   effectGeometry, effect:effectScene?.().effect,
   zoom:doc.getElementById('stage').style['--zoom'],
   countdownShift:doc.getElementById('main').style['--countdown-shift']};
+}
+// Verify the displayed text through the normal player entry for each format.
+function testCountdown(root, format){
+ const newYear=Date.UTC(2026,11,31,18);
+ const cases=[
+  [1,3,5,['01 ДЕНЬ','03 ЧАСА','05 МИНУТ']],
+  [2,21,24,['02 ДНЯ','21 ЧАС','24 МИНУТЫ']],
+  [13,11,14,['13 ДНЕЙ','11 ЧАСОВ','14 МИНУТ']],
+  [21,1,31,['21 ДЕНЬ','01 ЧАС','31 МИНУТА']],
+  [22,4,12,['22 ДНЯ','04 ЧАСА','12 МИНУТ']],
+  [0,0,0,['00 ДНЕЙ','00 ЧАСОВ','00 МИНУТ']]
+ ];
+ for(const [days,hours,minutes,expected] of cases){
+  const at=new Date(newYear-(days*1440+hours*60+minutes)*60000-30000).toISOString();
+  const result=run(root,{}, {format,preview:'&preview=1&at='+encodeURIComponent(at)});
+  assert(result.inspect.countdown);
+  assert.deepStrictEqual(result.countdownText,expected,format+' '+at);
+  assert.equal(result.errors.length,0,result.errors.join('|'));
+ }
+ // Let the real render loop cross a minute boundary without reloading the player.
+ for(const [before,after] of [[5,'04 МИНУТЫ'],[2,'01 МИНУТА'],[1,'00 МИНУТ'],[11,'10 МИНУТ'],[21,'20 МИНУТ']]){
+  const result=run(root,{}, {format,now:newYear-before*60000-1000,limit:3000});
+  assert(result.inspect.countdown);
+  assert.equal(result.countdownText[2],after,format+' minute transition '+before);
+  assert.equal(result.errors.length,0,result.errors.join('|'));
+ }
+ for(const [before,expected] of [
+  [5*60,['00 ДНЕЙ','04 ЧАСА','59 МИНУТ']],
+  [2*1440,['01 ДЕНЬ','23 ЧАСА','59 МИНУТ']],
+  [1440,['00 ДНЕЙ','23 ЧАСА','59 МИНУТ']]
+ ]){
+  const result=run(root,{}, {format,now:newYear-before*60000-1000,limit:3000});
+  assert(result.inspect.countdown);
+  assert.deepStrictEqual(result.countdownText,expected,format+' rollover '+before);
+  assert.equal(result.errors.length,0,result.errors.join('|'));
+ }
+ const boundary=run(root,{}, {format,now:newYear-1000,limit:3000});
+ assert(!boundary.inspect.countdown);
+ console.log('PASS',format,'Russian countdown forms, leading zeros and live transitions');
 }
 const roots=process.argv.slice(2);if(!roots.length)roots.push('.');
 for(const root of roots){
@@ -70,6 +110,17 @@ for(const root of roots){
  const status=run(root,{}, {statusSite:true});assert.equal(status.date,cold.date);assert.deepStrictEqual(status.forecast,cold.forecast);assert(status.weatherVisible);
  const ny=run(root,{}, {preview:'&preview=1&at=2026-12-31T18%3A05%3A00Z'});assert.equal(ny.date,'1 января 2027');assert(!ny.inspect.countdown);assert.equal(ny.inspect.scene,'new-year');assert(!ny.reqs.some(x=>x.path.includes('exact-time')||x.path.includes('raw.githubusercontent.com')));
  if(optimized){assert(cold.track.weather<cold.track.clock+400);assert(warm.track.clock<cold.track.clock);assert.equal(warm.reqs.filter(x=>x.path.startsWith('../../../')).length,0);assert(!noTime.track.clock);}
+ const rulesContext=vm.createContext({window:{}});
+ vm.runInContext(fs.readFileSync(root+'/core/atmosphere-rules.js','utf8'),rulesContext);
+ const plural=rulesContext.window.DCERules.russianPluralForm;
+ assert.equal(typeof plural,'function');
+ for(const n of [1,21,31,101,121])assert.equal(plural(n),'one');
+ for(const n of [2,3,4,22,23,24,102,104,124])assert.equal(plural(n),'few');
+ for(const n of [0,5,9,10,11,12,13,14,15,20,25,100,111,112,113,114])assert.equal(plural(n),'many');
+ const registry=JSON.parse(fs.readFileSync(root+'/docs/widget-registry.json','utf8'));
+ for(const widget of registry.widgets.filter(item=>item.id==='atmosphere')){
+  testCountdown(root,widget.resolution.width+'x'+widget.resolution.height);
+ }
  for(const [format,sceneHeight,shift,balykchy] of [['480x1200',960,'103px',false],['480x1440',1200,'129px',true]]){
   if(!fs.existsSync(root+'/widgets/'+format+'/atmosphere/index.html'))continue;
   const live=run(root,{}, {format,balykchy});
