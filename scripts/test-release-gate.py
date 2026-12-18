@@ -252,5 +252,26 @@ class Gates(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unknown legacy production runtime"):
                 gate.verify_pr(self.repo, base, candidate)
 
+    def test_retirement_accepts_only_tested_navigation_and_retired_formats(self):
+        self.write("widgets/384x1152/diagnostics/index.html", "obsolete")
+        base = self.save("baseline with both formats")
+        for prefix in gate.RETIRED_FORMAT_PATHS:
+            for path in (self.repo / prefix).rglob("*"):
+                if path.is_file():
+                    path.unlink()
+        for path in gate.RETIREMENT_NAVIGATION:
+            self.write(path, "updated navigation")
+        source = self.save("tested cleanup")
+        self.git("checkout", "-q", "--detach", base)
+        self.git("read-tree", "--reset", "-u", source)
+        self.write(gate.RETIREMENT_RECORD, json.dumps({"sourceCommit": source}))
+        candidate = self.save("retirement candidate")
+        self.assertEqual(gate.verify_pr(self.repo, base, candidate)["sourceCommit"], source)
+        self.write("widgets/448x1344/atmosphere/index.html", "unexpected runtime")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "invalid retirement")
+        with self.assertRaisesRegex(ValueError, "unrelated files"):
+            gate.verify_pr(self.repo, base, self.git("rev-parse", "HEAD"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
