@@ -20,7 +20,7 @@ Workflow: `.github/workflows/dce-release-gate.yml`. Только main, три р
 | verify-staging | source_sha, baseline_sha, staging_sha (предложенный кандидат) | Проверяет одного parent на baseline, неизменность всех production/root и непредусмотренных путей, полное совпадение staging scope и манифеста |
 | verify-production | source_sha, baseline_sha, staging_sha, candidate_sha (предложенный production commit) | Требует текущий widgets HEAD = staging_sha, неизменность staging и путей вне scope, побайтовое соответствие staging, корректный approval record. Без успешной проверки не публиковать |
  
-Кандидатный commit должен быть доступен в Git до проверки, например отдельная временная ветка release-candidate/…; не обновлять widgets для проверки ещё не утверждённого production. Артефакт хранится 14 дней. Контроллером release scope пока является Atmosphere 448×1344 + общие компоненты/assets/config/services/events/licenses. Другие форматы (Clock/Diagnostics) и независимые root файлы вне scope защищены от изменения. При расширении scope — оценить всех потребителей общих модулей и адаптировать gate; никаких broad sync всего исходника в Pages.
+Кандидатный commit должен быть доступен в Git до проверки, например отдельная временная ветка release-candidate/…; не обновлять widgets для проверки ещё не утверждённого production. Артефакт хранится 14 дней. В release scope входят Atmosphere 448×1344 и 480×1200, общие компоненты, assets, config, services, events и licenses. Независимые root-файлы вне scope защищены от изменения. При расширении scope — оценить всех потребителей общих модулей и адаптировать gate; никаких broad sync всего исходника в Pages.
 
 ## 3. Операционный порядок
 1. Development commit → зелёный CI (G1).
