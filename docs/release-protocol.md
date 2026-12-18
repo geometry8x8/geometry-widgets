@@ -1,5 +1,5 @@
 # DCE release and deployment protocol
-Current production: 0.8.6-alpha controlled field trial approved 2026-12-17; see [PROJECT-STATE.md](PROJECT-STATE.md) and [trial record](production-v0.8.6-alpha-trial-20261217.md). Previous rollback baseline: 0.8.5-alpha, commit 77c210317ca4eee3efa540abae52df5a8ebae255, validated on two operational Logo+ displays as reported by operator 2026-12-16. No full 24h acceptance recorded yet.
+Current production: Atmosphere 0.9.0-alpha for 448×1344 and 480×1200, approved 2026-12-18 ([release PR](https://github.com/geometry8x8/geometry-widgets/pull/5)). Its rollback target is the exact previous production snapshot `70434682591e04f210f83da29c905cf7de99ff00`. The historical 0.8.5-alpha baseline is retained at `77c210317ca4eee3efa540abae52df5a8ebae255`.
 ## Environments
 - `main`: approved production source and existing MET Norway collector; no unapproved feature changes.
 - `widgets`: GitHub Pages publication; root is production, `staging/` is isolated static test copy. Never replace root with development tree.

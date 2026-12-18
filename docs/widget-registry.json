@@ -40,6 +40,52 @@
         "scripts/test-startup.cjs"
       ],
       "preserve": true
+    },
+    {
+      "id": "atmosphere",
+      "name": "Logo+ Atmosphere",
+      "category": "content",
+      "status": "controlled-production-trial",
+      "resolution": {
+        "width": 480,
+        "height": 1200
+      },
+      "entry": "widgets/480x1200/atmosphere/index.html",
+      "versionSource": "config/atmosphere.json#version",
+      "documentation": "widgets/480x1200/atmosphere/README.md",
+      "productionPath": "widgets/480x1200/atmosphere/",
+      "stagingPath": "staging/widgets/480x1200/atmosphere/",
+      "laboratory": {
+        "entry": "widgets/480x1200/atmosphere/test-lab.html",
+        "controller": "widgets/448x1344/atmosphere/test-lab.js",
+        "scenarios": "config/test-scenarios.json",
+        "diagnostics": "services/diagnostics/test-model.js",
+        "specialized": [
+          "widgets/448x1344/atmosphere/clock-lab.html",
+          "widgets/448x1344/atmosphere/weather-lab.html",
+          "widgets/448x1344/atmosphere/weather-icon-lab.html",
+          "widgets/448x1344/atmosphere/visual-lab.html",
+          "widgets/448x1344/atmosphere/fireworks-lab.html"
+        ]
+      },
+      "config": [
+        "config/atmosphere.json",
+        "config/locales/ru.json",
+        "config/weather-effects.json",
+        "config/weather-zones.json",
+        "events/registry.json"
+      ],
+      "tests": [
+        "scripts/test-startup.cjs"
+      ],
+      "preserve": true,
+      "layout": {
+        "brandHeight": 240,
+        "mainHeight": 960
+      },
+      "resources": [
+        "widgets/480x1200/atmosphere/layout.css"
+      ]
     }
   ]
 }

@@ -1,11 +1,15 @@
 (function player(w,d){
- "use strict";var base="../../../",release="0.8.6-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,liveClient=null,timeClient=null,effectClient=null,weatherKey=null,weatherObject=undefined,bgRetry=0,bgFailed="",diagnostics=false,random=Math.random(),startup={},firstBg=true,weatherRenderPending=false;
+ "use strict";var base="../../../",release="0.9.0-alpha",R=w.DCERules,$=function(id){return d.getElementById(id);},params={},preview=false,cfg,locale,events,weatherConfig,visualCatalog=null,depthProfiles=null,depthKey="",geo,clockStyle,scene={light:"night",weather:"unknown"},lastScene="",lastTime=null,lastBg="",weather=null,liveClient=null,timeClient=null,effectClient=null,weatherKey=null,weatherObject=undefined,bgRetry=0,bgFailed="",diagnostics=false,random=Math.random(),startup={},firstBg=true,weatherRenderPending=false;
  (w.location.search||"").slice(1).split("&").forEach(function(p){var a=p.split("=");try{params[decodeURIComponent(a[0])]=decodeURIComponent(a.slice(1).join("="));}catch(e){}});
  preview=params.preview==="1";diagnostics=params.diagnostics==="1";
  function mark(name){if(diagnostics&&startup[name]===undefined&&w.performance&&typeof w.performance.now==="function")startup[name]=Math.round(w.performance.now());}
  function request(path,done,timeout,preferCache){var local=path.indexOf(base)===0,key=((w.location&&/\/staging\//.test(w.location.pathname||""))?"dce-staging-":"")+"dce-config:"+release+":"+path;function cached(){if(!local)return null;try{var v=JSON.parse(w.localStorage.getItem(key)||"null");return path===base+"config/atmosphere.json"&&(!v||v.version!==release)?null:v;}catch(e){return null;}}function remember(v){if(!local||!v)return;try{w.localStorage.setItem(key,JSON.stringify(v));}catch(e){}}var hit=preferCache?cached():null;if(hit){done(hit);return;}var x=new XMLHttpRequest(),ended=false,timer;function finish(v){if(ended)return;ended=true;clearTimeout(timer);if(v)remember(v);done(v||cached());}try{x.open("GET",path.indexOf(base)===0?path+(path.indexOf("?")<0?"?":"&")+"v="+release:path,true);x.onreadystatechange=function(){if(x.readyState===4){var data=null;try{if(x.status===200)data=JSON.parse(x.responseText);}catch(e){}finish(data);}};x.onerror=function(){finish(null);};timer=setTimeout(function(){finish(null);try{x.abort();}catch(e){}},timeout||5000);x.send();}catch(e){finish(null);}}
  function txt(id,v){var e=$(id),s=String(v);if(e.textContent!==s)e.textContent=s;}function visible(id,v){var e=$(id),hide=!v;if(e.classList.contains("hidden")!==hide)e.classList.toggle("hidden",hide);}
- function fit(){$("stage").style.setProperty("--zoom",Math.min(w.innerWidth/448,w.innerHeight/1344));}
+ var stage=$("stage"),sky=$("sky"),countdownShiftStyle="";
+ function fit(){
+  if(stage.offsetWidth&&stage.offsetHeight&&w.innerWidth&&w.innerHeight)
+   stage.style.setProperty("--zoom",Math.min(w.innerWidth/stage.offsetWidth,w.innerHeight/stage.offsetHeight));
+ }
  fit();w.addEventListener("resize",fit);
  function number(v,min,max,fallback){if(v===undefined||v==="")return fallback;var n=Number(v);return isFinite(n)&&n>=min&&n<=max?n:fallback;}
  function id(v,f){return /^[a-z0-9-]+$/.test(v||"")?v:f;}
@@ -14,12 +18,16 @@
  function img(id,url){var e=$(id);if(e.getAttribute("src")!==url)e.src=url;}
  function showBackground(v,focus,pinned,countdown){if(!$("bg").classList.contains("show")||firstBg){$("bg").className="landscape show"+(firstBg?" first-frame":"");firstBg=false;}mark("backgroundReady");updateDepth(v,focus,pinned,countdown);}
  function digital(value){w.DCEClock($("clock"),value,clockStyle,w.DCESegmentShapes,w.DCESegmentLit);}
+ function countdownShift(pinned){
+  var baseline=pinned?(pinned.countdownShiftPx||124):90;
+  return Math.round(baseline*sky.height/cfg.layout.main.height);
+ }
  function updateDepth(path,focus,pinned,countdown){
-  var shift=countdown?(pinned?-(pinned.countdownShiftPx||124):-90):0,zoom=countdown?1.02:1;
+  var shift=countdown?-countdownShift(pinned):0,zoom=countdown?1.02:1;
   var k=path+"|"+focus.join(",")+"|"+shift+"|"+zoom;
   if(k===depthKey)return;depthKey=k;scene.depth=null;scene.depthDebug=preview&&params.depth==="1";
   if(!cfg.effects.depthEnabled||preview&&params.depth==="0"||!w.DCEDepth||!depthProfiles||!depthProfiles.scenes)return;
-  try{scene.depth=w.DCEDepth.build(depthProfiles.scenes[path],{width:cfg.layout.main.width,height:cfg.layout.main.height,focus:focus,shift:shift,zoom:zoom});}catch(e){if(w.console&&w.console.warn)w.console.warn("DCE depth",e);}
+  try{scene.depth=w.DCEDepth.build(depthProfiles.scenes[path],{width:sky.width,height:sky.height,focus:focus,shift:shift,zoom:zoom});}catch(e){if(w.console&&w.console.warn)w.console.warn("DCE depth",e);}
  }
  function bg(key){
   var pinned=(cfg.pinnedScenes||{})[key],selected=null,sets=cfg.scenes[geo.region]||cfg.scenes.kgz,items=sets[key]||[],v=null;
@@ -36,7 +44,11 @@
   $("main").setAttribute("data-library-scene",selected?"yes":"no");
   $("main").setAttribute("data-exact-light",selected&&selected.actualPhase?"yes":"no");
   $("bg").style.objectPosition=selected?Math.round(selected.focus[0]*100)+"% "+Math.round(selected.focus[1]*100)+"%":"";
-  if(pinned)$("main").style.setProperty("--countdown-shift",String(pinned.countdownShiftPx||124)+"px");
+  var shift=countdownShift(pinned)+"px";
+  if(shift!==countdownShiftStyle){
+   countdownShiftStyle=shift;
+   $("main").style.setProperty("--countdown-shift",shift);
+  }
   txt("assetCredit",selected?selected.author+" · "+selected.license:"");visible("assetCredit",!!selected);
   var focus=selected?selected.focus:[.5,.5],countdown=$("main").getAttribute("data-countdown")==="yes";
   if(v===bgFailed&&Date.now()<bgRetry)return;

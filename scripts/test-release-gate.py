@@ -273,5 +273,21 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unrelated files"):
             gate.verify_pr(self.repo, base, self.git("rev-parse", "HEAD"))
 
+    def test_staging_includes_new_atmosphere_format_and_excludes_retired_clock(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        entry = "widgets/480x1200/atmosphere/index.html"
+        self.write(entry, "480 atmosphere")
+        source = self.save("second Atmosphere format")
+        manifest = gate.manifest(self.repo, source, self.baseline)
+        self.assertIn(entry, manifest["files"])
+        self.assertNotIn("widgets/480x1200/clock/index.html", manifest["files"])
+        self.git("checkout", "-q", "--detach", self.baseline)
+        for path, item in manifest["files"].items():
+            self.write("staging/" + path, gate.blob(self.repo, item))
+        self.write(gate.MANIFEST, json.dumps(manifest))
+        staged = self.save("staging both formats")
+        self.assertEqual(gate.verify_staging(self.repo, source, self.baseline, staged), manifest)
+        self.assertNotIn(entry, gate.root(gate.tree(self.repo, staged)))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
