@@ -22,7 +22,8 @@ UTC HTTPS → services/time → trusted time → rules/player ← static weather
 | `widgets/<width>x<height>/<id>/` | Точка входа каждого разрешения, специфичная разметка, README, лабораторные страницы текущего виджета |
 | `core/atmosphere-player.js` | Оркестрация: параметры URL, загрузка/кэш конфигов, запуск сервисов, сцена, погодные поля/прогноз, рендер DOM, диагностика. Большой и плотный по стилю; делить постепенно только в отдельном рефакторинге |
 | `core/atmosphere-rules.js` | Локальная дата, часовой пояс, солнце, сезоны, активные события, countdown; логика без I/O |
-| `components/atmosphere/player.css` | 448×1344 фиксированный виртуальный холст, бренд отдельно, отображение и зонирование |
+| `components/atmosphere/player.css` | базовая компоновка 448×1344, общий визуальный стиль, разделение бренда и сцены |
+| `widgets/480x1200/atmosphere/layout.css`, `scripts/generate-atmosphere-480.py` | Компоновка пяти кабинетов 480×240, генерация входной страницы и лаборатории из общей разметки |
 | `components/atmosphere/effects.js`, `fireworks.js` | Canvas, частицы, профили FPS, адаптация, XYZ-проекция и салют |
 | `components/clock/segment.js` | Сегментные цифры по lit bounds, межсимвольный интервал, оптическая центровка |
 | `services/time/index.js` | HTTPS UTC, резервный источник, RTT, performance.now(), holdover, sync/retry |

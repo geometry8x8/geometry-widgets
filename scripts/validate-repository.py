@@ -92,17 +92,23 @@ try:
             require(path, "registry lab")
     version = load("config/atmosphere.json")["version"]
     check(bool(re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version)), "invalid release version")
-    files = [ROOT / "core/atmosphere-player.js", ROOT / "services/diagnostics/test-model.js",
-             ROOT / "config/test-scenarios.json", ROOT / "index.html"]
-    files += sorted((ROOT / "widgets/448x1344/atmosphere").glob("*.html"))
-    files.append(ROOT / "widgets/448x1344/atmosphere/test-lab.js")
-    for p in files:
+    files = {ROOT / p for p in ("core/atmosphere-player.js", "services/diagnostics/test-model.js",
+                                "config/test-scenarios.json", "index.html")}
+    for widget in registry["widgets"]:
+        if widget["id"] != "atmosphere":
+            continue
+        files.update((ROOT / widget["entry"]).parent.glob("*.html"))
+        controller = widget.get("laboratory", {}).get("controller")
+        if controller:
+            files.add(ROOT / controller)
+    for p in sorted(files):
         s = p.read_text(encoding="utf-8")
         tokens = re.findall(r"\d+\.\d+\.\d+-(?:alpha|beta|rc)(?:\.\d+)?", s)
         # Files without an explicit release label do not need one.
         check(all(v == version for v in tokens), f"{p.relative_to(ROOT)}: version mismatch: {tokens}, expected {version}")
     check(version in (ROOT / "core/atmosphere-player.js").read_text(), "player version absent")
-except (OSError, ValueError, KeyError, TypeError) as exc:
+    subprocess.run([sys.executable, str(ROOT / "scripts/generate-atmosphere-480.py"), "--check"], check=True)
+except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
     errors.append(str(exc))
 
 if errors:
