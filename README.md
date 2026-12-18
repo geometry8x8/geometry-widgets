@@ -1,23 +1,26 @@
 # GEOMETRY DCE — Dynamic Content Engine
 
-## Winter Atmosphere v1.0.0
+Платформа динамических HTML-виджетов для цифровых рекламных поверхностей «Геометрии» (DOOH / HUIDU). Виджеты размещаются отдельно от корпоративного сайта, работают через GitHub Pages; отдельный сервер и платные источники данных не требуются.
 
-Зафиксированная версия дизайна · 15.12.2026. Разрешение: 480 × 1200. Техническая приёмка на HUIDU ещё не проведена.
+## Начать работу
+- [Текущее состояние и следующий шаг](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/PROJECT-STATE.md) — актуальный контекст разработки.
+- [AGENTS.md](https://github.com/geometry8x8/geometry-widgets/blob/main/AGENTS.md) — обязательный рабочий маршрут ИИ и разработчика.
+- [Реестр виджетов (JSON)](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/widget-registry.json) — состав, разрешения, статус, входные файлы, лаборатории.
+- [Архитектура и карта кода](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/ARCHITECTURE.md) — что менять для конкретной задачи.
+- [Стандарт инженерной работы](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/ENGINEERING.md) — код, проверки, производительность, документация.
+- [Аудит репозитория](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/repository-audit-20261218.md) — кандидаты на очистку, технический долг.
 
-- [Галерея — 12 демонстрационных вариантов](https://geometry8x8.github.io/geometry-widgets/)
-- [Инструкция и параметры часов](widgets/480x1200/clock/README.md)
-- [Цифровые часы](https://geometry8x8.github.io/geometry-widgets/widgets/480x1200/clock/?tz=6&mode=digital&lat=42.8746&lon=74.5698)
-- [Аналоговые часы](https://geometry8x8.github.io/geometry-widgets/widgets/480x1200/clock/?tz=6&mode=analog&lat=42.8746&lon=74.5698)
-- [Комбинированные часы](https://geometry8x8.github.io/geometry-widgets/widgets/480x1200/clock/?tz=6&mode=hybrid&lat=42.8746&lon=74.5698)
-- [Случайный формат](https://geometry8x8.github.io/geometry-widgets/widgets/480x1200/clock/?tz=6&mode=random&lat=42.8746&lon=74.5698)
+## Виджеты и инженерные инструменты
+| Назначение | Разрешение | Статус | Ссылка |
+|---|---|---|---|
+| Logo+ Atmosphere | 448×1344 | Основной виджет, контролируемая эксплуатация (alpha) | [Документация](widgets/448x1344/atmosphere/README.md) · [Test Lab](https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/test-lab.html) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/448x1344/atmosphere/test-lab.html) |
 
-## Ветки
+[Публичная галерея](https://geometry8x8.github.io/geometry-widgets/) содержит ссылки на виджет и лаборатории; использовать **рабочий URL** виджета без тестовых параметров. Локальный часовой пояс, геоданные и бренд задаются по реальной поверхности; точные данные внутренних объектов здесь не публикуются.
 
-`main` — разработка; `widgets` — публикация GitHub Pages. Диагностика 384 × 1152 сохраняется для инженерного применения.
+## Эксплуатация
+- [HUIDU Logo+ — настройка эфира](docs/logo-plus-deployment.md) (первичный пилот, применить текущие уточнения из PROJECT-STATE).
+- [Приёмка на контроллерах](docs/huidu-acceptance.md).
+- [Публикация staging, production и откат](docs/release-protocol.md).
+- [Погодные данные](licenses/weather-data.md) · [визуальные ресурсы](licenses/atmosphere-assets.md) · [библиотека фотографий](licenses/visual-library.md).
 
-## Ограничения
-
-Внешние HTTPS API времени и CDN фотографий — зависимости текущей версии. Проверить загрузку ресурсов, цикличность программ, отображение на контроллерах HD-A3L/HD-A5L и восстановление после потери связи перед массовой публикацией. Не использовать `preview=1` в эфире.
-
-## Logo+ Atmosphere 448 × 1344
-[Документация](widgets/448x1344/atmosphere/README.md). Только статическая публикация GitHub Pages, без отдельной серверной инфраструктуры. Погодный движок и демонстрационные эффекты сохранены; централизованный сбор MET Norway через GitHub Actions и статический JSON в ветке weather-data. Реестр зон обновляется отдельно, без публикации внутренних данных. Платные ресурсы не используются.
+Ветки: `main` — утверждённый исходник; `development` — разработка; `widgets` — GitHub Pages (production + staging); `weather-data` — автоматически обновляемый JSON. Архивный baseline указан в PROJECT-STATE. Текущая эксплуатационная версия не означает завершённую аппаратную приёмку.
