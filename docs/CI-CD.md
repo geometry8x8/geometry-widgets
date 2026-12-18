@@ -8,6 +8,8 @@ Workflow: `.github/workflows/dce-ci.yml`. Push main/development, PR в эти в
 2. `node scripts/test-startup.cjs .`: детерминированное время, погода, кэш, отказ сети. Нет сетевых запросов.
 3. `python3 scripts/test-release-gate.py`: положительный и отрицательные сценарии релизного барьера на синтетических Git histories.
  
+Для успешного push в development последующий job Prepare staging artifact автоматически замораживает проверенный source SHA и текущий widgets baseline и сохраняет staging artifact (7 дней). Это не публикация; root и staging Git refs не меняются. Ручной prepare остаётся для повторной подготовки от нового baseline.
+
 Результат "Source validation" — обязательная проверка G1. При fail/blocked не публиковать. Сам по себе PASS не означает визуальную или физическую приёмку. Для локального запуска: `python3 scripts/validate-repository.py .`, `node scripts/test-startup.cjs .`, `python3 scripts/test-release-gate.py`. Последний тест создаёт временные Git-репозитории, не меняет реальные refs.
 
 ## 2. DCE release gate (запуск вручную из main)
@@ -22,7 +24,7 @@ Workflow: `.github/workflows/dce-release-gate.yml`. Только main, три р
 
 ## 3. Операционный порядок
 1. Development commit → зелёный CI (G1).
-2. Запустить prepare с текущим baseline. Создать **один candidate commit, parent=baseline**, изменяющий только scope внутри staging/ и staging/release.json. Старые файлы scope, которых нет в манифесте, удалить только там; сохранить staging/index.html и вспомогательные файлы вне scope, production root и архив. Не выкладывать zip поверх всего widgets. Режим verify-staging на этом SHA должен дать PASS, затем authorised maintainer переносит точный проверенный commit в widgets с expected SHA, без force. Проверить Pages и staging lab; при неудаче дальше не идти.
+2. Использовать автоматически подготовленный artifact из успешного development CI, если baseline всё ещё актуален; иначе запустить prepare с текущим baseline. Создать **один candidate commit, parent=baseline**, изменяющий только scope внутри staging/ и staging/release.json. Старые файлы scope, которых нет в манифесте, удалить только там; сохранить staging/index.html и вспомогательные файлы вне scope, production root и архив. Не выкладывать zip поверх всего widgets. Режим verify-staging на этом SHA должен дать PASS, затем authorised maintainer переносит точный проверенный commit в widgets с expected SHA, без force. Проверить Pages и staging lab; при неудаче дальше не идти.
 3. G2/G3: staging lab, cold/warm, сеть, цикл эфира, аппаратная приёмка согласно риску; записать доказательства. G4: явное решение оператора для этого неизменного manifest/source/staging SHA.
 4. Сделать **один production candidate commit, parent=staging_sha**: перенести тот же манифестированный scope из staging в корень (включая согласованные удаления только в scope), сохранить staging целиком, добавить `release/approval.json`. Проверить verify-production на candidate SHA до смены widgets HEAD. Пример записи (не реальное согласование):
 ```json

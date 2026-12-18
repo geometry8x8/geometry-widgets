@@ -31,3 +31,31 @@ jobs:
         run: node scripts/test-startup.cjs .
       - name: Release gate negative and positive tests
         run: python3 scripts/test-release-gate.py
+  prepare-staging:
+    name: Prepare staging artifact
+    needs: validation
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Freeze exact tested source and Pages baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/widgets:refs/remotes/origin/widgets
+          source="$(git rev-parse HEAD)"
+          baseline="$(git rev-parse refs/remotes/origin/widgets)"
+          python3 scripts/release-gate.py prepare --source "$source" --baseline "$baseline" --out "$RUNNER_TEMP/dce-artifact"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dce-staging-${{ github.sha }}
+          path: ${{ runner.temp }}/dce-artifact/
+          if-no-files-found: error
+          retention-days: 7
