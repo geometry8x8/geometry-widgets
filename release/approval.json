@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "0.9.0-alpha",
-  "sourceCommit": "6112b7594327afc34a9801613e5d510766176c09",
-  "stagingCommit": "f070d9675d4967a36f0e6fd55f4c2b657663fdbd",
-  "previousProductionCommit": "13fc7591ebc044d072413bce0fa376eee1a55330",
-  "manifestDigest": "f7702c269153055ab2dee923d755ceafb3ce4f464d56577c98c6c8e093171154",
+  "version": "0.9.1-alpha",
+  "sourceCommit": "b45962d85574010431f9a785c7f859ff0a1db93e",
+  "stagingCommit": "5f5c6222e4805426102b2ff7fa0d6e7371a69a40",
+  "previousProductionCommit": "0873931f9fa142297f1c23b39fcdfbe7f6515bfa",
+  "manifestDigest": "c60c9a520f8d0116549b01712a69998c64a33a87b740a92c05fdad025a85545b",
   "status": "approved",
   "approvedBy": "GEOMETRY operator",
-  "approvedAt": "2026-12-18T17:05:17+06:00",
+  "approvedAt": "2026-12-18T16:24:56.836Z",
   "gates": {
     "G1": "pass",
     "G2": "pass",
@@ -15,8 +15,8 @@
     "G4": "pass"
   },
   "evidence": [
-    "Exact source CI: https://github.com/geometry8x8/geometry-widgets/actions/runs/50281194459",
-    "Staging PR and exact artifact verification: https://github.com/geometry8x8/geometry-widgets/pull/8. Chrome verified the 480×1440 viewport layout, loaded logo, clock, weather and forecast.",
-    "Operator confirmed the staging widget opens and works on the target displays and authorized production on 2026-12-18. Controller firmware, test duration and measurements were not supplied."
+    "Exact source CI: https://github.com/geometry8x8/geometry-widgets/actions/runs/50336391766",
+    "Staging PR: https://github.com/geometry8x8/geometry-widgets/pull/12. Exact deployed staging entries and shared modules matched Git blobs. Browser checked the labels 01 ДЕНЬ / 03 ЧАСА / 05 МИНУТ on all three formats and 13 ДНЕЙ / 11 ЧАСОВ / 14 МИНУТ on 480×1440; equal column widths and no horizontal overflow.",
+    "Operator explicitly confirmed physical HUIDU testing of 0.9.1-alpha on 448×1344, 480×1200 and 480×1440 and authorized production on 2026-12-18. Controller firmware, duration and measurements were not supplied."
   ]
 }

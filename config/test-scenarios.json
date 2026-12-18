@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.9.0-alpha",
+  "version": "0.9.1-alpha",
   "timezone": "Asia/Bishkek",
   "scenarios": [
     {
@@ -190,6 +190,62 @@
       },
       "expected": [
         "Ёлка и отсчёт появляются"
+      ]
+    },
+    {
+      "id": "count-forms-one",
+      "label": "Отсчёт · 01 день, 03 часа, 05 минут",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-30T14:54:30Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "01 ДЕНЬ · 03 ЧАСА · 05 МИНУТ",
+        "Подписи помещаются в три колонки"
+      ]
+    },
+    {
+      "id": "count-forms-few",
+      "label": "Отсчёт · 02 дня, 21 час, 24 минуты",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-28T20:35:30Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "02 ДНЯ · 21 ЧАС · 24 МИНУТЫ",
+        "Подписи помещаются в три колонки"
+      ]
+    },
+    {
+      "id": "count-forms-teens",
+      "label": "Отсчёт · 13 дней, 11 часов, 14 минут",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-18T06:45:30Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "13 ДНЕЙ · 11 ЧАСОВ · 14 МИНУТ",
+        "Подписи помещаются в три колонки"
+      ]
+    },
+    {
+      "id": "count-forms-zero",
+      "label": "Отсчёт · 00 дней, 00 часов, 00 минут",
+      "mode": "demo",
+      "params": {
+        "at": "2026-12-31T17:59:30Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "00 ДНЕЙ · 00 ЧАСОВ · 00 МИНУТ",
+        "Подписи помещаются в три колонки"
       ]
     },
     {
