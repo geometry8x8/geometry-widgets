@@ -1,0 +1,117 @@
+"""Offline synthetic Git histories exercising release gate allow/deny behavior."""
+import importlib.util
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("gate", Path(__file__).with_name("release-gate.py"))
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+
+class Gates(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.temp.name) / "repo"
+        self.repo.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.write("config/atmosphere.json", '{"version":"0.8.6-alpha"}')
+        self.write("widgets/448x1344/atmosphere/index.html", "old")
+        self.write("widgets/480x1200/clock/index.html", "keep")
+        self.write("assets/old.webp", "old asset")
+        self.write("staging/index.html", "keep lab entry")
+        self.baseline = self.save("baseline")
+        self.write("widgets/448x1344/atmosphere/index.html", "new")
+        self.write("assets/new.webp", "new asset")
+        (self.repo / "assets/old.webp").unlink()
+        self.source = self.save("source")
+        self.m = gate.prepare(self.repo, self.source, self.baseline, Path(self.temp.name) / "artifact")
+        self.git("checkout", "-q", "--detach", self.baseline)
+        for path, item in self.m["files"].items():
+            self.write("staging/" + path, gate.blob(self.repo, item))
+        self.write(gate.MANIFEST, json.dumps(self.m))
+        self.staging = self.save("staging")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args],
+                                       stderr=subprocess.PIPE).decode().strip()
+
+    def write(self, path, value):
+        p = self.repo / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(value if isinstance(value, bytes) else value.encode())
+
+    def save(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-qm", message)
+        return self.git("rev-parse", "HEAD")
+
+    def promotion(self, good_approval=True):
+        for path in gate.scope(gate.tree(self.repo, self.staging)):
+            if path not in self.m["files"]:
+                (self.repo / path).unlink()
+        for path, item in self.m["files"].items():
+            self.write(path, gate.blob(self.repo, item))
+        if good_approval:
+            self.write(gate.APPROVAL, json.dumps({
+                "schemaVersion": 1, "version": self.m["version"],
+                "sourceCommit": self.source, "stagingCommit": self.staging,
+                "previousProductionCommit": self.baseline, "manifestDigest": gate.digest(self.m),
+                "status": "approved", "approvedBy": "test-operator", "approvedAt": "2026-12-18T00:00:00Z",
+                "gates": {g: "pass" for g in ("G1", "G2", "G3", "G4")},
+                "evidence": ["synthetic test fixture"]}))
+        return self.save("candidate")
+
+    def test_staging_and_exact_promotion_pass(self):
+        self.assertEqual(gate.verify_staging(self.repo, self.source, self.baseline, self.staging), self.m)
+        candidate = self.promotion()
+        self.assertEqual(gate.verify_production(self.repo, self.source, self.baseline, self.staging, candidate), self.m)
+    def test_stage_root_change_blocked(self):
+        self.git("checkout", "-q", "--detach", self.staging)
+        self.write("widgets/480x1200/clock/index.html", "damage")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "bad staging")
+        with self.assertRaisesRegex(ValueError, "production/root"):
+            gate.verify_staging(self.repo, self.source, self.baseline, self.git("rev-parse", "HEAD"))
+    def test_stage_wrong_bytes_blocked(self):
+        self.write("staging/widgets/448x1344/atmosphere/index.html", "untested")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "bad staging")
+        with self.assertRaisesRegex(ValueError, "runtime differs"):
+            gate.verify_staging(self.repo, self.source, self.baseline, self.git("rev-parse", "HEAD"))
+    def test_unapproved_production_blocked(self):
+        candidate = self.promotion(False)
+        with self.assertRaisesRegex(ValueError, "missing release/approval.json"):
+            gate.verify_production(self.repo, self.source, self.baseline, self.staging, candidate)
+    def test_mutated_production_blocked(self):
+        self.promotion()
+        self.write("widgets/448x1344/atmosphere/index.html", "not staged")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "bad production")
+        with self.assertRaisesRegex(ValueError, "differ from tested"):
+            gate.verify_production(self.repo, self.source, self.baseline, self.staging, self.git("rev-parse", "HEAD"))
+    def test_out_of_scope_deletion_blocked(self):
+        self.promotion()
+        (self.repo / "widgets/480x1200/clock/index.html").unlink()
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "bad production")
+        with self.assertRaisesRegex(ValueError, "non-scope"):
+            gate.verify_production(self.repo, self.source, self.baseline, self.staging, self.git("rev-parse", "HEAD"))
+    def test_approval_wrong_manifest_blocked(self):
+        self.promotion()
+        a = json.loads((self.repo / gate.APPROVAL).read_text())
+        a["manifestDigest"] = "incorrect"
+        self.write(gate.APPROVAL, json.dumps(a))
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "wrong evidence")
+        with self.assertRaisesRegex(ValueError, "manifestDigest mismatch"):
+            gate.verify_production(self.repo, self.source, self.baseline, self.staging, self.git("rev-parse", "HEAD"))
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
