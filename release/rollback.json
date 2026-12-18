@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "approved",
+  "fromCommit": "7cc79ff2a017b4060dbc03061a5c75d017ae9f5c",
+  "restoreCommit": "77c210317ca4eee3efa540abae52df5a8ebae255",
+  "approvedBy": "CI FIXTURE ONLY — NOT OPERATOR APPROVAL",
+  "approvedAt": "2026-12-18T14:45:00+06:00",
+  "reason": "Synthetic rollback validation on a non-publishing test ref only",
+  "evidence": [
+    "ci/publication-gate-test; synthetic test fixture, never broadcast"
+  ]
+}

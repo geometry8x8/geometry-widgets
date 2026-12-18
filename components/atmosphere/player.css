@@ -16,6 +16,3 @@
 
 /* Compact live weather attribution; full credits linked from provider name. */
 #source{font-size:12px;line-height:1.15;white-space:nowrap}#sourceTime{font-size:inherit}
-
-/* First decoded frame appears immediately; later scene changes retain the existing transition. */
-#main .landscape.first-frame{transition:none!important}

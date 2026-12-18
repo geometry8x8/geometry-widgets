@@ -1,9 +1,8 @@
 window.DCERules=(function rules(){
- var formatter=null,formatterTz=null;
  function pad(n){return n<10?"0"+n:String(n);}
  function local(ms,tz,offsets){
   var d=new Date(ms),o={},p,i;
-  try{if(formatterTz!==tz||!formatter){formatter=new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});formatterTz=tz;}p=formatter.formatToParts(d);for(i=0;i<p.length;i++)if(p[i].type!=="literal")o[p[i].type]=+p[i].value;if(o.hour===24)o.hour=0;if(isFinite(o.year)&&isFinite(o.second))return o;}catch(e){}
+  try{p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(d);for(i=0;i<p.length;i++)if(p[i].type!=="literal")o[p[i].type]=+p[i].value;if(o.hour===24)o.hour=0;if(isFinite(o.year)&&isFinite(o.second))return o;}catch(e){}
   var m=offsets[tz];if(typeof m!=="number"){var match=String(tz).match(/^([+-]?)(\d{1,2})(?::(\d{2}))?$/);if(!match)throw Error("Unsupported timezone");m=(+match[2]*60+ +(match[3]||0))*(match[1]==="-"?-1:1);if(m< -720||m>840||+(match[3]||0)>59)throw Error("Invalid offset");}
   d=new Date(ms+m*60000);return {year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate(),hour:d.getUTCHours(),minute:d.getUTCMinutes(),second:d.getUTCSeconds()};
  }
