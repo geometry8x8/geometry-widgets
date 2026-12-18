@@ -18,3 +18,24 @@ Compare tree hashes before publishing, run JS syntax and functional regression, 
 
 ## Documentation-only changes
 Source documentation (AGENTS, README, docs) can be committed independently to main/development without deploying Pages or changing runtime versions. Source docs and published docs may differ; compare actual runtime/assets/config paths by hash, not blanket equality of source and publication. Preserve all root runtime blobs when publishing staging. Current state, exact source/release refs and operator approval are recorded in PROJECT-STATE.md; do not move archived production refs. All branch updates require inspecting the current head and non-force updates. See [ENGINEERING.md](ENGINEERING.md).
+
+## Mandatory release gates (операционное правило от 18.12.2026)
+Нормативное правило: изменённый runtime, общий компонент, конфигурация/ресурс, влияющие на картинку или выбор виджета, не публикуются сразу в production. Даже исправление «одной строки» проходит соответствующую риску проверку. Положительный автоматический тест необходим, но сам по себе не разрешает эфир. Источник, лаборатория и эфир используют отдельные состояния.
+| Gate | Вход → выход | Обязательное подтверждение |
+|---|---|---|
+| G0 Development | Задача → commit в development/task branch | Baseline, область влияния (включая все потребители общего модуля), критерии, версия |
+| G1 Testing | Commit → проверенный кандидат | Syntax, schema/version/asset/link checks, regression, failure modes, результаты CI/локальных тестов |
+| G2 Staging | Проверенный кандидат → изолированный staging | Манифест source SHA, версии, хэши runtime; доказательство, что production root не менялся; smoke Test Lab, cold/warm, нормальные/граничные сценарии, performance |
+| G3 Acceptance | Staging → принятый кандидат | При изменении эфирного поведения — релевантный физический тест HUIDU, включая цикл/повторный запуск, сеть и качество. Для существенных изменений/новых виджетов — длительный тест по чек-листу. Запись результатов с устройством/firmware; browser не заменяет физическую проверку |
+| G4 Release Candidate | Принятый кандидат → замороженный набор файлов | Зафиксировать SHA/manifest, затронутые стабильные URL, прежний release baseline, план отката; получить явное согласование оператора именно этого кандидата |
+| G5 Production | Одобренный RC → production | Публикуются те же проверенные runtime/ресурсы (хэши совпадают при переносе из staging в корень); повторно проверить refs, исключить чужие изменения, сохранить staging, weather-data и не затронутые виджеты |
+| G6 Verification | Новый production → подтверждение либо rollback | Pages success, live smoke, контроль реального экрана; при регрессии немедленный откат к зафиксированному предыдущему release новым коммитом |
+
+Состояния gate: pending/pass/fail/blocked; если нет доказательств — pending/blocked, если тест провален — fail; не трактовать незапущенное как pass. Исключения для runtime без G1–G5 не предусмотрены. После изменения проверенного runtime/ресурса/конфигурации кандидат теряет прежнее согласование, повторить затронутые gates. При невозможности выполнить приёмку оставить старый production. Документация без изменения runtime и регулярный weather-data snapshot идут вне этого процесса; изменение схемы/коллектора/TTL — через согласованный технический релиз. Аварийный rollback восстанавливает уже проверенный baseline, не является новым feature release.
+Запись release: widget/format или composition profile, version, source SHA, staging commit/tree, artifact manifest/hash, тесты и evidence, дата/согласовавший, предыдущий production SHA, production commit, post-deploy check. Не хранить внутренние ID/координаты или чувствительные данные в публичной записи.
+
+### Техническое обеспечение (следующий release-engineering этап, пока не настроено)
+- CI без автоматической публикации: validate + test на каждом PR/изменении исходника; не обращаться к живым поставщикам в CI.
+- Разделить staging и production операции. Проверять diff: staging job разрешён только для staging subtree; production — только согласованное изменение списка файлов/версий с release manifest и evidence. Скопировать проверенный artifact, а не собрать его заново после approval.
+- По возможности настроить защиту main и widgets, обязательные проверки и процесс одобрения/публикации с ограничением write access. Учитывать, что staging и production сейчас в одной ветке widgets; одной проверки имени ветки для изоляции недостаточно. Не создавать ложной гарантии: до фактической настройки эти gates — установленный регламент, не автоматический запрет GitHub.
+- Запрещён прямой авто-merge/auto-deploy development → production или auto-push импортера в корень production. Обновление weather-data остаётся независимым и не вызывает выпуск виджетов. Не менять существующие настройки публикации/Actions без проверки и отдельной задачи.
