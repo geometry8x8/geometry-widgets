@@ -3,6 +3,11 @@
   "days": "ДНЕЙ",
   "hours": "ЧАСОВ",
   "minutes": "МИНУТ",
+  "countdownUnits": {
+    "days": {"one": "ДЕНЬ", "few": "ДНЯ", "many": "ДНЕЙ"},
+    "hours": {"one": "ЧАС", "few": "ЧАСА", "many": "ЧАСОВ"},
+    "minutes": {"one": "МИНУТА", "few": "МИНУТЫ", "many": "МИНУТ"}
+  },
   "tomorrow": "ЗАВТРА",
   "afterTomorrow": "ПОСЛЕЗАВТРА",
   "weather": {
