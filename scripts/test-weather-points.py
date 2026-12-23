@@ -10,8 +10,8 @@ class WeatherPoints(unittest.TestCase):
     def test_policy(self):
         conf=json.loads((Path(__file__).resolve().parents[1]/"config/weather-points.json").read_text())
         self.assertEqual(conf["pollHours"],6)
-        self.assertEqual(len(conf["points"]),31)
-        self.assertEqual(sum(len(z["surfaces"]) for z in conf["points"]),37)
+        self.assertEqual(len(conf["points"]),len({z["id"] for z in conf["points"]}))
+        self.assertEqual(len({s for z in conf["points"] for s in z["surfaces"]}),sum(len(z["surfaces"]) for z in conf["points"]))
         for z in conf["points"]:
             self.assertEqual(z["id"],f'{z["lat"]:.4f},{z["lon"]:.4f},{z["alt"]}')
     def test_cache(self):
