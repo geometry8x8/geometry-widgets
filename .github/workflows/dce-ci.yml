@@ -27,6 +27,8 @@ jobs:
           node-version: '22'
       - name: Static checks
         run: python3 scripts/validate-repository.py .
+      - name: Exact weather point tests (no provider calls)
+        run: python3 scripts/test-weather-points.py
       - name: Runtime regression (synthetic, no provider calls)
         run: node scripts/test-startup.cjs .
       - name: Release gate negative and positive tests

@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'config/weather-zones.json'
+      - 'config/weather-points.json'
       - 'scripts/collect-weather.py'
       - '.github/workflows/weather-snapshot.yml'
 permissions:
@@ -37,6 +38,9 @@ jobs:
           python3 source/scripts/collect-weather.py --zones source/config/weather-zones.json --output data/weather.json
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
+          python3 source/scripts/collect-weather.py --zones source/config/weather-points.json --output data/weather-points.json
+          exact_code=$?
+          echo "exact_code=$exact_code" >> "$GITHUB_OUTPUT"
           exit 0
       - name: Publish snapshot and retry state
         working-directory: data
@@ -45,7 +49,7 @@ jobs:
           set -e
           git config user.name "geometry8x8 weather bot"
           git config user.email "299515038+geometry8x8@users.noreply.github.com"
-          git add weather.json
+          git add weather.json weather-points.json
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh MET weather snapshot"
             git push origin HEAD:weather-data
@@ -53,4 +57,5 @@ jobs:
       - name: Verify collection result
         env:
           RESULT: ${{ steps.weather.outputs.code }}
-        run: test "$RESULT" = 0
+          EXACT_RESULT: ${{ steps.weather.outputs.exact_code }}
+        run: test "$RESULT" = 0 && test "$EXACT_RESULT" = 0
