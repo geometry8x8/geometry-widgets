@@ -68,6 +68,17 @@ class Gates(unittest.TestCase):
                 "evidence": ["synthetic test fixture"]}))
         return self.save("candidate")
 
+    def test_console_scope_is_explicit_and_narrow(self):
+        files = gate.tree(self.repo, self.source)
+        item = files["config/atmosphere.json"]
+        files["dashboard/index.html"] = item
+        files["dashboard/lab-native.js"] = item
+        files["dashboard/private.json"] = item
+        self.assertNotIn("dashboard/index.html", gate.scope(files))
+        self.assertIn("dashboard/index.html", gate.scope(files, True))
+        self.assertIn("dashboard/lab-native.js", gate.scope(files, True))
+        self.assertNotIn("dashboard/private.json", gate.scope(files, True))
+
     def test_staging_and_exact_promotion_pass(self):
         self.assertEqual(gate.verify_staging(self.repo, self.source, self.baseline, self.staging), self.m)
         candidate = self.promotion()
