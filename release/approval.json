@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "0.9.1-alpha",
-  "sourceCommit": "b45962d85574010431f9a785c7f859ff0a1db93e",
-  "stagingCommit": "5f5c6222e4805426102b2ff7fa0d6e7371a69a40",
-  "previousProductionCommit": "0873931f9fa142297f1c23b39fcdfbe7f6515bfa",
-  "manifestDigest": "c60c9a520f8d0116549b01712a69998c64a33a87b740a92c05fdad025a85545b",
+  "version": "0.9.2-alpha",
+  "sourceCommit": "8b1ffa76338b0e2d82fb2f64e002b77911549595",
+  "stagingCommit": "f628f8e47665c398cf51558c353b104a3eaba181",
+  "previousProductionCommit": "6a2804e2a1609dea2b9b03e916d1c0d211afa6ad",
+  "manifestDigest": "5dc1f1eb0aaab9a67bb60ecf3f7463a44f54cb0adad05b280af3822593067a4a",
   "status": "approved",
   "approvedBy": "GEOMETRY operator",
-  "approvedAt": "2026-12-18T16:24:56.836Z",
+  "approvedAt": "2026-12-23",
   "gates": {
     "G1": "pass",
     "G2": "pass",
@@ -15,8 +15,8 @@
     "G4": "pass"
   },
   "evidence": [
-    "Exact source CI: https://github.com/geometry8x8/geometry-widgets/actions/runs/50336391766",
-    "Staging PR: https://github.com/geometry8x8/geometry-widgets/pull/12. Exact deployed staging entries and shared modules matched Git blobs. Browser checked the labels 01 ДЕНЬ / 03 ЧАСА / 05 МИНУТ on all three formats and 13 ДНЕЙ / 11 ЧАСОВ / 14 МИНУТ on 480×1440; equal column widths and no horizontal overflow.",
-    "Operator explicitly confirmed physical HUIDU testing of 0.9.1-alpha on 448×1344, 480×1200 and 480×1440 and authorized production on 2026-12-18. Controller firmware, duration and measurements were not supplied."
+    "Source CI: https://github.com/geometry8x8/geometry-widgets/actions/runs/51358946588",
+    "Staging gate: https://github.com/geometry8x8/geometry-widgets/actions/runs/51359351211",
+    "Operator confirmed corrected weather on two adjacent surfaces and authorized production on 2026-12-23. Drama forecast verified against exact snapshot. No separate physical test evidence for every format supplied."
   ]
 }
