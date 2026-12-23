@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "environment": "staging",
-  "version": "0.11.0-alpha",
-  "sourceCommit": "3b1d42c011d413f7373d7e850bba0f7ffbbf0877",
-  "productionBaseline": "eeb895dec6977b0bd4701c59ff6f1b54e53f0d14",
+  "version": "0.11.1-alpha",
+  "sourceCommit": "4950738de8c025c6d48e6024059f8bdc4e71f961",
+  "productionBaseline": "f4753ed1a693c7fc0dd14a24f5a0322c231d5216",
   "productionRootDigest": "21d7373836c0f21b6105c1bc3e4320096a9032b9a83a285dfcfd3132c3b5d8eb",
   "approval": "not approved for broadcast",
   "files": {
@@ -155,7 +155,7 @@
     "config/atmosphere.json": {
       "mode": "100644",
       "type": "blob",
-      "sha": "c05cd8b4c2352e14fc562c3d407d2af1447cc3b7"
+      "sha": "25365edab83c5d40250e7ab33e0b922fd73f0104"
     },
     "config/locales/ru.json": {
       "mode": "100644",
@@ -165,7 +165,7 @@
     "config/test-scenarios.json": {
       "mode": "100644",
       "type": "blob",
-      "sha": "2374497cb9f9679b41792f93413545e2649ea47b"
+      "sha": "82744dcb9f5c6a0b5ba013939309f344f80468c4"
     },
     "config/weather-effects.json": {
       "mode": "100644",
@@ -185,7 +185,7 @@
     "core/atmosphere-player.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "f7f20a8e914e0932f95d77624e7daa36aa809c76"
+      "sha": "5bb540dbe86e99620932a050b3768ef3ec39b350"
     },
     "core/atmosphere-rules.js": {
       "mode": "100644",
@@ -195,7 +195,7 @@
     "core/native-host.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "97a926044be1fb37aa4d684b69cfd8e276ab1365"
+      "sha": "6d24f735ee565d151a7d0a124424db675941dd1c"
     },
     "core/shared-resources.js": {
       "mode": "100644",
@@ -215,12 +215,12 @@
     "dashboard/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "a4302513e51198faed3483d0f6967a9a087a5b06"
+      "sha": "f23d01d9d2f79f8ba3c7f4f275dc9070524a1d30"
     },
     "dashboard/lab-native.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "082efa07309f3c0b49ab76216f719cb8d2945833"
+      "sha": "4609faa9f2b75130c940c3d26522bdce875f63d4"
     },
     "events/registry.json": {
       "mode": "100644",
@@ -245,7 +245,7 @@
     "services/diagnostics/test-model.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "9dc426d447b7ccf7c9178d28db9046aefda43bd0"
+      "sha": "4cc250c7dc6c0d4de885f9e98c3e32f04a7e833e"
     },
     "services/time/index.js": {
       "mode": "100644",
@@ -295,42 +295,42 @@
     "widgets/448x1344/atmosphere/clock-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "c6586f3c2fca61e65264f3a3fcd098fb35e93c7a"
+      "sha": "ebb0324db97b57f152ec32643bc219324219fd5f"
     },
     "widgets/448x1344/atmosphere/fireworks-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "831f96d3beb646355e3366881a9be3a6c94e888e"
+      "sha": "78262fedcbf35f8b5ac3a96f6755b6bca57cfade"
     },
     "widgets/448x1344/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "7e133faac353fa5213b552e58be2d92d67d33f5a"
+      "sha": "ef5db00d481cff81c16ba9e7613f0339772914b8"
     },
     "widgets/448x1344/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "b9f3fc833e76d06c60e3f3eb8d389f807b1d6549"
+      "sha": "3254afc75c6085172a0b2fcce230fd661bbe8164"
     },
     "widgets/448x1344/atmosphere/test-lab.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "adbb809758a017a88964f1b1d28f90d069126e1e"
+      "sha": "c049b53985e362fbe9b6993b90b6c46ff88a8b5e"
     },
     "widgets/448x1344/atmosphere/visual-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "85fb71363a50fc9baf048faabfe05fafc7ab8de7"
+      "sha": "659bc0c61fd435aa2c714302814c023b70a4c793"
     },
     "widgets/448x1344/atmosphere/weather-icon-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "1a6efe5a2f757a6e1d97fe6f88ad05c121a2a4e2"
+      "sha": "f962faf9a57ca18a4f88983afc40fd5c78af3bf3"
     },
     "widgets/448x1344/atmosphere/weather-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "0a075b8dfa0129d4736d8a12afa64a1612e36d89"
+      "sha": "d450033df759eb65e674094f783a78a33767e8ed"
     },
     "widgets/480x1200/atmosphere/README.md": {
       "mode": "100644",
@@ -340,7 +340,7 @@
     "widgets/480x1200/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "a2f80a219a8c204635b858afc37f391477ececed"
+      "sha": "4ee618329b937ee84941a55c430eb68bfb524057"
     },
     "widgets/480x1200/atmosphere/layout.css": {
       "mode": "100644",
@@ -350,7 +350,7 @@
     "widgets/480x1200/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "db27f0c318f98a836e7254fb891ba8c3632b02d7"
+      "sha": "16bce89458d592b3b4d5e8e237c94d1f57d5de54"
     },
     "widgets/480x1440/atmosphere/README.md": {
       "mode": "100644",
@@ -360,12 +360,12 @@
     "widgets/480x1440/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "6abf4b5be14868bd7298c8c0d429ef6beedc6263"
+      "sha": "2cfe2fca952c79e33265f299de1c99b3f74b82e8"
     },
     "widgets/480x1440/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "e6d930187572bd592382517894139e82a6cb7d2e"
+      "sha": "a57c8029a24e92a51ff910a625940b1a3beb771f"
     }
   }
 }
