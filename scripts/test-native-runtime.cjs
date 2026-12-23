@@ -12,8 +12,13 @@ const c=w.DCEResources.create(2);await Promise.all([1,2].map(()=>new Promise(res
 let observer,hidden=false,mounts=0,disposals=0;const listeners=new Map();const d={get hidden(){return hidden},addEventListener(k,f){listeners.set(k,f)},removeEventListener(k){listeners.delete(k)}};
 ctx.document=d;ctx.IntersectionObserver=class{constructor(fn){observer=fn}observe(){}unobserve(){}disconnect(){}};
 vm.runInContext(fs.readFileSync(path.join(root,"core/visibility-manager.js"),"utf8"),ctx);
-const manager=w.DCEVisibility.create(async()=>{mounts++;return {dispose(){disposals++},inspect(){return {ok:true}}}},{maxActive:2});
-const hosts=[{},{},{}];hosts.forEach(h=>manager.add(h,{}));const flush=()=>new Promise(r=>setImmediate(r));observer(hosts.map((target,i)=>({target,isIntersecting:true,intersectionRatio:1-i*.1})));await flush();assert.equal(manager.stats().active,2);assert.equal(mounts,2);hidden=true;listeners.get("visibilitychange")();await flush();assert.equal(manager.stats().active,0);assert.equal(disposals,2);hidden=false;listeners.get("visibilitychange")();await flush();assert.equal(manager.stats().active,2);manager.dispose();assert.equal(disposals,4);assert.equal(listeners.size,0);assert.equal(manager.stats().registered,0);
+const manager=w.DCEVisibility.create(async()=>{mounts++;return {dispose(){disposals++},inspect(){return {ok:true}}}});
+const hosts=Array.from({length:16},()=>({}));hosts.forEach(h=>manager.add(h,{}));const flush=()=>new Promise(r=>setImmediate(r));
+observer(hosts.map((target,i)=>({target,isIntersecting:true,intersectionRatio:i===15?0:i===14?.00001:1})));await flush();assert.equal(manager.stats().active,15);assert.equal(mounts,15);
+observer([{target:hosts[15],isIntersecting:true,intersectionRatio:.00001},{target:hosts[0],isIntersecting:false,intersectionRatio:0}]);await flush();assert.equal(manager.stats().active,15);assert.equal(mounts,16);assert.equal(disposals,1);
+hidden=true;listeners.get("visibilitychange")();await flush();assert.equal(manager.stats().active,0);assert.equal(disposals,16);
+hidden=false;listeners.get("visibilitychange")();await flush();assert.equal(manager.stats().active,15);
+manager.remove(hosts[1]);assert.equal(manager.stats().active,14);manager.dispose();assert.equal(disposals,31);assert.equal(listeners.size,0);assert.equal(manager.stats().registered,0);
 console.log("Shared services, bounded cache and visibility lifecycle passed");
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
