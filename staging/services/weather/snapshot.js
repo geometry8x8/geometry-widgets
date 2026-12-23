@@ -9,25 +9,25 @@
   var record={updated:z.updated,checkedAt:z.checkedAt,rows:rows,zone:id};
   return valid(record,id,now,c)?record:null;
  }
- function create(g,c,onData){
+ function create(g,c,onData,services){var cancelShared=null,disposed=false,activeX=null,activeTimer=null;
   var id=c.exactPoints?point(g):zone(g),key=((w.location&&/\/staging\//.test(w.location.pathname||""))?"dce-staging-":"")+(c.exactPoints?"dce-weather-points-v1:":"dce-weather-v2:")+id,record=null,next=0,busy=false,latest=null,delivered=undefined,storage=null,loaded=false,stat={status:"idle",requests:0,bytes:0,cache:false,zone:id,errors:0};
-  try{if(c.storage!==false)storage=w.localStorage;}catch(e){}
+  try{if(!services&&c.storage!==false)storage=w.localStorage;}catch(e){}
   function load(now){if(loaded)return;loaded=true;try{if(!storage)return;var raw=storage.getItem(key);if(!raw||raw.length>150000)return;var s=JSON.parse(raw);if(valid(s.record,id,now,c)){record=s.record;stat.cache=true;}if(typeof s.next==="number"&&s.next>=now&&s.next<=now+c.refreshMs)next=s.next;}catch(e){}}
   function save(){try{if(storage)storage.setItem(key,JSON.stringify({record:record,next:next}));}catch(e){}}
   function publish(now){var x=valid(record,id,now,c)?record:null;if(x!==delivered){delivered=x;onData(x);}stat.status=x?(busy?"refreshing":stat.errors?"cached":"ready"):(busy?"loading":"unavailable");}
   function tick(now){
-   if(typeof now!=="number"||!isFinite(now))return;latest=now;load(now);publish(now);
+   if(disposed||typeof now!=="number"||!isFinite(now))return;latest=now;load(now);publish(now);
    if(busy||now<next)return;
    next=now+(c.retryMs||60000);busy=true;stat.requests++;save();publish(now);
-   var x=new XMLHttpRequest(),done=false,timer;
-   function finish(j,size){if(done)return;done=true;clearTimeout(timer);busy=false;stat.bytes+=size||0;var v=select(j,g,latest,c);
+   var x=null,done=false,timer;
+   function finish(j,size){if(done||disposed)return;done=true;clearTimeout(timer);busy=false;stat.bytes+=size||0;var v=select(j,g,latest,c);
     if(v){if(!record||v.checkedAt>=record.checkedAt){if(!record||v.checkedAt!==record.checkedAt||v.updated!==record.updated)record=v;}next=latest+c.refreshMs;stat.errors=0;stat.cache=false;}
     else{stat.errors++;next=latest+(c.retryMs||60000);}
     if(record&&!valid(record,id,latest,c))record=null;save();publish(latest);
    }
-   try{x.open("GET",c.url+"?slot="+Math.floor(now/c.refreshMs),true);x.onreadystatechange=function(){if(x.readyState!==4)return;var j=null,raw=x.responseText||"";try{if(x.status===200&&raw.length<=5000000)j=JSON.parse(raw);}catch(e){}finish(j,raw.length);};x.onerror=function(){finish(null,0);};timer=setTimeout(function(){finish(null,0);try{x.abort();}catch(e){}},7000);x.send();}catch(e){finish(null,0);}
+   if(services){cancelShared=services.snapshot(c.url+"?slot="+Math.floor(now/c.refreshMs),finish);return;}x=new XMLHttpRequest();activeX=x;try{x.open("GET",c.url+"?slot="+Math.floor(now/c.refreshMs),true);x.onreadystatechange=function(){if(x.readyState!==4)return;var j=null,raw=x.responseText||"";try{if(x.status===200&&raw.length<=5000000)j=JSON.parse(raw);}catch(e){}finish(j,raw.length);};x.onerror=function(){finish(null,0);};timer=activeTimer=setTimeout(function(){finish(null,0);try{x.abort();}catch(e){}},7000);x.send();}catch(e){finish(null,0);}
   }
-  return {tick:tick,stats:function(){return stat;}};
+  return {tick:tick,stats:function(){return stat;},dispose:function(){if(disposed)return;disposed=true;if(cancelShared)cancelShared();clearTimeout(activeTimer);if(activeX){activeX.onreadystatechange=null;activeX.onerror=null;try{activeX.abort();}catch(e){}}record=null;delivered=null;storage=null;stat.status="disposed";}};
  }
  w.DCEWeatherSnapshot={zone:zone,select:select,create:create};
 })(window);
