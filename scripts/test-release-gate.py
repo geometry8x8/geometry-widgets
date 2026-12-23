@@ -303,6 +303,13 @@ class Gates(unittest.TestCase):
         for entry in entries:
             self.assertNotIn(entry, gate.root(gate.tree(self.repo, staged)))
 
+    def test_incomplete_console_is_blocked(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        partial = self.save("partial console")
+        with self.assertRaisesRegex(ValueError, "incomplete console source"):
+            gate.manifest(self.repo, partial, self.baseline, True)
+
     def test_console_staging_preserves_root_and_rejects_extra_files(self):
         self.git("checkout", "-q", "--detach", self.source)
         self.write("dashboard/index.html", "console")

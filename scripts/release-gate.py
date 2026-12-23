@@ -11,6 +11,7 @@ from pathlib import Path
 PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
+CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
 MANIFEST = "staging/release.json"
 APPROVAL = "release/approval.json"
 ROLLBACK = "release/rollback.json"
@@ -53,7 +54,7 @@ def json_file(repo, files, path):
     return value
 
 def allowed(path, console=False):
-    return path.startswith(PREFIXES) or (console and path in {"dashboard/index.html", "dashboard/lab-native.js"})
+    return path.startswith(PREFIXES) or (console and path in CONSOLE_FILES)
 
 def scope(files, console=False):
     result = {p: e for p, e in files.items() if allowed(p, console)}
@@ -73,6 +74,8 @@ def digest(files):
 def manifest(repo, source, baseline, console=False):
     src = tree(repo, source)
     b = tree(repo, baseline)
+    if console:
+        require(CONSOLE_FILES <= src.keys(), "incomplete console source")
     version = json_file(repo, src, "config/atmosphere.json")["version"]
     require(isinstance(version, str) and re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version), "bad version")
     return {"schemaVersion": 1, "environment": "staging", "version": version,
