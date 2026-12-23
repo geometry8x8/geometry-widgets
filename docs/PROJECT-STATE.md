@@ -2,12 +2,14 @@
 
 **Срез консоли: 23.12.2026 (Asia/Bishkek).** Нижние разделы отражают исторический срез 18.12.2026. Обновлять при смене статуса, релиза, архитектурного решения, приёмки или следующего шага. Не превращать в журнал всех коммитов. Состав: [widget-registry.json](widget-registry.json).
 
-## DCE Operations Console — кандидат 0.10.0-alpha
+## DCE Operations Console — Staging 0.10.0-alpha
 - Production: 0.9.2-alpha; корень Pages и рабочие ссылки HUIDU не изменять. Нативные предпросмотры используют общий runtime, ограниченный кэш и жизненный цикл видимых карточек (не более 8 экземпляров).
 - Кандидат изолирует маршруты Production и Staging, не вложенные iframe. Предпросмотр в другой среде открывается отдельной вкладкой: нельзя загружать две версии глобальных runtime-модулей в один документ.
 - Публичная консоль по умолчанию содержит синтетический реестр. Локальный импорт JSON (массив объектов id, city, name, address, type, point, lat, lon, az, w, h) хранится в sessionStorage текущего origin/вкладки; это не граница безопасности. Не размещать реальный реестр в публичном Git. Сброс очищает локальные данные.
 - Release Gate: opt-in двух конкретных dashboard-файлов; исходные manifest без console scope остаются действующими. Новый кандидат получает отдельные cache tokens 0.10.0-alpha.
-- Следующее: зелёный CI именно кандидата, установка проверенного gate в widgets отдельным инженерным обновлением, staging-only PR и post-deploy smoke. Полный паритет лаборатории, длительные CPU/GPU/RAM/диск измерения и HUIDU acceptance ещё не завершены.
+- 23.12.2026 Staging опубликован: [консоль](https://geometry8x8.github.io/geometry-widgets/staging/dashboard/#widgets), source `2f5f637e7c159c5a80efd892c9df69fc992670c3`, технический gate `934da98cccfa50917dfb0eea84e59387ccc62037`, landed `04d7ede838092e485f166c73d98a982652d73606`. [DCE CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51389312162), [PR #22](https://github.com/geometry8x8/geometry-widgets/pull/22), [Publication Gate](https://github.com/geometry8x8/geometry-widgets/actions/runs/51389573424), [Pages deploy](https://github.com/geometry8x8/geometry-widgets/actions/runs/51389724950) — PASS. 28 изменений только внутри staging/, 72 scoped blobs совпали, landed tree идентичен проверенному. Production-runtime и weather-data не изменялись.
+- Live smoke: 37 демонстрационных карточек, 8 активных предпросмотров, iframe=0; выбран Staging. Браузерный CI подтвердил безошибочную навигацию, импорт/сброс, правильные URL обеих сред, лимит и освобождение экземпляров. 28 Release Gate tests — PASS. Это не длительная аппаратная приёмка.
+- Следующее: визуальная приёмка оператором, название окружения в заголовке (сейчас Development, фактически Staging), полная функциональность лаборатории и конфигуратора, длительные замеры CPU/GPU/RAM/диск и HUIDU acceptance. Production не продвигать без G3/G4 и отдельного согласования.
 
 ## Где остановились (история 18.12.2026)
 - Production: Atmosphere 0.9.1-alpha на 448×1344, 480×1200 и 480×1440. Исправлено согласование дней, часов и минут с числом, сохранены ведущие нули, ширина колонок стабильна. Оператор подтвердил проверку всех трёх форматов на HUIDU и согласовал выпуск 18.12.2026. [PR выпуска](https://github.com/geometry8x8/geometry-widgets/pull/13). Полные измерения, длительность прогона и прошивки не зафиксированы.
