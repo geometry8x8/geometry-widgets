@@ -2,7 +2,11 @@
 
 **Срез консоли: 23.12.2026 (Asia/Bishkek).** Нижние разделы отражают исторический срез 18.12.2026. Обновлять при смене статуса, релиза, архитектурного решения, приёмки или следующего шага. Не превращать в журнал всех коммитов. Состав: [widget-registry.json](widget-registry.json).
 
-## DCE Operations Console — Staging 0.12.0-alpha
+## DCE Operations Console — кандидат 0.13.0-alpha
+- Конфигуратор: поиск по городу/адресу/ID, группировка по городу, карточка сведений реестра, локальные параметры координат/высоты/азимута/пояса/часов/качества, валидация, сброс, отдельные ссылки и имена Production/Staging; тестовая маркировка STG, исходное эфирное имя и URL без изменения. В рабочие URL только allowlist, предпросмотр одной среды нативный, другая — отдельная вкладка. HUIDU Hold/Refresh остаются внешними.
+- Лаборатория: выбранные коды из галереи сохраняются в ручном селекторе. Публикация только после CI и gate.
+
+### История Staging 0.12.0-alpha
 - 23.12.2026 опубликован [Staging](https://geometry8x8.github.io/geometry-widgets/staging/dashboard/#widgets), source `127fabfbad97708f8fd93cec7625305971e8a967`, landed `bc604f83bb063ea0fb011d092ac5d62e52f8c5c0`. [DCE CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51400551795), [PR #26](https://github.com/geometry8x8/geometry-widgets/pull/26), [Publication Gate](https://github.com/geometry8x8/geometry-widgets/actions/runs/51400857887), [Pages deploy](https://github.com/geometry8x8/geometry-widgets/actions/runs/51400958327) — PASS. 21 изменение исключительно внутри staging/, 72 scoped blobs совпадают с проверенным source; landed tree совпадает. Production root, main, weather-data неизменны.
 - Оптимизация нативных миниатюр: Canvas backing store соответствует zoom × DPR (ограничен нативным разрешением), логическая геометрия и параметры качества сохранены. Прямые эфирные standalone callers по-прежнему используют полный буфер, изменения опубликованы только в staging.
 - Сравнительный Chromium CI (точный исходник `4950738de8c025c6d48e6024059f8bdc4e71f961` 0.11.1-alpha, 1920×1080 DPR=1, 90 мс искусственной задержки на JS, два прогона каждой версии в чередующемся порядке, 6 активных): суммарные Canvas pixels 3 336 192 → 571 136 (−82,88%); CPU TaskDuration за 2 с 377 → 114 мс (−69,76% среднее); cold all-visible ready 390 → 374,5 мс (−3,97%); warm 56 → 73 мс (+30,36%, +17 мс). Это короткие синтетические измерения; не GPU, фактическая память видеокарты, производственная сеть или гарантии скорости. Сохранено 37 карточек, 24 видимых на широком окне, ноль при сворачивании. 28 gate tests PASS.
