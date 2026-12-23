@@ -68,6 +68,17 @@ class Gates(unittest.TestCase):
                 "evidence": ["synthetic test fixture"]}))
         return self.save("candidate")
 
+    def test_console_scope_is_explicit_and_narrow(self):
+        files = gate.tree(self.repo, self.source)
+        item = files["config/atmosphere.json"]
+        files["dashboard/index.html"] = item
+        files["dashboard/lab-native.js"] = item
+        files["dashboard/private.json"] = item
+        self.assertNotIn("dashboard/index.html", gate.scope(files))
+        self.assertIn("dashboard/index.html", gate.scope(files, True))
+        self.assertIn("dashboard/lab-native.js", gate.scope(files, True))
+        self.assertNotIn("dashboard/private.json", gate.scope(files, True))
+
     def test_staging_and_exact_promotion_pass(self):
         self.assertEqual(gate.verify_staging(self.repo, self.source, self.baseline, self.staging), self.m)
         candidate = self.promotion()
@@ -291,6 +302,31 @@ class Gates(unittest.TestCase):
         self.assertEqual(gate.verify_staging(self.repo, source, self.baseline, staged), manifest)
         for entry in entries:
             self.assertNotIn(entry, gate.root(gate.tree(self.repo, staged)))
+
+    def test_incomplete_console_is_blocked(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        partial = self.save("partial console")
+        with self.assertRaisesRegex(ValueError, "incomplete console source"):
+            gate.manifest(self.repo, partial, self.baseline, True)
+
+    def test_console_staging_preserves_root_and_rejects_extra_files(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "runtime")
+        source = self.save("console source")
+        manifest = gate.manifest(self.repo, source, self.baseline, True)
+        self.git("checkout", "-q", "--detach", self.baseline)
+        for path, item in manifest["files"].items():
+            self.write("staging/" + path, gate.blob(self.repo, item))
+        self.write(gate.MANIFEST, json.dumps(manifest))
+        staged = self.save("console staging")
+        self.assertEqual(gate.verify_staging(self.repo, source, self.baseline, staged), manifest)
+        self.write("staging/dashboard/private.json", "unexpected")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "unexpected console file")
+        with self.assertRaisesRegex(ValueError, "unscoped files"):
+            gate.verify_staging(self.repo, source, self.baseline, self.git("rev-parse", "HEAD"))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

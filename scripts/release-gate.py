@@ -11,6 +11,7 @@ from pathlib import Path
 PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
+CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
 MANIFEST = "staging/release.json"
 APPROVAL = "release/approval.json"
 ROLLBACK = "release/rollback.json"
@@ -52,11 +53,11 @@ def json_file(repo, files, path):
     require(isinstance(value, dict), f"invalid JSON object: {path}")
     return value
 
-def allowed(path):
-    return path.startswith(PREFIXES)
+def allowed(path, console=False):
+    return path.startswith(PREFIXES) or (console and path in CONSOLE_FILES)
 
-def scope(files):
-    result = {p: e for p, e in files.items() if allowed(p)}
+def scope(files, console=False):
+    result = {p: e for p, e in files.items() if allowed(p, console)}
     for p, e in result.items():
         require(e["mode"] in {"100644", "100755"} and e["type"] == "blob", f"unsafe artifact {p}")
         require(not any(x in {"", ".", ".."} for x in p.split("/")), f"unsafe path {p}")
@@ -70,36 +71,40 @@ def root(files):
 def digest(files):
     return hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
-def manifest(repo, source, baseline):
+def manifest(repo, source, baseline, console=False):
     src = tree(repo, source)
     b = tree(repo, baseline)
+    if console:
+        require(CONSOLE_FILES <= src.keys(), "incomplete console source")
     version = json_file(repo, src, "config/atmosphere.json")["version"]
     require(isinstance(version, str) and re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version), "bad version")
     return {"schemaVersion": 1, "environment": "staging", "version": version,
             "sourceCommit": source, "productionBaseline": baseline,
             "productionRootDigest": digest(root(b)),
-            "approval": "not approved for broadcast", "files": scope(src)}
+            "approval": "not approved for broadcast", "files": scope(src, console)}
 
-def stage_subset(files):
+def stage_subset(files, console=False):
     return {p[len("staging/"):]: e for p, e in files.items()
-            if p.startswith("staging/") and allowed(p[len("staging/"):])}
+            if p.startswith("staging/") and allowed(p[len("staging/"):], console)}
 
-def remainder(files, staging):
+def remainder(files, staging, console=False):
     if staging:
         return {p: e for p, e in files.items() if p != MANIFEST and
-                not (p.startswith("staging/") and allowed(p[len("staging/"):]))}
-    return {p: e for p, e in files.items() if p != APPROVAL and not allowed(p)}
+                not (p.startswith("staging/") and allowed(p[len("staging/"):], console))}
+    return {p: e for p, e in files.items() if p != APPROVAL and not allowed(p, console)}
 
 def parent(repo, sha):
     return git(repo, "rev-list", "--parents", "-n", "1", commit(repo, sha)).decode().strip().split()[1:]
 
 def verify_staging(repo, source, baseline, staging):
     b, s = tree(repo, baseline), tree(repo, staging)
-    m = manifest(repo, source, baseline)
+    record = json_file(repo, s, MANIFEST)
+    console = "dashboard/index.html" in record.get("files", {})
+    m = manifest(repo, source, baseline, console)
     require(parent(repo, staging) == [baseline], "staging candidate must be one commit on exact Pages baseline")
     require(root(b) == root(s), "staging altered production/root")
-    require(remainder(b, True) == remainder(s, True), "staging changed unscoped files")
-    require(stage_subset(s) == m["files"], "staging runtime differs from candidate manifest")
+    require(remainder(b, True, console) == remainder(s, True, console), "staging changed unscoped files")
+    require(stage_subset(s, console) == m["files"], "staging runtime differs from candidate manifest")
     require(json_file(repo, s, MANIFEST) == m, "staging manifest mismatch")
     return m
 
@@ -120,8 +125,9 @@ def verify_production(repo, source, baseline, staging, candidate):
     m = verify_staging(repo, source, baseline, staging)
     s, c = tree(repo, staging), tree(repo, candidate)
     require(parent(repo, candidate) == [staging], "production candidate must be one commit on exact staging HEAD")
-    require(remainder(s, False) == remainder(c, False), "production changed staging or non-scope paths")
-    require(scope(root(c)) == m["files"], "production bytes/modes differ from tested staging scope")
+    console = "dashboard/index.html" in m["files"]
+    require(remainder(s, False, console) == remainder(c, False, console), "production changed staging or non-scope paths")
+    require(scope(root(c), console) == m["files"], "production bytes/modes differ from tested staging scope")
     verify_approval(json_file(repo, c, APPROVAL), m, source, baseline, staging)
     return m
 
@@ -139,7 +145,7 @@ def rollback_target(repo, base, files):
     require(ancestor(repo, staging, base), "approved staging is not in published history")
     m = verify_staging(repo, source, baseline, staging)
     verify_approval(a, m, source, baseline, staging)
-    require(scope(root(files)) == m["files"], "current production does not match its approval")
+    require(scope(root(files), "dashboard/index.html" in m["files"]) == m["files"], "current production does not match its approval")
     return baseline
 
 def verify_rollback(repo, base, candidate):
@@ -155,12 +161,13 @@ def verify_rollback(repo, base, candidate):
     evidence = a.get("evidence")
     require(isinstance(evidence, list) and evidence and all(isinstance(x, str) and x.strip() for x in evidence),
             "rollback evidence references required")
-    unchanged = lambda files: {p: e for p, e in files.items() if p != ROLLBACK and not allowed(p)}
+    console = APPROVAL in b and "dashboard/index.html" in json_file(repo, tree(repo, json_file(repo, b, APPROVAL)["stagingCommit"]), MANIFEST).get("files", {})
+    unchanged = lambda files: {p: e for p, e in files.items() if p != ROLLBACK and not allowed(p, console)}
     require(unchanged(b) == unchanged(c), "rollback changed staging or non-scope paths")
     t = tree(repo, target)
-    restored = scope(root(t))
-    require(scope(root(c)) == restored, "rollback runtime differs from previous baseline")
-    require(scope(root(b)) != restored, "rollback does not change runtime")
+    restored = scope(root(t), console)
+    require(scope(root(c), console) == restored, "rollback runtime differs from previous baseline")
+    require(scope(root(b), console) != restored, "rollback does not change runtime")
     return {"kind": "rollback", "restoreCommit": target,
             "version": json_file(repo, t, "config/atmosphere.json")["version"],
             "prBaseCommit": base, "prHeadCommit": candidate, "restoredScopeDigest": digest(restored)}
@@ -218,8 +225,8 @@ def verify_pr(repo, base, candidate):
             "version": m["version"], "prBaseCommit": base,
             "prHeadCommit": candidate, "manifestDigest": digest(m)}
 
-def prepare(repo, source, baseline, out):
-    m = manifest(repo, source, baseline)
+def prepare(repo, source, baseline, out, console=False):
+    m = manifest(repo, source, baseline, console)
     out.mkdir(parents=True, exist_ok=False)
     for p, item in m["files"].items():
         dest = out / "staging" / p
@@ -242,6 +249,7 @@ def main():
     p.add_argument("--staging")
     p.add_argument("--candidate")
     p.add_argument("--out", type=Path)
+    p.add_argument("--console", action="store_true", help="include the two approved console files in a new staging manifest")
     args = p.parse_args()
     try:
         if args.mode == "verify-pr":
@@ -254,7 +262,7 @@ def main():
         require(args.base is None, "--base is only for verify-pr")
         if args.mode == "prepare":
             require(args.out is not None, "--out required")
-            m = prepare(args.repo, args.source, args.baseline, args.out)
+            m = prepare(args.repo, args.source, args.baseline, args.out, args.console)
         elif args.mode == "verify-staging":
             m = verify_staging(args.repo, args.source, args.baseline, args.staging)
         else:

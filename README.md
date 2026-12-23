@@ -14,8 +14,8 @@
 | Назначение | Разрешение | Статус | Ссылка |
 |---|---|---|---|
 | Logo+ Atmosphere | 448×1344 | Основной виджет, контролируемая эксплуатация (alpha) | [Документация](widgets/448x1344/atmosphere/README.md) · [Test Lab](https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/test-lab.html) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/448x1344/atmosphere/test-lab.html) |
-| Logo+ Atmosphere | 480×1200 | Кандидат для тестирования на HUIDU | [Документация](widgets/480x1200/atmosphere/README.md) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/480x1200/atmosphere/test-lab.html) |
-| Logo+ Atmosphere | 480×1440 | Кандидат для проверки на HUIDU | [Документация](widgets/480x1440/atmosphere/README.md) |
+| Logo+ Atmosphere | 480×1200 | Контролируемая эксплуатация (alpha) | [Документация](widgets/480x1200/atmosphere/README.md) · [Виджет](https://geometry8x8.github.io/geometry-widgets/widgets/480x1200/atmosphere/) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/480x1200/atmosphere/test-lab.html) |
+| Logo+ Atmosphere | 480×1440 | Контролируемая эксплуатация (alpha) | [Документация](widgets/480x1440/atmosphere/README.md) · [Виджет](https://geometry8x8.github.io/geometry-widgets/widgets/480x1440/atmosphere/) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/480x1440/atmosphere/test-lab.html) |
 
 [Публичная галерея](https://geometry8x8.github.io/geometry-widgets/) содержит ссылки на виджет и лаборатории; использовать **рабочий URL** виджета без тестовых параметров. Локальный часовой пояс, геоданные и бренд задаются по реальной поверхности; точные данные внутренних объектов здесь не публикуются.
 

@@ -79,7 +79,7 @@
   }
   var fireEngine=cfg.fireworksConfig&&w.DCEFireworks?w.DCEFireworks.create(ctx,W,H,cfg.fireworksConfig):null;
   var raf=w.requestAnimationFrame||function(fn){return w.setTimeout(function(){fn(Date.now());},33);};
-  function frame(ms){raf(frame);if(d.hidden){last=null;due=null;measure=0;frames=0;slow=0;good=0;return;}var interval=1000/profile.fps;
+  var active=true,handle=null;function frame(ms){if(!active)return;handle=raf(frame);if(d.hidden){last=null;due=null;measure=0;frames=0;slow=0;good=0;return;}var interval=1000/profile.fps;
    if(due!==null&&ms+1<due)return;
    if(due===null||ms-due>interval*2)due=ms+interval;else due+=interval;
    var delta=last===null?1/profile.fps:Math.max(.001,(ms-last)/1000),dt=Math.min(.08,delta);last=ms;lastDraw=ms;elapsed+=dt;var prior=level;quality(delta,elapsed);if(prior!==level)due=ms+1000/profile.fps;
@@ -88,6 +88,6 @@
    ctx.clearRect(0,0,W,H);atmospheric(s,elapsed);precipitation(s,dt,elapsed);
    if(s.effect==="fireworks"&&s.light==="night"&&fireEngine){fireEngine.draw(dt,s,order[level]);}else if(fireEngine&&previousEvent==="fireworks")fireEngine.reset();if(fireEngine)stats.fireworks=fireEngine.stats();if(s.depthDebug&&w.DCEDepth)w.DCEDepth.debug(ctx,s.depth);previousEvent=s.effect;ctx.globalAlpha=1;
    stats.frames++;if(start!==null)stats.frameMs=Math.round((w.performance.now()-start)*10)/10;
-  }raf(frame);return {stats:function(){return stats;}};
+  }handle=raf(frame);return {stats:function(){return stats;},dispose:function(){if(!active)return;active=false;if(w.cancelAnimationFrame)w.cancelAnimationFrame(handle);else w.clearTimeout(handle);if(fireEngine)fireEngine.reset();ctx.clearRect(0,0,W,H);}};
  };
 })(window,document);

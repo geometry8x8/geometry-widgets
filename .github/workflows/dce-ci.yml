@@ -13,7 +13,7 @@ concurrency:
 jobs:
   validation:
     name: Source validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +27,31 @@ jobs:
           node-version: '22'
       - name: Static checks
         run: python3 scripts/validate-repository.py .
+      - name: Exact weather point tests (no provider calls)
+        run: python3 scripts/test-weather-points.py
       - name: Runtime regression (synthetic, no provider calls)
         run: node scripts/test-startup.cjs .
+      - name: Native runtime lifecycle tests
+        run: node scripts/test-native-runtime.cjs .
+      - name: Native browser smoke (isolated network)
+        if: hashFiles('dashboard/lab-native.js') != ''
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          browser="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [[ -n "$browser" ]] && "$browser" --version; then
+            export CHROMIUM_EXECUTABLE="$browser"
+          else
+            npx playwright install --with-deps chromium
+          fi
+          site="$RUNNER_TEMP/dce-site/geometry-widgets"
+          mkdir -p "$site/staging"
+          for dir in dashboard core assets brands components config events services widgets; do
+            cp -a "$dir" "$site/"
+            cp -a "$dir" "$site/staging/"
+          done
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/dce-site" &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/geometry-widgets/dashboard/ >/dev/null && break; sleep 1; done
+          DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-native-browser.cjs
       - name: Release gate negative and positive tests
         run: python3 scripts/test-release-gate.py
   prepare-staging:
@@ -52,7 +75,9 @@ jobs:
           git fetch --no-tags origin refs/heads/widgets:refs/remotes/origin/widgets
           source="$(git rev-parse HEAD)"
           baseline="$(git rev-parse refs/remotes/origin/widgets)"
-          python3 scripts/release-gate.py prepare --source "$source" --baseline "$baseline" --out "$RUNNER_TEMP/dce-artifact"
+          args=()
+          if [[ -f dashboard/index.html && -f dashboard/lab-native.js ]]; then args+=(--console); fi
+          python3 scripts/release-gate.py prepare --source "$source" --baseline "$baseline" --out "$RUNNER_TEMP/dce-artifact" "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: dce-staging-${{ github.sha }}

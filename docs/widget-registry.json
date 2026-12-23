@@ -45,7 +45,7 @@
       "id": "atmosphere",
       "name": "Logo+ Atmosphere",
       "category": "content",
-      "status": "staging-candidate",
+      "status": "controlled-production-trial",
       "resolution": {
         "width": 480,
         "height": 1200
@@ -53,6 +53,7 @@
       "entry": "widgets/480x1200/atmosphere/index.html",
       "versionSource": "config/atmosphere.json#version",
       "documentation": "widgets/480x1200/atmosphere/README.md",
+      "productionPath": "widgets/480x1200/atmosphere/",
       "stagingPath": "staging/widgets/480x1200/atmosphere/",
       "laboratory": {
         "entry": "widgets/480x1200/atmosphere/test-lab.html",
@@ -90,7 +91,7 @@
       "id": "atmosphere",
       "name": "Logo+ Atmosphere",
       "category": "content",
-      "status": "staging-candidate",
+      "status": "controlled-production-trial",
       "resolution": {
         "width": 480,
         "height": 1440
@@ -98,6 +99,7 @@
       "entry": "widgets/480x1440/atmosphere/index.html",
       "versionSource": "config/atmosphere.json#version",
       "documentation": "widgets/480x1440/atmosphere/README.md",
+      "productionPath": "widgets/480x1440/atmosphere/",
       "stagingPath": "staging/widgets/480x1440/atmosphere/",
       "laboratory": {
         "entry": "widgets/480x1440/atmosphere/test-lab.html",
