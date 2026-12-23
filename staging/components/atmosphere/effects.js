@@ -1,6 +1,6 @@
 (function effects(w,d){
  "use strict";
- w.DCEEffects=function(canvas,scene,cfg,requested){
+ w.DCEEffects=function(canvas,scene,cfg,requested,rasterScale){
   var ctx=canvas.getContext("2d");if(!ctx)return;
   var W=canvas.width,H=canvas.height,F=340,seed=19,profiles=cfg.profiles,order=["lite","cinematic","max"],level=Math.max(0,order.indexOf(requested||cfg.defaultProfile)),ceiling=level;
   var profile=profiles[order[level]],pts=[],sprites=[],mist=[],dustMist=[],stars=[],bursts=[],last=null,lastDraw=-1,measure=0,frames=0,slow=0,good=0,fireTime=0,previousEvent="",elapsed=0,kindLast="",due=null,glowKey="",glowGradient=null,stats={fps:0,quality:order[level],frameMs:0,frames:0,particles:0,layers:0};
@@ -77,6 +77,10 @@
     }
    }ctx.globalAlpha=1;
   }
+  // Console preview only: retain logical scene geometry, reduce the backing store
+  // to displayed device pixels. Direct broadcast callers omit rasterScale.
+  function resizeRaster(scale){if(!Number.isFinite(scale)||scale<=0)return;scale=Math.min(1,Math.max(.2,scale));var wi=Math.max(1,Math.round(W*scale)),he=Math.max(1,Math.round(H*scale));if(canvas.width===wi&&canvas.height===he)return;canvas.width=wi;canvas.height=he;ctx.setTransform(wi/W,0,0,he/H,0,0);glowKey="";glowGradient=null;}
+  if(rasterScale!==undefined)resizeRaster(rasterScale);
   var fireEngine=cfg.fireworksConfig&&w.DCEFireworks?w.DCEFireworks.create(ctx,W,H,cfg.fireworksConfig):null;
   var raf=w.requestAnimationFrame||function(fn){return w.setTimeout(function(){fn(Date.now());},33);};
   var active=true,handle=null;function frame(ms){if(!active)return;handle=raf(frame);if(d.hidden){last=null;due=null;measure=0;frames=0;slow=0;good=0;return;}var interval=1000/profile.fps;
@@ -88,6 +92,6 @@
    ctx.clearRect(0,0,W,H);atmospheric(s,elapsed);precipitation(s,dt,elapsed);
    if(s.effect==="fireworks"&&s.light==="night"&&fireEngine){fireEngine.draw(dt,s,order[level]);}else if(fireEngine&&previousEvent==="fireworks")fireEngine.reset();if(fireEngine)stats.fireworks=fireEngine.stats();if(s.depthDebug&&w.DCEDepth)w.DCEDepth.debug(ctx,s.depth);previousEvent=s.effect;ctx.globalAlpha=1;
    stats.frames++;if(start!==null)stats.frameMs=Math.round((w.performance.now()-start)*10)/10;
-  }handle=raf(frame);return {stats:function(){return stats;},dispose:function(){if(!active)return;active=false;if(w.cancelAnimationFrame)w.cancelAnimationFrame(handle);else w.clearTimeout(handle);if(fireEngine)fireEngine.reset();ctx.clearRect(0,0,W,H);}};
+  }handle=raf(frame);return {stats:function(){return stats;},resize:resizeRaster,dispose:function(){if(!active)return;active=false;if(w.cancelAnimationFrame)w.cancelAnimationFrame(handle);else w.clearTimeout(handle);if(fireEngine)fireEngine.reset();ctx.clearRect(0,0,W,H);}};
  };
 })(window,document);
