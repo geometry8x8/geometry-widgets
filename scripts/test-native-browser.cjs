@@ -27,7 +27,7 @@ await page.selectOption("#cfgEnv","");
 assert.ok((await page.locator("#cfgResult textarea").nth(1).inputValue()).startsWith(new URL("widgets/",site).href));
 assert.equal(await page.locator("#cfgEmbed .native-preview").count(),0);
 assert.ok((await page.locator("header").innerText()).includes("Демонстрационный реестр"));
-await page.locator('input[type=file]').setInputFiles({name:"fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify([{id:"TEST-LOCAL",city:"Тестовый город",name:"Тестовая поверхность",address:"Тестовый адрес",type:"Тест",az:90,lat:40,lon:70,w:448,h:1344,point:"fixture"}]))});
+await page.locator('input[type=file]').setInputFiles({name:"fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify([{id:"TEST-LOCAL",city:"Тестовый город",name:"Тестовая поверхность",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:448,h:1344,point:"fixture"}]))});
 await page.waitForFunction(()=>document.querySelector("header").innerText.includes("Реестр загружен локально"));
 await page.evaluate(()=>location.hash="configurator");
 await page.waitForSelector("#cfgResult textarea");
