@@ -2,7 +2,7 @@
 (function(w){"use strict";
 const VERSION="0.13.0-alpha", weather="clearsky fair partlycloudy cloudy fog lightsnow snow heavysnow snowshowers snowandthunder blizzard lightrain rain heavyrain rainshowers heavyrainandthunder drizzle freezingrain lightsleet sleet heavysleet hail heavyhail snowgrains dust sandstorm".split(" "), clocks=["segment","modern","cinematic","technical","minimal"], dates={winter:"2027-01-20T06:00:00Z",spring:"2027-04-15T06:00:00Z",summer:"2027-07-15T06:00:00Z",autumn:"2027-10-15T06:00:00Z","new-year":"2026-12-16T07:38:00Z"};
 function mount(root,kind,format,preview,tools){
- const d=root.ownerDocument,fields={},controller=new AbortController(),base=new URL(tools.base),journalKey="dce-lab-journal-v2:"+base.pathname;
+ const d=root.ownerDocument,fields={},controller=new AbortController(),base=new URL(tools.base),linkBase=new URL(tools.linkBase||tools.base),journalKey="dce-lab-journal-v2:"+linkBase.pathname;
  let disposed=false,cycleTimer=null,metricsTimer=null,measureTimer=null,cycleCount=0,scenario=null,scenarioSelect=null,lastQuery="",measurement=null,journal=[],sampleList=[],measurementStarted=0,measurementTotal=0;
  try{const data=JSON.parse(w.localStorage.getItem(journalKey)||"[]");if(Array.isArray(data))journal=data.slice(-200)}catch{}
  function el(tag,text,cls){const e=d.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
@@ -42,7 +42,7 @@ function mount(root,kind,format,preview,tools){
    if(fields.phase)q.set("at","2026-12-31T18:"+fields.phase.value+":00Z");if(fields.time?.value){const [h,m]=fields.time.value.split(":").map(Number);q.set("at",new Date(Date.UTC(2026,11,16,h-6,m)).toISOString())}}
   else for(const [k,v] of Object.entries(scenario.params||{}))q.set(k,v);return q;
  }
- function href(q){return new URL("widgets/"+format+"/atmosphere/?"+q.toString(),base).href}
+ function href(q){return new URL("widgets/"+format+"/atmosphere/?"+q.toString(),linkBase).href}
  function present(q){if(disposed)return;lastQuery=q.toString();testURL.value=href(q);if(scenario?.expected)notice.textContent=scenario.expected.join(" · ");else notice.textContent="Изолированная проверка · не для эфира";preview({format,search:"?"+lastQuery})}
  function run(){if(valid())present(query())}
  controls.append(button("Применить",run));

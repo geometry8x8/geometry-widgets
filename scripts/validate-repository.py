@@ -92,6 +92,12 @@ try:
             require(path, "registry lab")
     version = load("config/atmosphere.json")["version"]
     check(bool(re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version)), "invalid release version")
+    if (ROOT / "dashboard/console-release.json").is_file():
+        console = load("dashboard/console-release.json")
+        check(console["runtimeVersion"] == version, "console runtime pin mismatch")
+        check(bool(re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", console["version"])), "invalid console version")
+        page = (ROOT / "dashboard/index.html").read_text()
+        check(f'CONSOLE_VERSION="{console["version"]}"' in page and f'lab-native.js?v={console["version"]}' in page, "console version mismatch")
     files = {ROOT / p for p in ("core/atmosphere-player.js", "services/diagnostics/test-model.js",
                                 "config/test-scenarios.json", "index.html")}
     for widget in registry["widgets"]:

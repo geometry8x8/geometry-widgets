@@ -44,11 +44,13 @@ jobs:
             npx playwright install --with-deps chromium
           fi
           site="$RUNNER_TEMP/dce-site/geometry-widgets"
-          mkdir -p "$site/staging"
+          mkdir -p "$site/staging/console"
           for dir in dashboard core assets brands components config events services widgets; do
             cp -a "$dir" "$site/"
             cp -a "$dir" "$site/staging/"
+            cp -a "$dir" "$site/staging/console/"
           done
+          if [[ -f dashboard/console-release.json ]]; then cp dashboard/console-release.json "$site/staging/console/release.json"; fi
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/dce-site" &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/geometry-widgets/dashboard/ >/dev/null && break; sleep 1; done
           DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-native-browser.cjs
@@ -78,9 +80,19 @@ jobs:
           args=()
           if [[ -f dashboard/index.html && -f dashboard/lab-native.js ]]; then args+=(--console); fi
           python3 scripts/release-gate.py prepare --source "$source" --baseline "$baseline" --out "$RUNNER_TEMP/dce-artifact" "${args[@]}"
+          if [[ -f dashboard/console-release.json ]]; then
+            python3 scripts/release-gate.py prepare --isolated-console --source "$source" --baseline "$baseline" --out "$RUNNER_TEMP/dce-console-artifact"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: dce-staging-${{ github.sha }}
           path: ${{ runner.temp }}/dce-artifact/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('dashboard/console-release.json') != ''
+        with:
+          name: dce-console-staging-${{ github.sha }}
+          path: ${{ runner.temp }}/dce-console-artifact/
           if-no-files-found: error
           retention-days: 7

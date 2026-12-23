@@ -79,6 +79,53 @@ class Gates(unittest.TestCase):
         self.assertIn("dashboard/lab-native.js", gate.scope(files, True))
         self.assertNotIn("dashboard/private.json", gate.scope(files, True))
 
+    def console_candidate(self, extra=None, tamper=False):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "lab")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"0.14.0-alpha","runtimeVersion":"0.8.6-alpha"}')
+        self.write("dashboard/private.json", "must not publish")
+        source = self.save("console source")
+        self.git("checkout", "-q", "--detach", self.staging)
+        artifact = Path(self.temp.name) / "console"
+        m = gate.prepare(self.repo, source, self.staging, artifact, isolated_console=True)
+        for path in artifact.rglob("*"):
+            if path.is_file():
+                self.write(str(path.relative_to(artifact)), path.read_bytes())
+        if extra:
+            self.write(extra, "unexpected modification")
+        if tamper:
+            self.write(gate.CONSOLE_PREFIX + "dashboard/index.html", "wrong")
+        return source, self.save("console candidate"), m
+
+    def test_isolated_console_exact_source_and_scope(self):
+        source, candidate, m = self.console_candidate()
+        self.assertEqual(gate.verify_console_staging(self.repo, source, self.staging, candidate), m)
+        self.assertEqual(gate.verify_pr(self.repo, self.staging, candidate)["kind"], "staging")
+        self.assertNotIn("dashboard/private.json", m["files"])
+        self.assertEqual(m["version"], "0.14.0-alpha")
+        self.assertEqual(m["runtimeVersion"], "0.8.6-alpha")
+
+    def test_isolated_console_cannot_touch_existing_staging(self):
+        source, candidate, _ = self.console_candidate("staging/widgets/448x1344/atmosphere/index.html")
+        with self.assertRaises(ValueError):
+            gate.verify_pr(self.repo, self.staging, candidate)
+
+    def test_isolated_console_cannot_touch_production(self):
+        source, candidate, _ = self.console_candidate("widgets/448x1344/atmosphere/index.html")
+        with self.assertRaises(ValueError):
+            gate.verify_pr(self.repo, self.staging, candidate)
+
+    def test_isolated_console_rejects_tampering(self):
+        source, candidate, _ = self.console_candidate(tamper=True)
+        with self.assertRaises(ValueError):
+            gate.verify_pr(self.repo, self.staging, candidate)
+
+    def test_isolated_console_rejects_unscoped_file(self):
+        source, candidate, _ = self.console_candidate(gate.CONSOLE_PREFIX + "dashboard/private.json")
+        with self.assertRaises(ValueError):
+            gate.verify_pr(self.repo, self.staging, candidate)
+
     def test_staging_and_exact_promotion_pass(self):
         self.assertEqual(gate.verify_staging(self.repo, self.source, self.baseline, self.staging), self.m)
         candidate = self.promotion()
