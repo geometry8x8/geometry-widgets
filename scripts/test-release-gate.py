@@ -303,5 +303,23 @@ class Gates(unittest.TestCase):
         for entry in entries:
             self.assertNotIn(entry, gate.root(gate.tree(self.repo, staged)))
 
+    def test_console_staging_preserves_root_and_rejects_extra_files(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "runtime")
+        source = self.save("console source")
+        manifest = gate.manifest(self.repo, source, self.baseline, True)
+        self.git("checkout", "-q", "--detach", self.baseline)
+        for path, item in manifest["files"].items():
+            self.write("staging/" + path, gate.blob(self.repo, item))
+        self.write(gate.MANIFEST, json.dumps(manifest))
+        staged = self.save("console staging")
+        self.assertEqual(gate.verify_staging(self.repo, source, self.baseline, staged), manifest)
+        self.write("staging/dashboard/private.json", "unexpected")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "unexpected console file")
+        with self.assertRaisesRegex(ValueError, "unscoped files"):
+            gate.verify_staging(self.repo, source, self.baseline, self.git("rev-parse", "HEAD"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
