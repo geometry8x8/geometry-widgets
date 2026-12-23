@@ -7,13 +7,16 @@ function mount(root,kind,format,preview,tools){
  try{const data=JSON.parse(w.localStorage.getItem(journalKey)||"[]");if(Array.isArray(data))journal=data.slice(-200)}catch{}
  function el(tag,text,cls){const e=d.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
  function button(text,fn){const e=el("button",text);e.type="button";e.onclick=fn;return e}
- function group(title,open=false){const box=el("details",undefined,"lab-section");box.open=open;box.append(el("summary",title));root.append(box);return box}
+ const inspection=tools.inspection||root;
+ function group(title,open=false,target=inspection){const box=el("details",undefined,"lab-section");box.open=open;box.append(el("summary",title));target.append(box);return box}
  function json(path){const u=new URL(path,base);u.searchParams.set("v",VERSION);return fetch(u,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})}
  function showError(e){if(!disposed)notice.textContent="Ошибка: "+e.message}
  const controls=el("div",undefined,"labcontrols"), notice=el("p","Изолированная проверка. Не изменяет эфирные программы.","meta");root.append(controls,notice);
+ const secondary=el("div",undefined,"labcontrols");if(kind==="test")inspection.append(secondary);
+ const secondaryKeys=new Set(["zone","lat","lon","alt","location","tz","diag"]);
  function add(k,label,values,initial,bounds){const l=el("label",label),e=el(Array.isArray(values)?"select":"input");e.dataset.labField=k;
   if(Array.isArray(values))for(const v of values){const option=el("option",v);option.value=v;e.append(option)}else e.type=values;
-  if(bounds)Object.assign(e,bounds);e.value=initial??"";l.append(e);controls.append(l);fields[k]=e;return e}
+  if(bounds)Object.assign(e,bounds);e.value=initial??"";l.append(e);(secondaryKeys.has(k)&&kind==="test"?secondary:controls).append(l);fields[k]=e;return e}
  function numeric(k,label,val,min,max,step="any"){return add(k,label,"number",val,{min:String(min),max:String(max),step:String(step)})}
  function set(k,v){if(fields[k])fields[k].value=v}
  if(kind==="test"||kind==="weather"||kind==="fireworks"||kind==="visual"){
