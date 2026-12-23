@@ -87,7 +87,7 @@ def stage_subset(files, console=False):
 def remainder(files, staging, console=False):
     if staging:
         return {p: e for p, e in files.items() if p != MANIFEST and
-                not (p.startswith("staging/") and allowed(p[len("staging/"):]))}
+                not (p.startswith("staging/") and allowed(p[len("staging/"):], console))}
     return {p: e for p, e in files.items() if p != APPROVAL and not allowed(p, console)}
 
 def parent(repo, sha):
@@ -159,7 +159,7 @@ def verify_rollback(repo, base, candidate):
     require(isinstance(evidence, list) and evidence and all(isinstance(x, str) and x.strip() for x in evidence),
             "rollback evidence references required")
     console = APPROVAL in b and "dashboard/index.html" in json_file(repo, tree(repo, json_file(repo, b, APPROVAL)["stagingCommit"]), MANIFEST).get("files", {})
-    unchanged = lambda files: {p: e for p, e in files.items() if p != ROLLBACK and not allowed(p)}
+    unchanged = lambda files: {p: e for p, e in files.items() if p != ROLLBACK and not allowed(p, console)}
     require(unchanged(b) == unchanged(c), "rollback changed staging or non-scope paths")
     t = tree(repo, target)
     restored = scope(root(t), console)
