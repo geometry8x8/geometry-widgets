@@ -4,16 +4,18 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const T=Date.UTC(2026,11,17,4), zone="42.85,74.60", balykchyZone="42.45,76.20";
 const rows=Array.from({length:93},(_,i)=>({time:T+(i-3)*3600000,periodHours:1,temp:-3+i%6,symbol:"snow",wind:4,precip:.3}));
 const weather={schemaVersion:1,provider:"MET Norway",locations:Object.fromEntries([zone,balykchyZone].map(id=>[id,{zone:{id},updated:T-120000,checkedAt:T-60000,rows}]))};
+const exactWeather={schemaVersion:2,provider:"MET Norway",locations:Object.fromEntries(["42.8295,74.5790,857","42.8292,74.5787,860","42.4658,76.2224,1627"].map(id=>[id,{zone:{id},updated:T-120000,checkedAt:T-60000,rows}]))};
 const modules=['core/atmosphere-rules.js','services/visual/depth-field.js','services/visual/lighting.js','services/time/index.js','components/clock/segment.js','services/weather/icons.js','services/weather/normalize.js','services/visual/scene-selector.js','services/weather/snapshot.js','core/atmosphere-player.js'];
 const fastBackground = root => fs.readFileSync(root+'/core/atmosphere-player.js','utf8').includes('first-frame');
 function run(root, storage={}, opts={}){
  let t=0,nextId=1,queue=[],cleared=new Set(),track={},reqs=[],errors=[];
  const optimized=fastBackground(root);
+ const exactPoints=JSON.parse(fs.readFileSync(root+'/config/atmosphere.json','utf8')).liveWeather.exactPoints;
  const format=opts.format||'448x1344';
  const [width,height]=format.split('x').map(Number);
  const path='/widgets/'+format+'/atmosphere/index.html';
  const entry=fs.readFileSync(root+path,'utf8');
- const locationQuery=opts.balykchy?'?lat=42.45&lon=76.20&location=Балыкчы':
+ const locationQuery=opts.balykchy?(exactPoints?'?lat=42.4658967793514&lon=76.2224012655601&location=Балыкчы':'?lat=42.45&lon=76.20&location=Балыкчы'):
   opts.statusSite?'?lat=42.829248&lon=74.578755&alt=860&azimuth=283&location=Бишкек':
   '?lat=42.829518&lon=74.579048&alt=857&azimuth=103&location=Бишкек';
  const [,canvasWidth,canvasHeight]=entry.match(/id="sky" width="(\d+)" height="(\d+)"/).map(Number);
@@ -34,7 +36,7 @@ function run(root, storage={}, opts={}){
    time(()=>{if(this.aborted)return;let val=null,status=200;
     try {if(cfg){if(opts.configFail)throw Error('offline');val=JSON.parse(fs.readFileSync(root+'/'+p.slice(9),'utf8'));}
      else if(exact||utc){if(opts.timeFail||(exact&&opts.primaryFail))throw Error('time offline');const now=(opts.now??T)+t;val={reference:{synced:true},unixtime_ms:now,unix_ms:now};}
-     else {if(opts.weatherFail)throw Error('weather offline');val=opts.weather||weather;}
+     else {if(opts.weatherFail)throw Error('weather offline');val=opts.weather||(exactPoints?exactWeather:weather);}
     }catch(e){status=503;}
     this.status=status;this.responseText=JSON.stringify(val);this.readyState=4;this.onreadystatechange?.();
    },delay);
@@ -102,7 +104,7 @@ for(const root of roots){
  const optimized=fastBackground(root);
  let storage={}; const cold=run(root,storage),warm=run(root,storage), offline=run(root,storage,{configFail:true,weatherFail:true}),noTime=run(root,storage,{timeFail:true}),fallback=run(root,storage,{primaryFail:true});
  const warmNoCache=run(root,{}, {weatherFail:true});
- let stale=JSON.parse(JSON.stringify(weather));for(const place of Object.values(stale.locations))place.checkedAt=T-7*3600000;const bad=run(root,{}, {weather:stale});
+ let stale=JSON.parse(JSON.stringify(JSON.parse(fs.readFileSync(root+"/config/atmosphere.json","utf8")).liveWeather.exactPoints?exactWeather:weather));for(const place of Object.values(stale.locations))place.checkedAt=T-9*3600000;const bad=run(root,{}, {weather:stale});
  for(const r of [cold,warm,offline,fallback]){assert.equal(r.date,'17 декабря 2026');assert(r.weatherVisible);assert(r.forecastVisible);assert.equal(r.clock,'10:00');assert.equal(r.errors.length,0,r.errors.join('|'));assert.equal(r.temperature,'+0°'.replace('+',''));assert(r.track.clock>=0);}
  assert(!noTime.date&&!noTime.weatherVisible&&!noTime.forecastVisible);
  assert(!warmNoCache.weatherVisible&&!bad.weatherVisible);
