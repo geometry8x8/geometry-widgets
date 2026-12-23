@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "environment": "staging",
-  "version": "0.9.1-alpha",
-  "sourceCommit": "ba432cafee4717d3a539c489f536a5799f0f4251",
-  "productionBaseline": "9107177600b47bf14d49b41d278b0d9152b6a4b2",
+  "version": "0.9.2-alpha",
+  "sourceCommit": "8b1ffa76338b0e2d82fb2f64e002b77911549595",
+  "productionBaseline": "6a2804e2a1609dea2b9b03e916d1c0d211afa6ad",
   "productionRootDigest": "e4352d3b512794c9ebed64992b26dc0a19b0f8b015de53a268cff64d15ac744b",
   "approval": "not approved for broadcast",
   "files": {
@@ -154,7 +154,7 @@
     },
     "config/atmosphere.json": {
       "mode": "100644",
-      "sha": "3e691eae7f5ff4bf1c8c474286357b7e11ae3ed3",
+      "sha": "55f23723123ee23a4928a80631cab34a981d87c9",
       "type": "blob"
     },
     "config/locales/ru.json": {
@@ -164,7 +164,7 @@
     },
     "config/test-scenarios.json": {
       "mode": "100644",
-      "sha": "7f591c6a1f53ba8a777ec0b1d0c56d9286c71b31",
+      "sha": "6494b0bfe0e7de39775c674ce23a102ab87837b7",
       "type": "blob"
     },
     "config/weather-effects.json": {
@@ -179,7 +179,7 @@
     },
     "core/atmosphere-player.js": {
       "mode": "100644",
-      "sha": "39c292766a1bf6eac3b854761c5ca8102a2ecf75",
+      "sha": "f6170f2fdf30d8f8a002a7138d91ca4d12438752",
       "type": "blob"
     },
     "core/atmosphere-rules.js": {
@@ -209,7 +209,7 @@
     },
     "services/diagnostics/test-model.js": {
       "mode": "100644",
-      "sha": "6fd9275fa4fd68a96dfc0cfdaaa2e296f8fffbc5",
+      "sha": "a6399f27ee185c700e443cad8c31487149029b6d",
       "type": "blob"
     },
     "services/time/index.js": {
@@ -259,42 +259,42 @@
     },
     "widgets/448x1344/atmosphere/clock-lab.html": {
       "mode": "100644",
-      "sha": "837405fcd1c58419624f5f7f6dd34201efab6a08",
+      "sha": "f9df76a3d2049761f959c385f021f7f1e70338bc",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/fireworks-lab.html": {
       "mode": "100644",
-      "sha": "c8220e0558242dc4744541e8d6922b0c0ab6a96f",
+      "sha": "09ee7989fabad30beca8b33848880d5714a706da",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "eae35bed3be6ce958d31ac7c41dda8e61cbf6d2f",
+      "sha": "1b9e97adfa98640ebd264bb5700af336dc54bcca",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/test-lab.html": {
       "mode": "100644",
-      "sha": "579f455e2abec3a62debacc9744413fd8bdb4f66",
+      "sha": "793a6a8a76dcfbb5ba374c45618f270a6a662ce0",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/test-lab.js": {
       "mode": "100644",
-      "sha": "f81c0815234be1285ec7586399db8d0d32d5f1c4",
+      "sha": "5fcc514f7001931d4f0ca02f49a7fcb5870fc798",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/visual-lab.html": {
       "mode": "100644",
-      "sha": "77c2294c982a8acf41bd24a258d0527e842635d4",
+      "sha": "74276e246154a2ba1d329281607d9f6aad372388",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/weather-icon-lab.html": {
       "mode": "100644",
-      "sha": "13b8c1a63cdedcbb110dd358f4c11c443739f705",
+      "sha": "8dbf5ac7859a1478796b4f85df3e33e50b4bdfd0",
       "type": "blob"
     },
     "widgets/448x1344/atmosphere/weather-lab.html": {
       "mode": "100644",
-      "sha": "4e107744aabd891a927a2d63ee800025dd10859a",
+      "sha": "e043fa29d80f77758c308aaaef2caae3354637b4",
       "type": "blob"
     },
     "widgets/480x1200/atmosphere/README.md": {
@@ -304,7 +304,7 @@
     },
     "widgets/480x1200/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "f2f019bf70a672442618d8b1bdbc2370b86355cd",
+      "sha": "16e157b6b9808f020eb388702ad43275ea6b6bdb",
       "type": "blob"
     },
     "widgets/480x1200/atmosphere/layout.css": {
@@ -314,7 +314,7 @@
     },
     "widgets/480x1200/atmosphere/test-lab.html": {
       "mode": "100644",
-      "sha": "d52085b4fb9f95f0317a1424460d6ddb8521b315",
+      "sha": "111deabc14296c2f34ef21b11198346f2fcb9fb7",
       "type": "blob"
     },
     "widgets/480x1440/atmosphere/README.md": {
@@ -324,12 +324,12 @@
     },
     "widgets/480x1440/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "d536f4d613745d411c208657370e0158db8b5ee2",
+      "sha": "d8156a838384c666216f339614dacf577d63010c",
       "type": "blob"
     },
     "widgets/480x1440/atmosphere/test-lab.html": {
       "mode": "100644",
-      "sha": "c9f38459a69db1e65d87e8a9adf15c3f4aa12c39",
+      "sha": "8ba033c31e2373389c2861d38ca5936b184a1fa3",
       "type": "blob"
     }
   }
