@@ -31,6 +31,8 @@ jobs:
         run: python3 scripts/test-weather-points.py
       - name: Runtime regression (synthetic, no provider calls)
         run: node scripts/test-startup.cjs .
+      - name: Native runtime lifecycle tests
+        run: node scripts/test-native-runtime.cjs .
       - name: Release gate negative and positive tests
         run: python3 scripts/test-release-gate.py
   prepare-staging:
