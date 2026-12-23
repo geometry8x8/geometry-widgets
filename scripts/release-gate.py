@@ -13,6 +13,9 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
 MANIFEST = "staging/release.json"
+CONSOLE_PREFIX = "staging/console/"
+CONSOLE_MANIFEST = CONSOLE_PREFIX + "release.json"
+CONSOLE_METADATA = "dashboard/console-release.json"
 APPROVAL = "release/approval.json"
 ROLLBACK = "release/rollback.json"
 # The pre-gate trial is documented in the 2026-12-17 operator approval.
@@ -106,6 +109,33 @@ def verify_staging(repo, source, baseline, staging):
     require(remainder(b, True, console) == remainder(s, True, console), "staging changed unscoped files")
     require(stage_subset(s, console) == m["files"], "staging runtime differs from candidate manifest")
     require(json_file(repo, s, MANIFEST) == m, "staging manifest mismatch")
+    return m
+
+def console_manifest(repo, source, baseline):
+    src, b = tree(repo, source), tree(repo, baseline)
+    require(CONSOLE_FILES <= src.keys(), "incomplete console source")
+    meta = json_file(repo, src, CONSOLE_METADATA)
+    require(set(meta) == {"schemaVersion", "version", "runtimeVersion"} and
+            meta["schemaVersion"] == 1, "invalid console release metadata")
+    require(isinstance(meta["version"], str) and
+            re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", meta["version"]), "invalid console version")
+    runtime = json_file(repo, src, "config/atmosphere.json")["version"]
+    require(meta["runtimeVersion"] == runtime, "console runtime version mismatch")
+    return {**meta, "environment": "staging-console", "sourceCommit": source,
+            "publicationBaseline": baseline, "productionRootDigest": digest(root(b)),
+            "approval": "not approved for broadcast", "files": scope(src, True)}
+
+def verify_console_staging(repo, source, baseline, candidate):
+    b, c = tree(repo, baseline), tree(repo, candidate)
+    m = console_manifest(repo, source, baseline)
+    require(parent(repo, candidate) == [baseline], "console candidate must be one commit on exact Pages baseline")
+    outside = lambda files: {p: e for p, e in files.items() if not p.startswith(CONSOLE_PREFIX)}
+    require(outside(b) == outside(c), "console changed files outside isolated staging scope")
+    actual = {p[len(CONSOLE_PREFIX):]: e for p, e in c.items()
+              if p.startswith(CONSOLE_PREFIX) and p != CONSOLE_MANIFEST}
+    require(actual == m["files"], "console bundle differs from exact tested source")
+    require(c[CONSOLE_MANIFEST]["mode"] == "100644", "invalid console manifest mode")
+    require(json_file(repo, c, CONSOLE_MANIFEST) == m, "console manifest mismatch")
     return m
 
 def verify_approval(a, m, source, baseline, staging):
@@ -213,7 +243,11 @@ def verify_pr(repo, base, candidate):
         return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
         return verify_rollback(repo, base, candidate)
-    if root(b) == root(c):
+    if b.get(CONSOLE_MANIFEST) != c.get(CONSOLE_MANIFEST):
+        record = json_file(repo, c, CONSOLE_MANIFEST)
+        m = verify_console_staging(repo, record["sourceCommit"], base, candidate)
+        kind = "staging"
+    elif root(b) == root(c):
         m = json_file(repo, c, MANIFEST)
         m = verify_staging(repo, m["sourceCommit"], base, candidate)
         kind = "staging"
@@ -225,23 +259,25 @@ def verify_pr(repo, base, candidate):
             "version": m["version"], "prBaseCommit": base,
             "prHeadCommit": candidate, "manifestDigest": digest(m)}
 
-def prepare(repo, source, baseline, out, console=False):
-    m = manifest(repo, source, baseline, console)
+def prepare(repo, source, baseline, out, console=False, isolated_console=False):
+    require(not (console and isolated_console), "choose one release scope")
+    m = console_manifest(repo, source, baseline) if isolated_console else manifest(repo, source, baseline, console)
+    prefix = CONSOLE_PREFIX if isolated_console else "staging/"
     out.mkdir(parents=True, exist_ok=False)
     for p, item in m["files"].items():
-        dest = out / "staging" / p
+        dest = out / prefix / p
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(blob(repo, item))
         if item["mode"] == "100755":
             dest.chmod(0o755)
-    dst = out / MANIFEST
+    dst = out / (CONSOLE_MANIFEST if isolated_console else MANIFEST)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(m, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     return m
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-production", "verify-pr"))
+    p.add_argument("mode", choices=("prepare", "verify-staging", "verify-console-staging", "verify-production", "verify-pr"))
     p.add_argument("--repo", default=".", type=Path)
     p.add_argument("--source")
     p.add_argument("--baseline")
@@ -250,6 +286,7 @@ def main():
     p.add_argument("--candidate")
     p.add_argument("--out", type=Path)
     p.add_argument("--console", action="store_true", help="include the two approved console files in a new staging manifest")
+    p.add_argument("--isolated-console", action="store_true", help="prepare an independent staging console bundle")
     args = p.parse_args()
     try:
         if args.mode == "verify-pr":
@@ -262,7 +299,9 @@ def main():
         require(args.base is None, "--base is only for verify-pr")
         if args.mode == "prepare":
             require(args.out is not None, "--out required")
-            m = prepare(args.repo, args.source, args.baseline, args.out, args.console)
+            m = prepare(args.repo, args.source, args.baseline, args.out, args.console, args.isolated_console)
+        elif args.mode == "verify-console-staging":
+            m = verify_console_staging(args.repo, args.source, args.baseline, args.candidate)
         elif args.mode == "verify-staging":
             m = verify_staging(args.repo, args.source, args.baseline, args.staging)
         else:
