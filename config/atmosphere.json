@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.9.1-alpha",
+  "version": "0.9.2-alpha",
   "layout": {
     "width": 448,
     "height": 1344,
@@ -206,12 +206,13 @@
   },
   "liveWeather": {
     "provider": "MET Norway",
-    "url": "https://raw.githubusercontent.com/geometry8x8/geometry-widgets/weather-data/weather.json",
+    "url": "https://raw.githubusercontent.com/geometry8x8/geometry-widgets/weather-data/weather-points.json",
     "refreshMs": 300000,
     "modelMaxAgeMs": 43200000,
-    "maxCheckAgeMs": 21600000,
+    "maxCheckAgeMs": 28800000,
     "retryMs": 60000,
-    "storage": true
+    "storage": true,
+    "exactPoints": true
   },
   "weatherIconsApproved": true,
   "reliability": {
