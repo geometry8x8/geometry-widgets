@@ -1,6 +1,10 @@
 /* Native console laboratories. Real shared renderers; only one full preview per lab. */
 (function(w){"use strict";
 const VERSION="0.13.0-alpha", weather="clearsky fair partlycloudy cloudy fog lightsnow snow heavysnow snowshowers snowandthunder blizzard lightrain rain heavyrain rainshowers heavyrainandthunder drizzle freezingrain lightsleet sleet heavysleet hail heavyhail snowgrains dust sandstorm".split(" "), clocks=["segment","modern","cinematic","technical","minimal"], dates={winter:"2027-01-20T06:00:00Z",spring:"2027-04-15T06:00:00Z",summer:"2027-07-15T06:00:00Z",autumn:"2027-10-15T06:00:00Z","new-year":"2026-12-16T07:38:00Z"};
+const optionLabels={
+  clearsky:"Ясно",fair:"Малооблачно",partlycloudy:"Переменная облачность",cloudy:"Пасмурно",fog:"Туман",lightsnow:"Небольшой снег",snow:"Снег",heavysnow:"Сильный снег",snowshowers:"Снежные заряды",snowandthunder:"Снег с грозой",blizzard:"Метель",lightrain:"Небольшой дождь",rain:"Дождь",heavyrain:"Сильный дождь",rainshowers:"Ливень",heavyrainandthunder:"Сильный дождь с грозой",drizzle:"Морось",freezingrain:"Ледяной дождь",lightsleet:"Небольшой мокрый снег",sleet:"Мокрый снег",heavysleet:"Сильный мокрый снег",hail:"Град",heavyhail:"Сильный град",snowgrains:"Снежная крупа",dust:"Пыльная буря",sandstorm:"Песчаная буря",
+  day:"День",night:"Ночь",dawn:"Рассвет",sunset:"Закат",max:"Максимальное",lite:"Облегчённое",cinematic:"Кинематографическое",segment:"Сегментные",modern:"Современные",technical:"Технические",minimal:"Минималистичные"
+};
 function mount(root,kind,format,preview,tools){
  const d=root.ownerDocument,fields={},controller=new AbortController(),base=new URL(tools.base),linkBase=new URL(tools.linkBase||tools.base),journalKey="dce-lab-journal-v2:"+linkBase.pathname;
  let disposed=false,cycleTimer=null,metricsTimer=null,measureTimer=null,cycleCount=0,scenario=null,scenarioSelect=null,lastQuery="",measurement=null,journal=[],sampleList=[],measurementStarted=0,measurementTotal=0;
@@ -15,7 +19,7 @@ function mount(root,kind,format,preview,tools){
  const secondary=el("div",undefined,"labcontrols");if(kind==="test")inspection.append(secondary);
  const secondaryKeys=new Set(["zone","lat","lon","alt","location","tz","diag"]);
  function add(k,label,values,initial,bounds){const l=el("label",label),e=el(Array.isArray(values)?"select":"input");e.dataset.labField=k;
-  if(Array.isArray(values))for(const v of values){const option=el("option",v);option.value=v;e.append(option)}else e.type=values;
+  if(Array.isArray(values))for(const v of values){const option=el("option",k==="clock"&&v==="cinematic"?"Кинематографические":k==="depth"?(v==="1"?"Включена":"Выключена"):optionLabels[v]||v);option.value=v;e.append(option)}else e.type=values;
   if(bounds)Object.assign(e,bounds);e.value=initial??"";l.append(e);(secondaryKeys.has(k)&&kind==="test"?secondary:controls).append(l);fields[k]=e;return e}
  function numeric(k,label,val,min,max,step="any"){return add(k,label,"number",val,{min:String(min),max:String(max),step:String(step)})}
  function set(k,v){if(fields[k])fields[k].value=v}
@@ -28,7 +32,7 @@ function mount(root,kind,format,preview,tools){
  if(kind==="clock"||kind==="test")add("time","Время","time","17:15");
  if(kind==="fireworks")add("phase","Минута салюта",["00","10","35"],"00");
  if(kind==="visual"){add("depth","Карта глубины",["0","1"],"0");add("at","Дата UTC","text",dates["new-year"])}
- if(kind==="weather-icon"){add("weather","Погодный код",weather,"fair");add("light","Освещение",["day","night"],"day")}
+ if(kind==="weather-icon"){add("weather","Состояние погоды",weather,"fair");add("light","Освещение",["day","night"],"day")}
  if(kind==="test"||kind==="clock")add("clock","Стиль часов",clocks,"segment");
  if(kind==="test"){
   scenarioSelect=add("scenario","Сценарий",["manual"],"manual");scenarioSelect.options[0].textContent="Ручной";
@@ -65,7 +69,7 @@ function mount(root,kind,format,preview,tools){
  });
  if(kind==="weather-icon")lazyGallery("Все погодные иконки · день и ночь",async box=>{
   const [c,l]=await Promise.all([json("config/weather-effects.json"),json("config/locales/ru.json"),tools.prepare()]);if(disposed)return;const search=el("input");search.placeholder="Поиск по состоянию или коду";const grid=el("div",undefined,"lab-icon-grid");box.append(search,grid);
-  for(const code of [...c.providerCodes,...c.extraCodes]){const state=w.DCEWeather.normalize({symbol:code},{},c),label=w.DCEWeather.label(state,l),tile=el("article",undefined,"lab-icon-tile");tile.dataset.search=(label+" "+code).toLowerCase();tile.append(el("strong",label),el("small",code));for(const light of ["day","night"]){const b=button(light==="day"?"День":"Ночь",()=>{if(![...fields.weather.options].some(o=>o.value===code)){const option=el("option",code);option.value=code;fields.weather.append(option)}set("weather",code);set("light",light);present(new URLSearchParams({preview:"1",weather:code,light,clock:"segment",diagnostics:"1"}))}),im=el("img");im.loading="lazy";im.alt=label+" "+light;im.src=w.DCEWeatherIcons.uri(state,light,base.href);b.prepend(im);tile.append(b)}grid.append(tile)}search.oninput=()=>{for(const x of grid.children)x.hidden=!x.dataset.search.includes(search.value.toLowerCase())};
+  for(const code of [...c.providerCodes,...c.extraCodes]){const state=w.DCEWeather.normalize({symbol:code},{},c),label=w.DCEWeather.label(state,l),tile=el("article",undefined,"lab-icon-tile");tile.dataset.search=(label+" "+code).toLowerCase();tile.append(el("strong",label),el("small",code));for(const light of ["day","night"]){const b=button(light==="day"?"День":"Ночь",()=>{if(![...fields.weather.options].some(o=>o.value===code)){const option=el("option",label+" ("+code+")");option.value=code;fields.weather.append(option)}set("weather",code);set("light",light);present(new URLSearchParams({preview:"1",weather:code,light,clock:"segment",diagnostics:"1"}))}),im=el("img");im.loading="lazy";im.alt=label+" · "+optionLabels[light];im.src=w.DCEWeatherIcons.uri(state,light,base.href);b.prepend(im);tile.append(b)}grid.append(tile)}search.oninput=()=>{for(const x of grid.children)x.hidden=!x.dataset.search.includes(search.value.toLowerCase())};
  });
  if(kind==="visual")lazyGallery("Каталог визуальных ресурсов и лицензии",async box=>{
   const [c,k]=await Promise.all([json("assets/backgrounds/kgz/candidates.json"),json("assets/backgrounds/kgz/imported/catalog.json")]);if(disposed)return;const grid=el("div",undefined,"lab-asset-grid");box.append(el("p","Импортировано: "+k.entries.length+" / "+c.candidates.length,"meta"),grid);
@@ -76,10 +80,10 @@ function mount(root,kind,format,preview,tools){
  const details=group("Диагностика движка и измерения"),metrics=el("pre"),summary=el("p","Замер не начат.","meta");metrics.style.cssText="white-space:pre-wrap;max-height:240px;overflow:auto";details.append(summary,metrics);
  function measure(){return {at:new Date().toISOString(),format,kind,query:lastQuery,data:tools.inspect?.()||null}}
  function percentile(v,p){if(!v.length)return null;const list=[...v].sort((a,b)=>a-b);return list[Math.ceil(list.length*p)-1]}
- function endMeasure(){clearInterval(measureTimer);measureTimer=null;if(!measurementStarted)return;measurement={elapsedMs:Date.now()-measurementStarted,samples:measurementTotal,window:sampleList.length,fpsMedian:percentile(sampleList.map(x=>x.fps),.5),cpuFrameP95:percentile(sampleList.map(x=>x.frameMs),.95)};summary.textContent="Замер: "+measurement.samples+" отсчётов · медиана FPS "+(measurement.fpsMedian??"—")+" · P95 CPU-кадра, мс "+(measurement.cpuFrameP95??"—");measurementStarted=0}
+ function endMeasure(){clearInterval(measureTimer);measureTimer=null;if(!measurementStarted)return;measurement={elapsedMs:Date.now()-measurementStarted,samples:measurementTotal,window:sampleList.length,fpsMedian:percentile(sampleList.map(x=>x.fps),.5),cpuFrameP95:percentile(sampleList.map(x=>x.frameMs),.95)};summary.textContent="Замер: "+measurement.samples+" отсчётов · медиана FPS "+(measurement.fpsMedian??"—")+" · P95 времени обработки кадра (CPU), мс "+(measurement.cpuFrameP95??"—");measurementStarted=0}
  function startMeasure(){endMeasure();measurement=null;measurementStarted=Date.now();measurementTotal=0;sampleList=[];summary.textContent="Замер выполняется (браузер; не GPU). Последние 3600 отсчётов, до 24 ч.";measureTimer=setInterval(()=>{if(d.hidden)return;if(Date.now()-measurementStarted>=86400000){endMeasure();return}const m=tools.inspect?.().runtime?.[0];if(m&&Number.isFinite(m.fps)&&m.fps>0&&Number.isFinite(m.frameMs)){measurementTotal++;sampleList.push({fps:m.fps,frameMs:m.frameMs});if(sampleList.length>3600)sampleList.shift()}},1000)}
  details.append(button("Начать замер",startMeasure),button("Завершить замер",endMeasure));
- function tick(){clearTimeout(metricsTimer);if(disposed||d.hidden||!details.open)return;metrics.textContent=JSON.stringify(measure(),null,2);metricsTimer=setTimeout(tick,2000)}
+ function tick(){clearTimeout(metricsTimer);if(disposed||d.hidden||!details.open)return;const visible=measure();if(visible.data?.instances){const {active,...instances}=visible.data.instances;visible.data={...visible.data,instances}}metrics.textContent=JSON.stringify(visible,null,2);metricsTimer=setTimeout(tick,2000)}
  details.addEventListener("toggle",tick);
  const log=group("Протокол приёмки и журнал"),device=el("select"),firmware=el("input"),outcome=el("select"),notes=el("textarea"),logStatus=el("p",String(journal.length)+" записей","meta");firmware.placeholder="Прошивка / WebView / ID (локально)";firmware.maxLength=200;notes.placeholder="Наблюдения и фактические измерения устройства";notes.maxLength=2000;
  for(const v of ["Браузер / предварительно","HD-A3L","HD-A5L"]){const o=el("option",v);device.append(o)}for(const v of ["Не проверено","Пройдено","Дефект","Заблокировано"]){const o=el("option",v);outcome.append(o)}

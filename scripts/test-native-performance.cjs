@@ -1,6 +1,6 @@
 /* Compare exact previous source with checkout in identical browser/network fixtures. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),http=require("node:http"),{execFileSync}=require("node:child_process");
-const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="0fbfa2cdf60a15388e5e50e1fc684a1b48378788";
+const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="ef7f60fc1d07414139e23701859bebaff009d0b5";
 module.exports=async function compare(browser){
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),"dce-compare-")),baseline=path.join(folder,"base"),previous=path.join(folder,"previous");fs.mkdirSync(baseline);fs.mkdirSync(previous);
  let server;
@@ -31,7 +31,7 @@ module.exports=async function compare(browser){
   console.log("PERF_COMPARISON "+JSON.stringify({baselineSHA:BASE,previousSHA:PREVIOUS,viewport:"1920x1080 @1x",moduleDelayMs:90,cpuWindowMs:2000,runs:results}));
   const b=results.filter(x=>x.label==="baseline"),p=results.filter(x=>x.label==="previous"),c=results.filter(x=>x.label==="candidate");
   assert.ok(c.every(x=>x.labRequests===0&&x.actionRequests===0),"unrelated lab/Actions requests during cold startup");
-  assert.ok(c.every(x=>x.active>=b[0].active&&x.active>=p[0].active),"visible preview density regressed vs baseline or RC.4");
+  assert.ok(c.every(x=>x.active>=b[0].active&&x.active>=p[0].active),"visible preview density regressed vs baseline or RC.5");
   assert.ok(c.every(x=>x.canvasPixels/x.active<b[0].canvasPixels/b[0].active*.65),"per-preview backing-store reduction below target");
   assert.ok(c.every(x=>x.canvasPixels<b[0].canvasPixels*.65),"canvas backing-store reduction below target");
   // Timing is telemetry, not a machine-dependent pass threshold. Functional

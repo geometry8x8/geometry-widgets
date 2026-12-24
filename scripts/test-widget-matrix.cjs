@@ -13,16 +13,16 @@ module.exports=async function widgetMatrix(browser,site){
    const top=document.querySelector(".workspace>header").getBoundingClientRect().bottom,views=[...document.querySelectorAll("#main .view")];
    let active=0;
    for(const v of views){if(v.closest(".card").dataset.preview==="unsupported")continue;const r=v.getBoundingClientRect(),visible=r.height>0&&r.width>0&&r.bottom>top&&r.top<document.documentElement.clientHeight&&r.right>0&&r.left<document.documentElement.clientWidth;if(visible)active++;if(!!v.shadowRoot?.querySelector("#stage")!==visible)return false}
-   return active>0&&Number(document.querySelector("#matrixActive").textContent)===active;
+   return active>0&&matrixManager.stats().active===active;
  },null,{timeout:30000});
  try{
-  await page.goto(base+"#widgets");await exact();assert.equal(await count(),37);assert.equal(await page.locator("#matrixTotal").innerText(),"37");
+  await page.goto(base+"#widgets");await exact();assert.equal(await count(),37);assert.equal(await page.locator("#matrixTotal").innerText(),"37");assert.equal(await page.locator("#matrixActive").count(),0);assert.equal(await page.locator(".wm-metric").count(),3);assert.equal(await page.locator("#env option:checked").textContent(),"Тестовая среда");
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll(".card")].every(c=>{let v=c.querySelector(".view"),r=v.getBoundingClientRect(),[w,h]=v.style.getPropertyValue("--ratio").split("/").map(Number);return Math.abs(r.width/r.height-w/h)<.01})));
   assert.equal(await page.locator("#main textarea").count(),0);
   assert.equal(await page.locator("#summary").innerText(),"37");assert.equal(await page.locator("#matrixSelectionDetail").innerText(),"37 карточек");
   assert.equal(await page.locator("#matrixSettings").getAttribute("aria-expanded"),"false");assert.equal(await page.locator("#matrixAdvanced").isVisible(),false);assert.equal(await page.locator("#clearFilters").isVisible(),false);
   await page.locator("#matrixSettings").click();assert.equal(await page.locator("#matrixAdvanced").isVisible(),true);
-  await page.locator("#compact").check();await page.waitForFunction(()=>Number(document.querySelector("#matrixActive").textContent)===0&&matrixManager.stats().active===0);
+  await page.locator("#compact").check();await page.waitForFunction(()=>matrixManager.stats().active===0);
   await page.locator("#compact").uncheck();await page.locator("#env").focus();await page.keyboard.press("Escape");assert.equal(await page.locator("#matrixSettings").getAttribute("aria-expanded"),"false");assert.equal(await page.locator("#matrixAdvanced").isVisible(),false);await exact();
   const desktopTools=await page.locator("#widgetTools").boundingBox();console.log("WIDGET_TOOLBAR_LAYOUT",JSON.stringify(await page.evaluate(()=>Object.fromEntries(["#widgetTools",".wm-overview",".wm-panel",".preview-controls",".matrix-group-tools",".wm-scale"].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,{w:r.width,h:r.height}]})))));assert.ok(desktopTools.height<=200,"desktop toolbar too tall: "+desktopTools.height);
 
@@ -42,7 +42,7 @@ module.exports=async function widgetMatrix(browser,site){
   await page.selectOption("#surfaceFilter","roof");assert.equal(await count(),500);await page.selectOption("#city","City-1");assert.equal(await count(),50);
   await page.locator("#clearFilters").click();await page.selectOption("#previewFilter","unsupported");assert.equal(await count(),10);assert.equal(await page.locator("#main .missing").count(),10);await page.locator("#clearFilters").click();
   await page.selectOption("#groupPrimary","city");await page.selectOption("#groupSecondary","resolution");assert.equal(await page.locator('.matrix-group[data-level="1"]').count(),20);
-  await page.locator("#collapseGroups").click();await page.waitForFunction(()=>Number(document.querySelector("#matrixActive").textContent)===0&&matrixManager.stats().active===0&&matrixManager.stats().pending===0);
+  await page.locator("#collapseGroups").click();await page.waitForFunction(()=>matrixManager.stats().active===0&&matrixManager.stats().pending===0);
   await page.locator("#expandGroups").click();await page.evaluate(()=>scrollTo(0,0));await exact();
   const cdp=await context.newCDPSession(page);await cdp.send("Performance.enable");await cdp.send("HeapProfiler.collectGarbage");const metrics=Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map(x=>[x.name,x.value]));const before=await page.evaluate(()=>({registered:matrixManager.stats().registered,active:matrixManager.stats().active,canvas:[...document.querySelectorAll(".view")].filter(v=>v.shadowRoot?.querySelector("#sky")).length}));
   assert.equal(before.registered,990);assert.ok(before.active>0&&before.active<100);assert.equal(before.active,before.canvas);

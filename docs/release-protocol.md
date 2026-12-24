@@ -44,7 +44,7 @@ Source documentation (AGENTS, README, docs) can be committed independently to ma
 
 ### Откат независимой Staging Console (RC)
 
-Целевой предыдущий релиз: **1.0.0-rc.4** (для RC.5), точный source `0fbfa2cdf60a15388e5e50e1fc684a1b48378788`, исходный CI [51629143032](https://github.com/geometry8x8/geometry-widgets/actions/runs/51629143032). Предыдущая публикация `4404d16dfd8b99376325fd9ad394b19c1e5c9afd`. Откат — повторная публикация именно проверенного артефакта, не revert всей ветки widgets и не восстановление старого manifest с устаревшим baseline.
+Целевой предыдущий релиз: **1.0.0-rc.5** (для RC.6), точный source `ef7f60fc1d07414139e23701859bebaff009d0b5`, исходный CI [51634527063](https://github.com/geometry8x8/geometry-widgets/actions/runs/51634527063). Предыдущая публикация `886a30d9e328580f3967088d9058ddb41aa8d483`. Откат — повторная публикация именно проверенного артефакта, не revert всей ветки widgets и не восстановление старого manifest с устаревшим baseline.
 
 1. Зафиксировать текущий widgets HEAD и причину отката; получить разрешение на смену Staging. Не менять main, weather-data, корень Pages или прежний staging/widgets.
 2. Из исходного SHA предыдущей версии и **текущего** widgets HEAD подготовить новый артефакт: `python scripts/release-gate.py prepare --isolated-console --source <previous-source> --baseline <current-widgets> --out <empty-new-directory>`. Новый manifest содержит свежий publicationBaseline, прежние version/runtimeVersion и точные хэши.
