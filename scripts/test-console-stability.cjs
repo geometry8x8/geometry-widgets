@@ -22,9 +22,9 @@ module.exports=async function stability(browser,site){
   await page.goto(url+"#overview");await page.waitForFunction(()=>!weatherRefreshPending);
   await page.locator("input[type=file]").setInputFiles({name:"synthetic.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(registry))});
   await page.waitForFunction(()=>!demoMode&&!weatherRefreshPending);
-  await go("widgets");await page.waitForSelector(".missing");assert.equal(await page.locator(".card").count(),2);assert.equal(await page.locator(".card a.btn").count(),1);
+  await go("widgets");await page.locator(".missing").waitFor();assert.equal(await page.locator(".card").count(),2);assert.equal(await page.locator(".card a.btn").count(),1);
   assert.ok((await page.locator("#summary").innerText()).startsWith("2 поверхностей"));
-  await page.waitForFunction(()=>document.querySelector(".card.healthy"));
+  await page.waitForFunction(()=>!!document.querySelector(".card.healthy"));
   await go("weather");await settled();weatherMode="malformed";let before=weatherCalls;await page.evaluate(()=>Promise.all([refreshWeather(),refreshWeather(),refreshWeather()]));assert.equal(weatherCalls,before+1);
   assert.ok((await page.locator("#weatherPage").innerText()).includes("12.0 °C"));assert.ok((await page.locator("#weatherPage").innerText()).includes("последние полученные данные"));
   weatherMode="http";await page.evaluate(()=>refreshWeather());assert.ok((await page.locator("#weatherPage").innerText()).includes("12.0 °C"));
@@ -40,7 +40,7 @@ module.exports=async function stability(browser,site){
   failActions=false;await page.locator("#actionrefresh").click();await page.waitForFunction(()=>document.querySelector("#actionstate").textContent==="Нет запусков");
   let failLab=true;await page.route("**/staging/console/dashboard/lab-native.js?*",r=>failLab?r.abort():r.continue());
   await go("laboratory");await page.locator("#labLinks a").first().click();await page.waitForFunction(()=>document.querySelector("#labEmbed").textContent.includes("Не удалось загрузить"));
-  failLab=false;await page.locator("#labLinks a").first().click();await page.waitForSelector(".lab-grid");await page.waitForFunction(()=>document.querySelector("#labEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));
+  failLab=false;await page.locator("#labLinks a").first().click();await page.locator(".lab-grid").waitFor();await page.waitForFunction(()=>!!document.querySelector("#labEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));
   await go("diagnostics");await settled();
   // Cold template failure must be visible, then a reload restores the existing matrix.
   let failTemplate=true;await page.route("**/staging/console/widgets/*/atmosphere/index.html?*",r=>failTemplate?r.fulfill({status:503,body:"unavailable"}):r.continue());
@@ -49,17 +49,17 @@ module.exports=async function stability(browser,site){
   console.log("FAULT_ACCEPTANCE PASS: malformed/HTTP/hanging weather, last-known snapshot, dedup, invalid import, unsupported format, Actions retry, lab retry, template error/reload");
   // Warm all common paths first, then sample identical idle states after GC.
   const cdp=await context.newCDPSession(page);await cdp.send("Performance.enable");
-  async function metrics(){await cdp.send("HeapProfiler.collectGarbage");const m=Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map(x=>[x.name,x.value]));return {heap:m.JSHeapUsedSize,nodes:m.Nodes,listeners:m.JSEventListeners,taskMs:Math.round(m.TaskDuration*1000),scriptMs:Math.round(m.ScriptDuration*1000),...await page.evaluate(()=>{const s=Object.fromEntries(telemetrySummary());return {active:s["Активные предпросмотры"],pending:s["Выполняются запросы монтажа"],cache:s["Кэш конфигураций"],subscriptions:s["Подписки времени"],mounts:s["Успешные монтажи"],errors:s["Ошибки монтажа"],p95:s["Монтаж p95"]}})}}
+  async function metrics(){await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await cdp.send("HeapProfiler.collectGarbage");const m=Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map(x=>[x.name,x.value]));return {heap:m.JSHeapUsedSize,nodes:m.Nodes,listeners:m.JSEventListeners,taskMs:Math.round(m.TaskDuration*1000),scriptMs:Math.round(m.ScriptDuration*1000),...await page.evaluate(()=>{const s=Object.fromEntries(telemetrySummary());return {active:s["Активные предпросмотры"],pending:s["Выполняются запросы монтажа"],cache:s["Кэш конфигураций"],subscriptions:s["Подписки времени"],mounts:s["Успешные монтажи"],errors:s["Ошибки монтажа"],p95:s["Монтаж p95"]}})}}
   let peakCanvas=0,peakActive=0;
   async function raster(){const r=await page.evaluate(()=>{const a=[...document.querySelectorAll(".view")].map(v=>v.shadowRoot?.querySelector("#sky")).filter(Boolean);return {n:a.length,pixels:a.reduce((n,c)=>n+c.width*c.height,0)}});peakCanvas=Math.max(peakCanvas,r.pixels);peakActive=Math.max(peakActive,r.n)}
-  async function cycle(i){await go("widgets");await page.selectOption("#groupPrimary","city");await page.selectOption("#groupSecondary","resolution");if(await page.locator("#expandGroups").isEnabled())await page.locator("#expandGroups").click();await page.evaluate(()=>scrollTo(0,0));await exact();await raster();await page.locator(".view").last().scrollIntoViewIfNeeded();await exact();await raster();await page.locator("#collapseGroups").click();await settled();await go("laboratory");await page.locator("#labLinks a").nth(i%6).click();await page.waitForSelector(".lab-grid");await page.waitForFunction(()=>document.querySelector("#labEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));await go("configurator");await page.locator("#cfgOpen").click();await page.locator("#cfgEmbed .native-preview").scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector("#cfgEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));await go("diagnostics");await settled();assert.equal(await page.locator("iframe").count(),0)}
+  async function cycle(i){await go("widgets");await page.selectOption("#groupPrimary","city");await page.selectOption("#groupSecondary","resolution");if(await page.locator("#expandGroups").isEnabled())await page.locator("#expandGroups").click();await page.evaluate(()=>scrollTo(0,0));await exact();await raster();await page.locator(".view").last().scrollIntoViewIfNeeded();await exact();await raster();await page.locator("#collapseGroups").click();await settled();await go("laboratory");await page.locator("#labLinks a").nth(i%6).click();await page.locator(".lab-grid").waitFor();await page.waitForFunction(()=>!!document.querySelector("#labEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));await go("configurator");await page.locator("#cfgOpen").click();await page.locator("#cfgEmbed .native-preview").scrollIntoViewIfNeeded();await page.waitForFunction(()=>!!document.querySelector("#cfgEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));await go("diagnostics");await settled();assert.equal(await page.locator("iframe").count(),0)}
   for(let i=0;i<6;i++)await cycle(i);
   const baseline=await metrics(),samples=[],began=Date.now(),duration=180000;let cycles=0;
   do{await cycle(cycles);cycles++;if(cycles%6===0)samples.push(await metrics());if(Date.now()-began<duration)await sleep(500)}while(Date.now()-began<duration||cycles<24);
   const end=await metrics();samples.push(end);
+  console.log("SOAK_PROFILE "+JSON.stringify({durationMs:Date.now()-began,cycles,peakActive,peakCanvas,baseline,samples,end}));
   assert.ok(samples.every(s=>s.active===0&&s.pending===0&&s.subscriptions===0&&s.cache<=48&&s.errors===0),"unreleased or unbounded resources");
   assert.ok(end.heap<=baseline.heap+8*1024*1024,"post-GC heap grew >8 MiB");assert.ok(end.nodes<=baseline.nodes+1500,"DOM growth");assert.ok(end.listeners<=baseline.listeners+150,"listener growth");
   assert.deepEqual(errors,[]);
-  console.log("SOAK_PROFILE "+JSON.stringify({durationMs:Date.now()-began,cycles,peakActive,peakCanvas,baseline,samples,end}));
  }finally{await context.close()}
 };
