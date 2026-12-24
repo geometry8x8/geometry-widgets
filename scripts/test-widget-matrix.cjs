@@ -24,6 +24,8 @@ module.exports=async function widgetMatrix(browser,site){
   await page.locator("#matrixSettings").click();assert.equal(await page.locator("#matrixAdvanced").isVisible(),true);
   await page.locator("#compact").check();await page.waitForFunction(()=>matrixManager.stats().active===0);
   await page.locator("#compact").uncheck();await page.locator("#env").focus();await page.keyboard.press("Escape");assert.equal(await page.locator("#matrixSettings").getAttribute("aria-expanded"),"false");assert.equal(await page.locator("#matrixAdvanced").isVisible(),false);await exact();
+  // Russian status fits alongside the preview link at default scale.
+  assert.ok(await page.evaluate(()=>[...document.querySelectorAll('.card[data-preview=active]')].every(c=>{const s=c.querySelector('.preview-status'),a=c.querySelector('.preview-footer a');return s.textContent==="Запущен"&&Math.abs(s.getBoundingClientRect().top+s.offsetHeight/2-a.getBoundingClientRect().top-a.offsetHeight/2)<3})));
   const desktopTools=await page.locator("#widgetTools").boundingBox();console.log("WIDGET_TOOLBAR_LAYOUT",JSON.stringify(await page.evaluate(()=>Object.fromEntries(["#widgetTools",".wm-overview",".wm-panel",".preview-controls",".matrix-group-tools",".wm-scale"].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [s,{w:r.width,h:r.height}]})))));assert.ok(desktopTools.height<=200,"desktop toolbar too tall: "+desktopTools.height);
 
   const details=page.locator("#main .linkbox").first();await details.locator("summary").click();await details.locator("textarea").first().waitFor();assert.equal(await details.locator("textarea").count(),3);
