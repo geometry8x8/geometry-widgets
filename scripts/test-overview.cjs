@@ -34,7 +34,7 @@ module.exports=async function overview(browser,site){
   fail=false;await page.locator("#ovRefresh").click();await page.waitForFunction(()=>!weatherRefreshPending&&!actionRefreshPending&&!releasePending);assert.ok(!(await text("#overviewAlerts")).includes("История Actions недоступна"));
   const registry=[{id:"FIXTURE-1",city:"Тестовый город",name:"Тестовая поверхность",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:448,h:1344,point},{id:"FIXTURE-2",city:"Тестовый город",name:"Другой формат",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:1344,h:448,point:"other"}];
   await page.locator("input[type=file]").setInputFiles({name:"synthetic.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(registry))});
-  await page.waitForFunction(()=>!demoMode&&!weatherRefreshPending&&!actionRefreshPending&&!releasePending);
+  await page.waitForFunction(()=>typeof demoMode!=="undefined"&&!demoMode&&typeof weatherRefreshPending!=="undefined"&&!weatherRefreshPending&&!actionRefreshPending&&!releasePending);
   assert.deepEqual(await page.locator("#stats b").allTextContents(),["2","1","1","1","2","2"]);assert.ok((await text("#ovRegistry")).includes("Локальный реестр"));assert.ok((await text("#ovFormats")).includes("1344x448"));assert.ok((await text("#overviewAlerts")).includes("Неподдерживаемые форматы"));
   assert.equal(await page.locator(".view, .native-preview, iframe, canvas").count(),0);
   assert.deepEqual(errors,[]);console.log("OVERVIEW_ACCEPTANCE PASS: synthetic and imported KPIs/city/format; shared Actions/versions; degraded cache and recovery; responsive 1920/1440/1024/390; themes; no engine mounts");

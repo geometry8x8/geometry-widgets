@@ -21,7 +21,7 @@ module.exports=async function stability(browser,site){
   await page.route(weather,async r=>{weatherCalls++;if(weatherMode==="hang"){await sleep(11000);return r.abort().catch(()=>{})}if(weatherMode==="http")return r.fulfill({status:503,body:"unavailable"});if(weatherMode==="malformed")return r.fulfill({json:{schemaVersion:2,locations:{fixture:{status:"ok",rows:{}}}}});return r.fulfill({json:fresh})});
   await page.goto(url+"#overview");await page.waitForFunction(()=>!weatherRefreshPending);
   await page.locator("input[type=file]").setInputFiles({name:"synthetic.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(registry))});
-  await page.waitForFunction(()=>!demoMode&&!weatherRefreshPending);
+  await page.waitForFunction(()=>typeof demoMode!=="undefined"&&!demoMode&&typeof weatherRefreshPending!=="undefined"&&!weatherRefreshPending);
   await go("widgets");await page.locator(".missing").waitFor();assert.equal(await page.locator(".card").count(),2);assert.equal(await page.locator(".card a.btn").count(),1);
   assert.ok((await page.locator("#summary").innerText()).startsWith("2 поверхностей"));
   await page.waitForFunction(()=>!!document.querySelector(".card.healthy"));
@@ -33,7 +33,7 @@ module.exports=async function stability(browser,site){
   await go("configurator");assert.equal(await page.locator("#cfgSurface option").count(),1);
   await page.locator("input[type=file]").setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify([registry[0],registry[0]]))});
   await page.waitForFunction(()=>document.querySelector("header").textContent.includes("Ошибка импорта"));assert.equal(await page.locator("#cfgSurface option").count(),1);
-  await page.getByRole("button",{name:"Сбросить реестр"}).click();await page.waitForFunction(()=>demoMode&&!weatherRefreshPending);
+  await page.getByRole("button",{name:"Сбросить реестр"}).click();await page.waitForFunction(()=>typeof demoMode!=="undefined"&&demoMode&&typeof weatherRefreshPending!=="undefined"&&!weatherRefreshPending);
   await go("overview");assert.ok((await page.locator("#overviewAlerts").innerText()).includes("Демонстрационный реестр"));
   let failActions=true;await page.route(actions,r=>failActions?r.fulfill({status:503,body:"unavailable"}):r.fulfill({json:{workflow_runs:[]}}));
   await go("automation");await page.waitForFunction(()=>document.querySelector("#actionstate").textContent.includes("недоступна"));
