@@ -53,6 +53,7 @@ jobs:
           if [[ -f dashboard/console-release.json ]]; then cp dashboard/console-release.json "$site/staging/console/release.json"; fi
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/dce-site" &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/geometry-widgets/dashboard/ >/dev/null && break; sleep 1; done
+          if [[ -f director/server.cjs ]]; then node scripts/test-director.cjs; fi
           DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-native-browser.cjs
       - name: Release gate negative and positive tests
         run: python3 scripts/test-release-gate.py
