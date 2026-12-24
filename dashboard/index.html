@@ -231,14 +231,15 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
 @media(max-width:760px){#overview .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-grid{grid-template-columns:minmax(0,1fr)}.ov-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-panel{padding:12px}.ov-context{padding:12px}.ov-kpi b{font-size:1.7rem}}
 
 /* Widget Matrix: operational hierarchy, compact GDS controls, no new runtime. */
-.workspace>section#widgetTools{margin:12px 24px 8px;display:grid;gap:10px}
+.workspace>section#widgetTools{margin:10px 24px 8px;display:grid;gap:8px}
 #widgetTools[hidden]{display:none}
-#widgetTools .wm-overview{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+#widgetTools .wm-overview{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+#widgetTools .wm-title{font-size:var(--text-page-compact);font-weight:650;align-self:center;margin:0 8px 0 0;padding:0;border:0;flex:none}
 #widgetTools .preview-summary{flex:1 1 540px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);overflow:hidden}
 #widgetTools .wm-metric{padding:8px 14px;min-width:0;display:flex;flex-direction:column;gap:4px}
 #widgetTools .wm-metric+.wm-metric{border-left:1px solid var(--border)}
 #widgetTools .wm-metric-label{font-size:var(--text-caption);font-weight:500;color:var(--muted);line-height:1.2}
-#widgetTools .wm-value{font-size:1.8rem;line-height:1;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+#widgetTools .wm-value{font-size:1.65rem;line-height:1;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
 #widgetTools .wm-value-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 #widgetTools .wm-metric-detail{font-size:var(--text-meta);color:var(--muted);white-space:nowrap}
 #widgetTools .wm-metric[data-kind=active] .wm-metric-label:before,#widgetTools .wm-metric[data-kind=error] .wm-metric-label:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--status-online);vertical-align:1px}
@@ -249,7 +250,7 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
 #widgetTools .wm-context .meta{font-size:var(--text-meta);line-height:1.3}
 #widgetTools .wm-env{padding:2px 5px;background:var(--paper);border:1px solid var(--border);border-radius:3px;color:var(--muted);font-size:var(--text-meta)}
 #widgetTools .wm-actions,#widgetTools .wm-icon-group{display:flex;gap:5px;align-items:center}
-#widgetTools .wm-panel{background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);padding:9px 12px 8px;display:grid;gap:8px;min-width:0}
+#widgetTools .wm-panel{background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);padding:8px 12px;display:grid;gap:6px;min-width:0}
 #widgetTools .preview-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0}
 #widgetTools .wm-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 122px;font-size:var(--text-caption);color:var(--muted)}
 #widgetTools .wm-search-field{flex:2 1 230px}
@@ -268,9 +269,10 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
 #widgetTools .wm-icon-button svg,#widgetTools .wm-action svg,#widgetTools .wm-tool-icon{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #widgetTools .wm-search svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
 #widgetTools #clearFilters{color:var(--accent-text);background:transparent}
-#widgetTools .matrix-group-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:0;border-top:1px solid var(--border);padding-top:9px}
+#widgetTools .matrix-group-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:0;border-top:1px solid var(--border);padding-top:7px}
 #widgetTools .wm-grouping{display:flex;flex-wrap:wrap;align-items:flex-end;flex:1 1 490px;min-width:0;gap:7px}
-#widgetTools .wm-grouping>.wm-field{flex:1 1 130px;max-width:205px}
+#widgetTools .wm-grouping>.wm-field{flex:1 1 190px;max-width:250px;flex-direction:row;align-items:center;white-space:nowrap}
+#widgetTools .wm-grouping>.wm-field select{flex:1 1 120px;width:auto;min-width:0}
 #widgetTools .wm-grouping>.wm-icon-group{margin-left:2px}
 #widgetTools .wm-scale{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:var(--control-height);flex:0 0 auto;color:var(--muted);font-size:var(--text-caption)}
 #widgetTools #size{width:115px;height:24px;padding:0;border:0;background:transparent;accent-color:var(--accent);cursor:pointer}
@@ -315,7 +317,7 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
 #main .matrix-group[open]>summary{margin-bottom:6px}
 #main .matrix-group .matrix-group{margin-left:8px}
 @media(max-width:1100px){#widgetTools .wm-context{flex:1 1 200px;flex-direction:row;justify-content:space-between;align-items:center;padding:0}}
-@media(max-width:720px){.workspace>section#widgetTools,.workspace>main#main{margin-left:10px;margin-right:10px}#widgetTools .wm-overview{gap:7px}#widgetTools .preview-summary{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}#widgetTools .wm-metric{padding:8px 10px}#widgetTools .wm-metric:nth-child(3){border-left:0}#widgetTools .wm-metric:nth-child(n+3){border-top:1px solid var(--border)}#widgetTools .wm-context{flex-wrap:wrap;gap:5px}#widgetTools .wm-panel{padding:9px;gap:8px}#widgetTools .wm-search-field{flex-basis:100%}#widgetTools .wm-field{flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping{flex-basis:100%}#widgetTools .wm-grouping>.wm-field{max-width:none}#widgetTools .wm-scale{flex-wrap:wrap}#main .grid{gap:6px}#main .matrix-group>summary{flex-wrap:wrap}#main .matrix-group>summary .group-counts{white-space:normal}#main .matrix-group .matrix-group{margin-left:4px}}
+@media(max-width:720px){.workspace>section#widgetTools,.workspace>main#main{margin-left:10px;margin-right:10px}#widgetTools .wm-overview{gap:7px}#widgetTools .wm-title{flex-basis:100%}#widgetTools .preview-summary{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}#widgetTools .wm-metric{padding:8px 10px}#widgetTools .wm-metric:nth-child(3){border-left:0}#widgetTools .wm-metric:nth-child(n+3){border-top:1px solid var(--border)}#widgetTools .wm-context{flex-wrap:wrap;gap:5px}#widgetTools .wm-panel{padding:9px;gap:8px}#widgetTools .wm-search-field{flex-basis:100%}#widgetTools .wm-field{flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping{flex-basis:100%}#widgetTools .wm-grouping>.wm-field{max-width:none;flex-direction:column;align-items:stretch;flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping>.wm-field select{flex:auto;width:100%}#widgetTools .wm-scale{flex-wrap:wrap}#main .grid{gap:6px}#main .matrix-group>summary{flex-wrap:wrap}#main .matrix-group>summary .group-counts{white-space:normal}#main .matrix-group .matrix-group{margin-left:4px}}
 </style><div class="shell"><aside class="sidebar" id="sidebar"><div class="brandidentity"><img class="brandlogo darklogo" src="../brands/geometriya/logo-white.svg" alt="Геометрия"><img class="brandlogo lightlogo" src="../brands/geometriya/logo.svg" alt="Геометрия"><span class='brandcompact'>DCE</span></div><nav id="menu"></nav><footer>DCE Operations Console</footer></aside><div class="workspace"><header><button id="collapse" aria-label="Свернуть меню">☰</button><h1>DCE Operations Console · Development</h1><button id="theme" type="button" class="theme-toggle" aria-label="Включить светлую тему" title="Включить светлую тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></header><h2 id="pageTitle"></h2><section id="overview" hidden>
   <div class="ov-context"><div><strong id="ovRegistry"></strong><span class="meta" id="ovContext"></span></div><button id="ovRefresh" type="button">Обновить данные</button></div>
   <div id="stats" class="stats" aria-label="Ключевые показатели"></div>
@@ -331,6 +333,7 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
 </section>
 <section id="widgetTools">
   <div class="wm-overview">
+    <h2 class="wm-title">Виджеты</h2>
     <div class="preview-summary" aria-label="Сводка предпросмотров">
       <div class="wm-metric"><span class="wm-metric-label">Всего поверхностей</span><b id="matrixTotal" class="wm-value"></b></div>
       <div class="wm-metric"><span class="wm-metric-label">В выборке</span><div class="wm-value-row"><b id="summary" class="wm-value"></b><span id="matrixSelectionDetail" class="wm-metric-detail"></span></div></div>
@@ -364,7 +367,7 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
           <button id="collapseGroups" class="wm-icon-button" type="button" title="Свернуть все" aria-label="Свернуть все"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l7-7 7 7M5 21l7-7 7 7"/></svg></button>
         </div>
       </div>
-      <label class="wm-scale"><svg class="wm-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Размер <input id="size" type="range" min="112" max="360" value="220" aria-label="Размер плиток"><output id="sizeValue" for="size">220 px</output></label>
+      <label class="wm-scale"><svg class="wm-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Размер <input id="size" type="range" min="112" max="360" value="192" aria-label="Размер плиток"><output id="sizeValue" for="size">192 px</output></label>
     </div>
     <div id="matrixAdvanced" class="wm-advanced" hidden>
       <label class="wm-field">Среда <select id="env" aria-label="Среда"><option value="">Production</option><option value="staging/">Staging</option></select></label>
@@ -753,4 +756,4 @@ function exportDiagnostics(){
   const href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"})),a=el("a");a.href=href;a.download="dce-diagnostics-"+CONSOLE_VERSION+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
 
-function route(){const key=location.hash.slice(1);const page=sections[key]?key:"overview";if(page!=="laboratory")clearEmbed("labEmbed");if(page!=="configurator")clearEmbed("cfgEmbed");for(const ids of Object.values(sections))for(const id of ids)$(id).hidden=!sections[page].includes(id);for(const a of $("menu").querySelectorAll("a"))a.setAttribute("aria-current",a.hash==="#"+page?"page":"false");$("pageTitle").textContent=pages.find(p=>p[0]===page)[1];render();dataPages();if(page==="releases"||page==="overview"||page==="diagnostics")releases();if(page==="automation"||page==="overview"||page==="diagnostics")updateActions()}$("collapse").onclick=()=>{const v=document.querySelector(".shell").classList.toggle("collapsed");try{localStorage.setItem("dce-sidebar",v?"1":"0")}catch{}};try{document.querySelector(".shell").classList.toggle("collapsed",localStorage.getItem("dce-sidebar")==="1")}catch{}window.addEventListener("hashchange",route);route();refreshWeather();const weatherTimer=setInterval(refreshWeather,300000),actionsTimer=setInterval(updateActions,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateActions()});window.addEventListener("pagehide",e=>{if(e.persisted)return;clearInterval(weatherTimer);clearInterval(actionsTimer);matrixManager?.dispose();clearEmbed("labEmbed");clearEmbed("cfgEmbed");nativeHost.dispose();},{once:false});</script></html>
+function route(){const key=location.hash.slice(1);const page=sections[key]?key:"overview";if(page!=="laboratory")clearEmbed("labEmbed");if(page!=="configurator")clearEmbed("cfgEmbed");for(const ids of Object.values(sections))for(const id of ids)$(id).hidden=!sections[page].includes(id);for(const a of $("menu").querySelectorAll("a"))a.setAttribute("aria-current",a.hash==="#"+page?"page":"false");$("pageTitle").textContent=pages.find(p=>p[0]===page)[1];$("pageTitle").hidden=page==="widgets";render();dataPages();if(page==="releases"||page==="overview"||page==="diagnostics")releases();if(page==="automation"||page==="overview"||page==="diagnostics")updateActions()}$("collapse").onclick=()=>{const v=document.querySelector(".shell").classList.toggle("collapsed");try{localStorage.setItem("dce-sidebar",v?"1":"0")}catch{}};try{document.querySelector(".shell").classList.toggle("collapsed",localStorage.getItem("dce-sidebar")==="1")}catch{}window.addEventListener("hashchange",route);route();refreshWeather();const weatherTimer=setInterval(refreshWeather,300000),actionsTimer=setInterval(updateActions,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateActions()});window.addEventListener("pagehide",e=>{if(e.persisted)return;clearInterval(weatherTimer);clearInterval(actionsTimer);matrixManager?.dispose();clearEmbed("labEmbed");clearEmbed("cfgEmbed");nativeHost.dispose();},{once:false});</script></html>

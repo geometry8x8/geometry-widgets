@@ -29,9 +29,9 @@ module.exports=async function compare(browser){
   }
   const results=[];for(const order of [["baseline","previous","candidate"],["candidate","previous","baseline"],["previous","baseline","candidate"],["candidate","baseline","previous"],["previous","candidate","baseline"]])for(const label of order)results.push(await sample(label));
   console.log("PERF_COMPARISON "+JSON.stringify({baselineSHA:BASE,previousSHA:PREVIOUS,viewport:"1920x1080 @1x",moduleDelayMs:90,cpuWindowMs:2000,runs:results}));
-  const b=results.filter(x=>x.label==="baseline"),c=results.filter(x=>x.label==="candidate");
+  const b=results.filter(x=>x.label==="baseline"),p=results.filter(x=>x.label==="previous"),c=results.filter(x=>x.label==="candidate");
   assert.ok(c.every(x=>x.labRequests===0&&x.actionRequests===0),"unrelated lab/Actions requests during cold startup");
-  assert.ok(c.every(x=>x.active>=b[0].active),"visible preview density regressed");
+  assert.ok(c.every(x=>x.active>=b[0].active&&x.active>=p[0].active),"visible preview density regressed vs baseline or RC.4");
   assert.ok(c.every(x=>x.canvasPixels/x.active<b[0].canvasPixels/b[0].active*.65),"per-preview backing-store reduction below target");
   assert.ok(c.every(x=>x.canvasPixels<b[0].canvasPixels*.65),"canvas backing-store reduction below target");
   // Timing is telemetry, not a machine-dependent pass threshold. Functional
