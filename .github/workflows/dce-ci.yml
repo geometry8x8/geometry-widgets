@@ -44,16 +44,20 @@ jobs:
             npx playwright install --with-deps chromium
           fi
           site="$RUNNER_TEMP/dce-site/geometry-widgets"
-          mkdir -p "$site/staging/console"
+          mkdir -p "$site/staging/console" "$site/console"
           for dir in dashboard core assets brands components config events services widgets; do
             cp -a "$dir" "$site/"
             cp -a "$dir" "$site/staging/"
             cp -a "$dir" "$site/staging/console/"
+            cp -a "$dir" "$site/console/"
           done
           if [[ -f dashboard/console-release.json ]]; then cp dashboard/console-release.json "$site/staging/console/release.json"; fi
           python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/dce-site" &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/geometry-widgets/dashboard/ >/dev/null && break; sleep 1; done
-          if [[ -f director/server.cjs ]]; then node scripts/test-director.cjs; fi
+          if [[ -f dashboard/director-console-release.json ]]; then
+            cp dashboard/director-console-release.json "$site/console/release.json"
+            DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-director.cjs
+          fi
           DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-native-browser.cjs
       - name: Release gate negative and positive tests
         run: python3 scripts/test-release-gate.py

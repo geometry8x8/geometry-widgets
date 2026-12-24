@@ -98,6 +98,33 @@ class Gates(unittest.TestCase):
             self.write(gate.CONSOLE_PREFIX + "dashboard/index.html", "wrong")
         return source, self.save("console candidate"), m
 
+    def test_director_exact_scope_and_disable(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "lab")
+        self.write(gate.DIRECTOR_METADATA, '{"schemaVersion":1,"version":"1.0.0","runtimeVersion":"0.8.6-alpha"}')
+        self.write(gate.DIRECTOR_REGISTRY, json.dumps({"schemaVersion":1,"algorithm":"AES-256-GCM","iv":"A"*16,"ciphertext":"B"*64}))
+        self.write("dashboard/private.json", "do not publish")
+        source = self.save("director source")
+        self.git("checkout", "-q", "--detach", self.staging)
+        m = gate.director_manifest(self.repo, source, self.staging)
+        self.assertNotIn("dashboard/private.json", m["files"])
+        for path, item in m["files"].items():
+            self.write(gate.DIRECTOR_PREFIX + path, gate.blob(self.repo, item))
+        self.write(gate.DIRECTOR_MANIFEST, json.dumps(m))
+        candidate = self.save("director candidate")
+        self.assertEqual(gate.verify_pr(self.repo, self.staging, candidate)["kind"], "director-console")
+        self.git("checkout", "-q", "--detach", self.staging)
+        self.git("checkout", candidate, "--", gate.DIRECTOR_PREFIX)
+        self.write("staging/index.html", "forbidden")
+        bad = self.save("director with staging change")
+        with self.assertRaises(ValueError): gate.verify_pr(self.repo, self.staging, bad)
+        self.git("checkout", "-q", "--detach", candidate)
+        self.git("rm", "-r", gate.DIRECTOR_PREFIX)
+        self.write(gate.DIRECTOR_MANIFEST, json.dumps({"schemaVersion":1,"version":"1.0.0","environment":"director-console-disabled","sourceCommit":source,"publicationBaseline":candidate}))
+        disabled = self.save("disable")
+        self.assertEqual(gate.verify_pr(self.repo, candidate, disabled)["kind"], "director-console")
+
     def test_isolated_console_exact_source_and_scope(self):
         source, candidate, m = self.console_candidate()
         self.assertEqual(gate.verify_console_staging(self.repo, source, self.staging, candidate), m)

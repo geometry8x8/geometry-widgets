@@ -1,64 +1,32 @@
 "use strict";
-const assert=require("node:assert/strict");
-const crypto=require("node:crypto");
-const {chromium}=require("playwright");
-const {registry,credentials,create}=require("../director/server.cjs");
-const marker="PRIVATE-FIXTURE-ONLY";
-const password=crypto.randomBytes(32).toString("base64url");
-const valid=credentials(JSON.stringify({director:crypto.createHash("sha256").update(password).digest("hex")}));
-const auth="Basic "+Buffer.from("director:"+password).toString("base64");
-const synthetic=Array.from({length:37},(_,i)=>({
-  id:marker+"-"+i,city:i<23?"Бишкек":i<35?"Чолпон-Ата":"Балыкчы",
-  name:marker+" "+i,address:i===0?"</script><img src=x onerror=alert(1)>":marker,
-  type:"Тест",point:"fixture-"+i,lat:40+i/1000,lon:70,az:null,w:448,h:1344
-}));
-assert.throws(()=>registry("[]"));
-assert.throws(()=>registry(JSON.stringify(synthetic.slice(1))));
-assert.throws(()=>registry(JSON.stringify(synthetic.map((r,i)=>i? r:{...r,id:"DEMO-001"}))));
-assert.throws(()=>registry(JSON.stringify(synthetic.map((r,i)=>i? r:{...r,lat:91}))));
-const records=registry(JSON.stringify(synthetic));
+const assert=require("node:assert/strict"),crypto=require("node:crypto"),{chromium}=require("playwright");
+const marker="PRIVATE-SYNTHETIC-ONLY",key=crypto.randomBytes(32),iv=crypto.randomBytes(12),token=key.toString("base64url");
+const records=Array.from({length:37},(_,i)=>({id:marker+"-"+i,city:i<23?"Бишкек":i<35?"Чолпон-Ата":"Балыкчы",name:marker+" "+i,address:marker,type:"Тест",point:"fixture-"+i,lat:40+i/1000,lon:70,az:null,w:448,h:1344}));
+const cipher=crypto.createCipheriv("aes-256-gcm",key,iv);cipher.setAAD(Buffer.from("DCE Director Registry v1"));
+const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url"),ciphertext:Buffer.concat([cipher.update(JSON.stringify(records)),cipher.final(),cipher.getAuthTag()]).toString("base64url")};
 (async()=>{
- const server=create({records,users:valid,localTest:true});
- await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
- const base="http://127.0.0.1:"+server.address().port;
- let browser;
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
  try{
-  for(const url of ["/","/console/dashboard/","/console/release.json","/console/core/native-host.js","/console/../director/server.cjs"]){
-   const denied=await fetch(base+url);
-   assert.equal(denied.status,401);
-   assert.ok(!(await denied.text()).includes(marker));
-  }
-  assert.equal((await fetch(base+"/console/dashboard/",{headers:{Authorization:"Basic invalid"}})).status,401);
-  const allowed=await fetch(base+"/console/dashboard/",{headers:{Authorization:auth}});
-  assert.equal(allowed.status,200);
-  assert.match(allowed.headers.get("cache-control"),/no-store/);
-  assert.equal(allowed.headers.get("referrer-policy"),"no-referrer");
-  assert.equal(allowed.headers.get("cross-origin-resource-policy"),"same-origin");
-  const html=await allowed.text();
-  assert.ok(html.includes(marker));
-  assert.ok(!html.includes("DEMO-001"));
-  assert.ok(!html.includes("</script><img src=x"));
-  assert.equal((await fetch(base+"/console/dashboard/",{method:"POST",headers:{Authorization:auth}})).status,405);
-  for(const url of ["/console/director/server.cjs","/console/docs/PROJECT-STATE.md","/console/dashboard/console-release.json","/console/%2e%2e/director/server.cjs"]){
-   assert.equal((await fetch(base+url,{headers:{Authorization:auth}})).status,404);
-  }
-  console.log("DIRECTOR HTTP PASS: auth, no-store, unsafe paths, malformed inventory and escaping");
-  if(process.env.DCE_DIRECTOR_HTTP_ONLY==="1")return;
-  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
-  const context=await browser.newContext({viewport:{width:1440,height:900},httpCredentials:{username:"director",password,origin:base}});
-  const page=await context.newPage(),errors=[],leaks=[];
+  const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage(),errors=[],leaks=[];
+  const site=process.env.DCE_SITE_URL||"http://127.0.0.1:8765/geometry-widgets/";
+  const url=new URL("console/dashboard/",site).href,origin=new URL(site).origin;
   page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/*",r=>{
    const req=r.request(),u=new URL(req.url());
-   if(u.origin===base){if(req.url().includes(marker))leaks.push("same-origin route");return r.continue();}
-   if([req.url(),req.postData()||"",JSON.stringify(req.headers())].some(v=>v.includes(marker)||v.includes(password)||v.includes(auth)||/lat=40(?:[.&]|$)|lon=70(?:&|$)/.test(v)))leaks.push("external request");
+   if([req.url(),req.postData()||"",JSON.stringify(req.headers())].some(v=>v.includes(marker)||v.includes(token)||/lat=40(?:[.&]|$)|lon=70(?:&|$)/.test(v)))leaks.push("request");
+   if(u.pathname.endsWith("/director-registry.enc.json"))return r.fulfill({json:fixture});
+   if(u.origin===origin)return r.continue();
    if(u.pathname.endsWith("/release/approval.json"))return r.fulfill({json:{version:"0.9.2-alpha"}});
    if(u.pathname.endsWith("/staging/release.json"))return r.fulfill({json:{version:"0.13.0-alpha"}});
    if(u.pathname.endsWith("/weather-points.json"))return r.fulfill({json:{schemaVersion:2,locations:{}}});
    if(u.pathname.includes("/actions/workflows/"))return r.fulfill({json:{workflow_runs:[]}});
    return r.abort();
   });
-  await page.goto(base+"/console/dashboard/#widgets");
+  for(const suffix of ["#widgets","#widgets?key="+crypto.randomBytes(32).toString("base64url")]){
+   await page.goto(url+suffix);await page.reload();await page.getByText("Закрытый реестр недоступен.",{exact:false}).waitFor();
+   assert.equal(await page.locator(".card").count(),0);
+  }
+  await page.goto(url+"#widgets?key="+token);await page.reload();
   await page.waitForFunction(()=>document.querySelectorAll(".card").length===37);
   await page.waitForFunction(()=>[...document.querySelectorAll(".view")].some(v=>v.shadowRoot?.querySelector("#stage")));
   assert.ok((await page.locator("header").innerText()).includes("Закрытый рабочий реестр"));
@@ -67,11 +35,10 @@ const records=registry(JSON.stringify(synthetic));
   assert.equal(await page.locator("iframe").count(),0);
   assert.equal(await page.evaluate(()=>CONSOLE_VERSION),"1.0.0");
   assert.equal(await page.evaluate(()=>demoMode),false);
-  assert.equal(await page.evaluate(()=>inventory.length),37);
-  assert.ok((await page.locator(".card a.btn").first().getAttribute("href")).startsWith("https://geometry8x8.github.io/geometry-widgets/staging/widgets/"));
   for(const section of ["overview","weather","diagnostics","configurator","laboratory","automation","releases","widgets"]){
    await page.evaluate(h=>location.hash=h,section);
    await page.waitForFunction(h=>document.querySelector("#menu a[aria-current=page]")?.hash==="#"+h,section);
+   assert.ok(page.url().endsWith("?key="+token));
    if(section==="laboratory"){
     await page.locator("#labLinks a").first().click();
     await page.waitForFunction(()=>!!document.querySelector("#labEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));
@@ -82,14 +49,11 @@ const records=registry(JSON.stringify(synthetic));
    }
    if(section==="releases")await page.waitForFunction(()=>document.querySelector("#releaseInfo")?.textContent.includes("1.0.0"));
   }
+  await page.reload();await page.waitForFunction(()=>document.querySelectorAll(".card").length===37);
   const saved=await page.evaluate(()=>JSON.stringify({local:{...localStorage},session:{...sessionStorage}}));
-  assert.ok(!saved.includes(marker));
-  assert.deepEqual(leaks,[]);
-  assert.deepEqual(errors,[]);
-  console.log("DIRECTOR ACCEPTANCE PASS: protected 37-record synthetic fixture, eight sections, native preview/lab, no public data transfer, no demo fallback, auth and restricted paths");
+  assert.ok(!saved.includes(marker)&&!saved.includes(token));
+  assert.deepEqual(leaks,[]);assert.deepEqual(errors,[]);
+  console.log("DIRECTOR LINK PASS: valid encrypted registry 37, invalid/missing key fail closed, eight sections, native preview/lab, no secret in requests/storage, reload");
   await context.close();
- } finally {
-  if(browser)await browser.close();
-  await new Promise(resolve=>server.close(resolve));
- }
-})().catch(e=>{console.error(e);process.exitCode=1});
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e.message.replaceAll(token,"[redacted]"));process.exitCode=1});

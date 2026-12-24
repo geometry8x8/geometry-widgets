@@ -55,7 +55,7 @@ jobs:
             echo 'Verified exact previous production baseline; no new source CI required.'
             exit 0
           fi
-          jq -e '.kind == "staging" or .kind == "production" or .kind == "retire-formats"' "$RUNNER_TEMP/dce-pr.json"
+          jq -e '.kind == "staging" or .kind == "production" or .kind == "retire-formats" or .kind == "director-console"' "$RUNNER_TEMP/dce-pr.json"
           source="$(jq -er '.sourceCommit' "$RUNNER_TEMP/dce-pr.json")"
           [[ "$source" =~ ^[0-9a-f]{40}$ ]]
           gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/dce-ci.yml/runs" -f head_sha="$source" -f event=push -f per_page=100 |
