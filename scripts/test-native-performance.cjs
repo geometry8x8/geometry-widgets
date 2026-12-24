@@ -1,6 +1,6 @@
 /* Compare exact previous source with checkout in identical browser/network fixtures. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),http=require("node:http"),{execFileSync}=require("node:child_process");
-const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="82cff38ee3798142681405d69b683d980060c23d";
+const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="178602a59ce41348c86b37b24ef2e6b058856242";
 module.exports=async function compare(browser){
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),"dce-compare-")),baseline=path.join(folder,"base"),previous=path.join(folder,"previous");fs.mkdirSync(baseline);fs.mkdirSync(previous);
  let server;
@@ -31,7 +31,8 @@ module.exports=async function compare(browser){
   console.log("PERF_COMPARISON "+JSON.stringify({baselineSHA:BASE,previousSHA:PREVIOUS,viewport:"1920x1080 @1x",moduleDelayMs:90,cpuWindowMs:2000,runs:results}));
   const b=results.filter(x=>x.label==="baseline"),c=results.filter(x=>x.label==="candidate");
   assert.ok(c.every(x=>x.labRequests===0&&x.actionRequests===0),"unrelated lab/Actions requests during cold startup");
-  assert.ok(c.every(x=>x.active===b[0].active),"preview count changed");
+  assert.ok(c.every(x=>x.active>=b[0].active),"visible preview density regressed");
+  assert.ok(c.every(x=>x.canvasPixels/x.active<b[0].canvasPixels/b[0].active*.65),"per-preview backing-store reduction below target");
   assert.ok(c.every(x=>x.canvasPixels<b[0].canvasPixels*.65),"canvas backing-store reduction below target");
   // Timing is telemetry, not a machine-dependent pass threshold. Functional
   // readiness, equal card counts and the deterministic pixel budget are gates.

@@ -19,7 +19,7 @@ module.exports=async function overview(browser,site){
   const text=id=>page.locator(id).innerText();
   assert.deepEqual(await page.locator("#stats b").allTextContents(),["37","37","37","3","2","37"]);
   assert.ok((await text("#ovCities")).includes("23 · 62.2%"));assert.ok((await text("#ovCities")).includes("12 · 32.4%"));assert.ok((await text("#ovCities")).includes("2 · 5.4%"));
-  assert.ok((await text("#ovHealth")).includes("Не оценивается"));assert.ok((await text("#ovHealth")).includes("Манифест совпадает"));assert.ok((await text("#ovVersions")).includes("1.0.0-rc.3"));assert.ok((await text("#ovVersions")).includes("0.9.2-alpha"));
+  assert.ok((await text("#ovHealth")).includes("Не оценивается"));assert.ok((await text("#ovHealth")).includes("Манифест совпадает"));assert.ok((await text("#ovVersions")).includes("1.0.0-rc.4"));assert.ok((await text("#ovVersions")).includes("0.9.2-alpha"));
   assert.ok((await text("#overviewAlerts")).includes("#42 · Успешно"));assert.ok((await text("#ovResources")).includes("Монтаж p95"));
   assert.equal(await page.locator(".view, .native-preview, iframe, canvas").count(),0);assert.ok(!requests.some(u=>u.includes("/lab-native.js")||u.includes("/core/atmosphere-player.js")));
   assert.deepEqual([actionsCalls,weatherCalls,productionCalls,stagingCalls],[1,1,1,1]);
