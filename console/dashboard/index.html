@@ -1,0 +1,805 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Геометрия — Виджеты</title><style>*{box-sizing:border-box}body{margin:0;background:#101114;color:#eee;font:14px system-ui}header{position:sticky;top:0;z-index:5;background:#18191d;padding:16px 24px;border-bottom:1px solid #333}h1{font-size:22px;margin:0 0 12px}nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,button,a.btn{background:#25262c;color:#eee;border:1px solid #444;border-radius:6px;padding:8px;text-decoration:none}button,a.btn{cursor:pointer}main{padding:20px 24px}h2{border-bottom:1px solid #333;padding-bottom:10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--size,220px)),1fr));gap:14px}.card{background:#1b1c20;border:1px solid #303137;border-radius:8px;padding:10px;min-width:0}.view{position:relative;overflow:hidden;background:#090a0c;margin:auto;width:100%;height:var(--height);display:flex;justify-content:center;align-items:center}.view iframe{position:absolute;left:50%;top:0;border:0;transform-origin:top center;pointer-events:none}.name{font-weight:650;margin:9px 0 4px}.meta{font-size:11px;color:#aaa;overflow-wrap:anywhere}.actions{display:flex;gap:6px;margin-top:8px}.missing{color:#e6b46b;text-align:center;padding:20px}.summary{color:#aaa}section{margin-bottom:28px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.stat{background:#25262c;padding:10px 14px;border-radius:6px;min-width:125px}.stat b{display:block;font-size:20px}.warn{color:#e6b46b}.ok{color:#85d5a2}details{margin-top:8px}summary{cursor:pointer}.weatherline{margin:6px 0;font-size:12px}section>details>summary{font-size:20px;font-weight:650;padding:12px 0} .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr));gap:6px;width:100%;min-width:0}.actions>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:12px;padding:8px 5px}.card{overflow:hidden}.card.critical{border-color:#f05252;box-shadow:inset 0 0 0 1px #f05252}.card.attention{border-color:#b88a43}.card.pending{border-color:#555}.state{font-size:12px;font-weight:650;margin-top:8px}.critical .state{color:#ff8585}.attention .state{color:#e6b46b}.pending .state{color:#aaa}.healthy .state{color:#85d5a2}.linkbox{width:100%;min-width:0}.linkbox textarea{width:100%;resize:vertical;background:#101114;color:#eee;border:1px solid #444;border-radius:5px;font:11px monospace;overflow-wrap:anywhere;padding:6px}.view.landscape{height:auto;aspect-ratio:var(--ratio)}.view.landscape iframe{top:0}.ops{margin:16px 24px 0;padding:14px;background:#18191d;border:1px solid #333;border-radius:8px}.opshead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.opshead strong{margin-right:auto}.runlist{display:grid;gap:6px;margin-top:10px}.runrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid #333;padding:8px 0}.runrow a{color:#c9d9ff}.runrow .duration{margin-left:auto}.runrow .bad{color:#ff8585}html[data-theme="light"]{color-scheme:light}html[data-theme="light"] body{background:#f4f5f7;color:#20242b}html[data-theme="light"] header,html[data-theme="light"] .ops,html[data-theme="light"] .card{background:#fff;border-color:#d4d9e0}html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] button,html[data-theme="light"] a.btn,html[data-theme="light"] .stat,html[data-theme="light"] .linkbox textarea{background:#edf0f4;color:#20242b;border-color:#c7ced8}html[data-theme="light"] .meta,html[data-theme="light"] .summary,html[data-theme="light"] .pending .state{color:#586273}html[data-theme="light"] .ok,html[data-theme="light"] .healthy .state{color:#176b3c}html[data-theme="light"] .warn,html[data-theme="light"] .attention .state{color:#865600}html[data-theme="light"] .bad,html[data-theme="light"] .critical .state{color:#b42318}html[data-theme="light"] .card.critical{border-color:#c92d32}html[data-theme="light"] .card.attention{border-color:#b88a43}html[data-theme="light"] .runrow,html[data-theme="light"] h2{border-color:#d4d9e0}html[data-theme="light"] .runrow a{color:#174b91}.opsdesc{font-size:13px;line-height:1.5;margin:8px 0 12px}.runrow{display:grid;grid-template-columns:90px 120px minmax(160px,1fr) minmax(150px,1fr) 120px;gap:8px 16px}.runrow .duration{margin-left:0;text-align:right}.runheader{font-size:11px;font-weight:650;color:inherit;opacity:.75}@media(max-width:760px){.runrow{display:flex;flex-wrap:wrap}.runheader{display:none}.runrow .duration{margin-left:auto}} .brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 14px;border-bottom:1px solid #333}.brandidentity{display:flex;align-items:center;gap:20px;min-width:0;flex-wrap:wrap}.brandlogo{width:190px;max-width:100%;height:auto;display:block}.brandidentity h1{font-size:15px;font-weight:500;margin:0;padding-left:20px;border-left:1px solid #444;color:#b9bec8}.theme-toggle{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;padding:8px}.theme-toggle svg{width:22px;height:22px}.theme-toggle:hover{border-color:#dc192f}.theme-toggle:focus-visible{outline:2px solid #dc192f;outline-offset:3px}.lightlogo,.theme-toggle .moon{display:none}html[data-theme="light"] .darklogo,html[data-theme="light"] .theme-toggle .sun{display:none}html[data-theme="light"] .lightlogo,html[data-theme="light"] .theme-toggle .moon{display:block}html[data-theme="light"] .brandbar,html[data-theme="light"] .brandidentity h1{border-color:#d4d9e0}html[data-theme="light"] .brandidentity h1{color:#586273}@media(max-width:600px){.brandidentity{gap:8px}.brandlogo{width:155px}.brandidentity h1{border:0;padding:0;font-size:12px}.brandbar{align-items:flex-start}}.preview-controls{display:flex;flex-wrap:wrap;gap:8px}.diag{margin:8px 0;padding:8px;border:1px solid #7775;border-radius:5px}.diag p{margin:5px 0}.view.paused:after{content:"Предпросмотр приостановлен";position:absolute;color:#aaa;font-size:12px}.cityweather{font-size:12px;font-weight:400;margin-left:10px}.labpanel summary{font-weight:650;font-size:16px}.labcontrols,.lablinks{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.lablinks a{flex:1 1 180px;min-width:0}.lablinks small{display:block;margin-top:5px;opacity:.75}.linkbox button{max-width:100%;white-space:normal;overflow-wrap:anywhere;margin:4px 0}.labcontrols label{min-width:0;max-width:100%}.labcontrols select{max-width:100%}#cfgSurface{width:min(100%,540px)}#cfgResult .actions{max-width:540px}#configurator summary{font-size:16px;font-weight:650}[hidden]{display:none!important}:root{--panel:#18191d;--line:#333;--muted:#aaa;--accent:#dc192f}html[data-theme=light]{--panel:#fff;--line:#d4d9e0;--muted:#586273}.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:calc(100vh - 85px)}.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:14px;position:sticky;top:85px;align-self:start;min-height:calc(100vh - 85px)}.sidebar nav{display:grid;gap:5px;margin-top:16px}.sidebar a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;padding:11px;border-radius:6px}.sidebar a[aria-current=page]{background:#dc192f18;box-shadow:inset 3px 0 var(--accent)}.sidebar a:hover{background:#8882}.sidebar small{color:var(--muted);padding:12px 8px 4px}.workspace{min-width:0;padding:20px 24px}.workspace>h2{margin-top:0;font-size:24px}.workspace .ops,.workspace main{margin:0;padding:14px}.workspace>section{margin-bottom:16px}.shell.collapsed{grid-template-columns:64px minmax(0,1fr)}.collapsed .sidebar a span,.collapsed .sidebar small{display:none}.sidebar svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}.data-row{display:grid;grid-template-columns:minmax(150px,2fr) repeat(3,minmax(85px,1fr));gap:12px;padding:12px;border-bottom:1px solid var(--line)}.data-row>*{overflow-wrap:anywhere}.workspace .runrow{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:720px){.shell,.shell.collapsed{grid-template-columns:1fr}.sidebar{position:static;min-height:0;border-right:0}.sidebar nav{display:flex;flex-wrap:wrap}.sidebar small{display:none}.workspace{padding:12px}.data-row{grid-template-columns:1fr 1fr}.sidebar a{padding:7px}.collapsed .sidebar nav{display:none}} :root {
+  color-scheme: dark;
+  --brand-graphite: #2d2d2d;
+  --brand-red: #dc192f;
+  --brand-white: #ffffff;
+  --graphite: var(--brand-graphite);
+  --accent: var(--brand-red);
+  --accent-hover: #bb1528;
+  --accent-on-dark: #ff8994;
+  --accent-text: var(--accent-on-dark);
+  --focus-ring: var(--accent-on-dark);
+  --ink: #ededed;
+  --muted: #b0b0b0;
+  --border: #404040;
+  --panel: #292929;
+  --paper: #222222;
+  --outer: #191919;
+  --hover: #343434;
+  --steel: #858585;
+  --sidebar: var(--graphite);
+  --sidebar-text: #e0e0e0;
+  --sidebar-muted: #b0b0b0;
+  --sidebar-emphasis: var(--brand-white);
+  --sidebar-divider: #ffffff19;
+  --sidebar-hover: #ffffff12;
+  --sidebar-active: #ffffff14;
+  --control-border: #808080;
+  --overlay: #0009;
+  --on-accent: var(--brand-white);
+  --status-online: #308260;
+  --status-warning: #c28a32;
+  --status-offline: var(--accent);
+  --status-unknown: #82919d;
+  --map-background: #dde4e9;
+  --map-popup-ink: var(--brand-graphite);
+  --led-cell: #515151;
+  --led-border: #b0b0b04d;
+  --font-ui: Inter, 'Segoe UI', Arial, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --text-meta: 0.786rem;
+  --text-caption: 0.857rem;
+  --text-label: 0.929rem;
+  --text-body: 1rem;
+  --text-section: 1.071rem;
+  --text-page: 1.786rem;
+  --text-page-compact: 1.5rem;
+  --text-metric: 2.214rem;
+  --control-height: 36px;
+  --control-radius: 5px;
+  --panel-radius: 8px;
+  --panel-padding: 16px;
+  --panel-gap: 16px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --accent-text: #c41529;
+  --focus-ring: var(--accent);
+  --ink: var(--brand-graphite);
+  --muted: #595959;
+  --border: #d8d8d8;
+  --control-border: #777777;
+  --panel: #f4f4f4;
+  --paper: var(--brand-white);
+  --outer: #ececec;
+  --hover: #f2f2f2;
+  --sidebar: var(--panel);
+  --sidebar-text: var(--ink);
+  --sidebar-muted: var(--muted);
+  --sidebar-emphasis: var(--ink);
+  --sidebar-divider: var(--border);
+  --sidebar-hover: var(--outer);
+  --sidebar-active: var(--border);
+}
+body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{grid-template-columns:244px minmax(0,1fr);min-height:100dvh}.sidebar{top:0;height:100dvh;min-height:0;overflow:auto;background:var(--sidebar);color:var(--sidebar-text);padding:0;display:flex;flex-direction:column}.sidebar .brandidentity{padding:22px 16px;border-bottom:1px solid var(--sidebar-divider);display:block}.sidebar .brandlogo{width:100%;height:auto}.sidebar nav{padding:0 8px;gap:3px;margin-top:0}.sidebar a{padding:10px;gap:11px;border-radius:5px;font-size:var(--text-label)}.sidebar a[aria-current=page]{background:var(--sidebar-active);box-shadow:inset 3px 0 var(--accent)}.sidebar small{color:var(--sidebar-muted);font-size:10px;letter-spacing:1px;padding:14px 8px 5px}.workspace{padding:0;grid-column:2}.workspace>header{height:var(--header-height,64px);display:flex;align-items:center;gap:14px;padding:0 22px;background:var(--paper);border-color:var(--border)}.workspace>header .theme-toggle{margin-left:auto}.workspace>header h1{font-size:15px;margin:0;font-weight:600}.workspace>h2,.workspace>section,.workspace>aside,.workspace>main{margin:18px 24px}.workspace>h2{font-size:var(--text-page);border:0}.card,.ops,.stat{background:var(--paper);border-color:var(--border);border-radius:var(--panel-radius)}input,select,button,a.btn{background:var(--panel);color:var(--ink);border-color:var(--control-border);border-radius:var(--control-radius)}.meta,.summary{color:var(--muted)}.collapsed .brandidentity img{display:none}.brandcompact{display:none}.collapsed .brandcompact{display:block;text-align:center;font-weight:650}.embedded{margin-top:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--paper)}.embedded iframe{display:block;width:100%;height:75vh;border:0}.embedded button{margin:8px}.sidebar footer{margin-top:auto;padding:18px 16px;color:var(--sidebar-muted);font-size:11px}@media(max-width:720px){.shell,.shell.collapsed{grid-template-columns:1fr}.workspace{grid-column:1}.sidebar{height:auto;position:static}.sidebar .brandidentity{max-width:200px}.sidebar nav{display:flex}.workspace>section,.workspace>aside,.workspace>main,.workspace>h2{margin:12px}.embedded iframe{height:70vh}}#configurator,#laboratory{padding:0}#configPage,#labPage{padding:16px;margin:18px 24px}#configurator .opsdesc,#laboratory .opsdesc{margin-top:0}#cfgResult button,#cfgResult a.btn{margin:6px 8px 8px 0}#cfgResult textarea{font-size:13px;line-height:1.5;padding:10px}#cfgResult .meta{font-size:12px} .labcontrols{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.labcontrols label{display:flex;flex-direction:column;gap:5px;min-width:120px}.native-preview{min-width:0;overflow:hidden}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions>*{max-width:100%;white-space:normal;overflow-wrap:anywhere} 
+:root{--header-height:64px}
+.data-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:left}
+.data-table th,.data-table td{padding:12px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--border)}
+.data-table th{position:sticky;top:var(--header-height);z-index:3;background:var(--paper);color:var(--ink);font-weight:600}
+.data-table td{color:var(--ink)}
+.data-table td.meta{color:var(--muted)}
+#weatherPage .data-table col:nth-child(1){width:40%}
+#weatherPage .data-table col:nth-child(2){width:20%}
+#weatherPage .data-table col:nth-child(3){width:29%}
+#weatherPage .data-table col:nth-child(4){width:11%}
+#releasePage{display:grid;gap:14px;justify-items:start}
+#releasePage[hidden]{display:none}
+#releasePage>p{margin:0}
+#releaseInfo{display:grid;gap:10px;width:100%;max-width:720px}
+.release-record{padding:14px;display:grid;gap:6px;border:1px solid var(--border);background:var(--paper);border-radius:var(--panel-radius)}
+#releasePage>a.btn{display:inline-flex;align-items:center;min-height:var(--control-height)}
+@media(max-width:720px){.data-table td,.data-table th{padding:8px 5px;font-size:12px}#weatherPage .data-table col:nth-child(1){width:32%}#weatherPage .data-table col:nth-child(2){width:23%}#weatherPage .data-table col:nth-child(3){width:29%}#weatherPage .data-table col:nth-child(4){width:16%}}
+
+.matrix-group-tools{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:14px}
+.matrix-group-tools label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:var(--text-label)}
+.matrix-group-tools button:disabled{opacity:.45;cursor:not-allowed}
+.matrix-group{margin:0 0 14px;min-width:0}
+.matrix-group>summary{padding:12px 14px;border:1px solid var(--border);background:var(--paper);border-radius:var(--control-radius);font-weight:600}
+.matrix-group>summary .group-counts{font-weight:400;font-size:var(--text-label);color:var(--muted);margin-left:8px}
+.matrix-group>summary .group-problems{color:var(--accent-text);font-weight:600}
+.matrix-group[open]>summary{margin-bottom:10px}
+.matrix-group .matrix-group{margin-left:12px}
+.matrix-group:not([open])>:not(summary){display:none!important}
+
+.lab-section{margin-top:12px;border:1px solid var(--border);border-radius:6px;padding:10px}
+.lab-section>summary{font-weight:600;cursor:pointer}
+.lab-section[open]>summary{margin-bottom:10px}
+.lab-section textarea{display:block;width:100%;margin:8px 0;background:var(--panel);color:var(--ink);border:1px solid var(--border);padding:8px;overflow-wrap:anywhere}
+.lab-section button,.lab-section input,.lab-section select{margin:4px}
+.lab-clock-grid,.lab-icon-grid,.lab-asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.lab-clock,.lab-icon-tile,.lab-asset{background:var(--paper);border:1px solid var(--border);border-radius:6px;padding:10px;min-width:0}
+.lab-clock{position:relative;background:#111;color:white;text-align:center}
+.lab-clock-grid:not(.no-guide) .lab-clock:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #ff6c80;pointer-events:none}
+.lab-clock svg{width:100%;height:auto;display:block}
+.lab-icon-tile,.lab-asset{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lab-icon-tile strong,.lab-icon-tile small,.lab-asset strong,.lab-asset small{width:100%}
+.lab-icon-tile button{width:calc(50% - 8px);margin:0;display:flex;flex-direction:column;align-items:center;font-size:11px}
+.lab-icon-tile img{width:48px;height:48px;object-fit:contain}
+.lab-asset img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.lab-asset a{color:var(--ink);font-size:12px}
+.lab-icon-tile[hidden]{display:none}
+
+.cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.cfg-grid[hidden]{display:none}
+.cfg-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:var(--text-label)}
+.cfg-grid input,.cfg-grid select{min-width:0;width:100%}
+.cfg-registry{display:flex;flex-wrap:wrap;gap:12px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--paper)}
+.cfg-registry:empty{display:none}
+.cfg-fact{display:flex;flex-direction:column;gap:4px;min-width:120px;max-width:100%;overflow-wrap:anywhere}
+.cfg-members{width:100%}
+.cfg-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.cfg-other{border-top:1px solid var(--border);padding:10px 0}
+#cfgResult label{display:block;margin-top:8px}
+#cfgResult textarea{overflow-wrap:anywhere;width:100%}
+
+/* Native laboratory: keep the preview in the working area, not below the form. */
+.lab-workbench{container-type:inline-size;margin-top:12px}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,26%) minmax(0,1fr);grid-template-areas:"settings preview inspection";gap:12px;align-items:start}
+.lab-pane{min-width:0;border:1px solid var(--border);background:var(--panel);border-radius:6px;padding:12px}
+.lab-pane-title{font-size:13px;font-weight:600;margin:0 0 10px}
+.lab-settings{grid-area:settings}
+.lab-inspection{grid-area:inspection}
+.lab-preview-pane{grid-area:preview;position:sticky;top:calc(var(--header-height) + 10px);min-width:0;align-self:start}
+.lab-preview-pane .native-preview{--lab-height:clamp(220px,calc(var(--lab-fit,65dvh) - 24px),900px);width:min(100%,calc(var(--lab-height) * var(--lab-aspect)));aspect-ratio:var(--lab-aspect);margin:0 auto;background:#080b10;border-radius:6px;outline:1px solid var(--border)}
+.lab-preview-format{text-align:center;margin:0 0 8px;color:var(--muted);font-size:12px}
+.lab-grid .labcontrols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;align-items:end}
+.lab-grid .labcontrols label{min-width:0;max-width:none;font-size:12px;overflow-wrap:anywhere}
+.lab-grid .labcontrols label:has([data-lab-field="scenario"]),.lab-grid .labcontrols label:has([data-lab-field="zone"]),.lab-grid .labcontrols label:has([data-lab-field="location"]),.lab-grid .labcontrols label:has([data-lab-field="tz"]){grid-column:1/-1}
+.lab-grid .labcontrols button{min-width:0;white-space:normal}
+.lab-grid input,.lab-grid select,.lab-grid textarea{min-width:0;max-width:100%;font:inherit}
+.lab-grid .labcontrols label input,.lab-grid .labcontrols label select{width:100%}
+.lab-grid .lab-section{margin:8px 0 0;padding:8px}
+.lab-grid .lab-section summary{cursor:pointer;overflow-wrap:anywhere}
+.lab-grid .lab-section pre{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.lab-grid .lab-section button{max-width:100%;white-space:normal}
+.lab-grid .lab-section>input,.lab-grid .lab-section>select,.lab-grid .lab-section>textarea{display:block;width:100%;margin:5px 0}
+.lab-grid .lab-clock-grid,.lab-grid .lab-icon-grid,.lab-grid .lab-asset-grid{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr));gap:6px}
+.lab-grid .lab-clock,.lab-grid .lab-icon-tile,.lab-grid .lab-asset{padding:6px;overflow-wrap:anywhere}
+.lab-grid .lab-icon-tile button{width:calc(50% - 3px);padding:3px}
+@container (min-width:960px){.lab-grid .lab-pane{max-height:var(--lab-fit,65dvh);overflow:auto;scrollbar-width:thin}}
+@container (min-width:1320px){.lab-grid .lab-settings .labcontrols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){#labLinks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#labLinks a{white-space:normal;overflow-wrap:anywhere}}
+@container (max-width:959px){.lab-grid{grid-template-columns:minmax(0,1fr) minmax(180px,37%);grid-template-areas:"settings preview" "inspection preview"}}
+@media(max-width:720px){.shell,.shell.collapsed{grid-template-columns:minmax(0,1fr)}.workspace>header{height:auto;min-height:var(--header-height);padding:8px;gap:6px;flex-wrap:wrap}.workspace>header h1{flex:1;min-width:0;overflow-wrap:anywhere}.workspace>header [role="status"]{flex-basis:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}.workspace>header button{max-width:100%;white-space:normal}#labPage{margin:12px;padding:10px}#labLinks a{white-space:normal;overflow-wrap:anywhere}.lab-grid .labcontrols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:579px){.lab-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"settings" "preview" "inspection"}.lab-preview-pane{position:static}.lab-preview-pane .native-preview{--lab-height:clamp(280px,65dvh,600px)}}
+.telemetry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}.telemetry-grid .stat{padding:10px;min-width:0}.telemetry-grid .stat b{display:block;margin-top:4px;font-size:20px}#consoleTelemetry{margin-bottom:14px}#consoleTelemetry h3{margin:0 0 12px}/* Diagnostic workspace: same GDS tokens, native controls, bounded content. */
+#diagnosticPage{display:grid;gap:var(--panel-gap)}
+#diagnosticPage[hidden]{display:none}
+.dg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dg-kpis .stat{min-width:0;padding:12px;border-radius:var(--panel-radius);border:1px solid var(--border);background:var(--paper)}
+.dg-kpis b{display:block;font-size:var(--text-metric);font-variant-numeric:tabular-nums}
+.dg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap);align-items:start}
+.dg-panel{min-width:0;background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);padding:var(--panel-padding);display:grid;gap:8px}
+.dg-panel h3{font-size:var(--text-section);margin:0}
+.dg-panel .meta{overflow-wrap:anywhere}
+.dg-wide{grid-column:1/-1}
+.dg-table{display:grid;gap:0}
+.dg-table>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(75px,.55fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--border);align-items:baseline;overflow-wrap:anywhere}
+.dg-table>div:last-child{border-bottom:0}
+.dg-table>div>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.dg-table .dg-head{font-size:var(--text-caption);font-weight:650;color:var(--muted);position:sticky;top:0;background:var(--paper)}
+.dg-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dg-controls button,.dg-controls select{max-width:100%;white-space:normal}
+.dg-log{max-height:260px;overflow:auto;scrollbar-width:thin}
+.dg-log .dg-table>div{grid-template-columns:minmax(85px,.7fr) minmax(60px,.35fr) minmax(0,1.5fr)}
+.dg-log .dg-table>div>span:last-child{text-align:left}
+#diagnosticPage #consoleTelemetry{margin:0}
+#diagnosticPage .telemetry-grid{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}
+.dg-samplebar{display:flex;align-items:center;gap:8px;margin:4px 0}
+.dg-samplebar .ov-bar{flex:1}
+.dg-samplebar b{min-width:35px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.dg-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-panel{padding:10px}.dg-table>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(48px,.5fr);font-size:var(--text-caption)}}
+/* Operational Overview: only existing GDS tokens, no canvas or chart library. */
+#overview{display:grid;gap:var(--panel-gap)}
+#overview[hidden]{display:none}
+.ov-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-left:3px solid var(--accent);background:var(--paper);border-radius:var(--panel-radius);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ov-context strong{display:block;font-size:var(--text-body);margin-bottom:3px}
+#overview .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0}
+#overview .ov-kpi{display:flex;flex-direction:column;gap:5px;min-width:0;padding:15px 16px;background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);text-decoration:none;color:var(--ink)}
+#overview .ov-kpi:hover,.ov-nav a:hover{border-color:var(--accent);background:var(--hover)}
+.ov-kpi b{font-size:var(--text-metric);font-weight:650;line-height:1.15;font-variant-numeric:tabular-nums}
+.ov-kpi .meta{font-size:var(--text-caption)}
+.ov-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--panel-gap);align-items:stretch}
+.ov-panel{border:1px solid var(--border);background:var(--paper);border-radius:var(--panel-radius);padding:var(--panel-padding);min-width:0;display:flex;flex-direction:column;gap:12px}
+.ov-panel h3{font-size:var(--text-section);margin:0;font-weight:650}
+.ov-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ov-panel-head a{color:var(--muted);font-size:var(--text-caption);text-decoration:none;white-space:nowrap}
+.ov-panel-head a:hover{color:var(--accent-text)}
+.ov-dist{display:grid;gap:11px}
+.ov-dist-row{display:grid;gap:5px}
+.ov-dist-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ov-dist-label span:first-child{overflow-wrap:anywhere}
+.ov-dist-label b,.ov-value{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-bar{height:7px;background:var(--panel);border-radius:4px;overflow:hidden}
+.ov-bar i{display:block;background:var(--accent);height:100%;border-radius:4px}
+.ov-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:7px 0;border-bottom:1px solid var(--border)}
+.ov-line:last-child{border-bottom:0}
+.ov-line span:first-child{min-width:0;overflow-wrap:anywhere}
+.ov-value{font-size:var(--text-label);font-weight:600;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.ov-state{display:inline-flex;gap:6px;align-items:baseline}
+.ov-state:before{content:'';display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--status-unknown)}
+.ov-state.good:before{background:var(--status-online)}.ov-state.warning:before{background:var(--status-warning)}.ov-state.error:before{background:var(--status-offline)}
+.ov-event{padding:8px 0;border-bottom:1px solid var(--border);display:grid;gap:3px;overflow-wrap:anywhere}.ov-event:last-child{border-bottom:0}
+.ov-event strong{font-size:var(--text-label);font-weight:600}
+.ov-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.ov-nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--control-radius);color:var(--ink);text-decoration:none;font-size:var(--text-label);min-width:0;overflow-wrap:anywhere}
+.ov-nav a span:last-child{color:var(--muted)}
+.ov-scroll{max-height:220px;overflow:auto;scrollbar-width:thin}
+@media(max-width:1300px){#overview .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#overview .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-grid{grid-template-columns:minmax(0,1fr)}.ov-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-panel{padding:12px}.ov-context{padding:12px}.ov-kpi b{font-size:1.7rem}}
+
+/* Widget Matrix: operational hierarchy, compact GDS controls, no new runtime. */
+.workspace>section#widgetTools{margin:10px 24px 8px;display:grid;gap:8px}
+#widgetTools[hidden]{display:none}
+#widgetTools .wm-overview{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+#widgetTools .wm-title{font-size:var(--text-page-compact);font-weight:650;align-self:center;margin:0 8px 0 0;padding:0;border:0;flex:none}
+#widgetTools .preview-summary{flex:1 1 540px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);overflow:hidden}
+#widgetTools .wm-metric{padding:7px 14px;min-width:0;display:flex;flex-direction:column;gap:4px}
+#widgetTools .wm-metric+.wm-metric{border-left:1px solid var(--border)}
+#widgetTools .wm-metric-label{font-size:var(--text-caption);font-weight:500;color:var(--muted);line-height:1.2}
+#widgetTools .wm-value{font-size:1.65rem;line-height:1;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+#widgetTools .wm-value-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+#widgetTools .wm-metric-detail{font-size:var(--text-meta);color:var(--muted);white-space:nowrap}
+#widgetTools .wm-metric[data-kind=error] .wm-metric-label:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--status-online);vertical-align:1px}
+#widgetTools .wm-metric[data-kind=error] .wm-metric-label:before{background:var(--status-unknown)}
+#widgetTools .wm-metric[data-kind=error][data-has-errors=true] .wm-metric-label:before{background:var(--status-offline)}
+#widgetTools .wm-metric[data-kind=error][data-has-errors=true] .wm-value{color:var(--accent-text)}
+#widgetTools .wm-context{display:flex;flex:0 1 auto;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;min-width:0;padding:3px 0}
+#widgetTools .wm-context .meta{font-size:var(--text-meta);line-height:1.3}
+#widgetTools .wm-env{padding:2px 5px;background:var(--paper);border:1px solid var(--border);border-radius:3px;color:var(--muted);font-size:var(--text-meta)}
+#widgetTools .wm-actions,#widgetTools .wm-icon-group{display:flex;gap:5px;align-items:center}
+#widgetTools .wm-panel{background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);padding:8px 12px;display:grid;gap:6px;min-width:0}
+#widgetTools .preview-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0}
+#widgetTools .wm-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 122px;font-size:var(--text-caption);color:var(--muted)}
+#widgetTools .wm-search-field{flex:2 1 230px}
+#widgetTools .wm-search{position:relative;min-width:0}
+#widgetTools .wm-search>svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+#widgetTools input:not([type=checkbox]),#widgetTools select,#widgetTools button{font:inherit;font-size:var(--text-label);height:var(--control-height);min-width:0;border:1px solid var(--border);border-radius:var(--control-radius);background:var(--panel);color:var(--ink)}
+#widgetTools select{width:100%;padding:0 8px;text-overflow:ellipsis;cursor:pointer}
+#widgetTools #q{width:100%;padding:0 9px 0 33px}
+#widgetTools #q::placeholder{color:var(--muted)}
+#widgetTools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap;cursor:pointer}
+#widgetTools button:disabled{opacity:.42;cursor:not-allowed}
+#widgetTools button:not(:disabled):hover,#widgetTools select:hover{border-color:var(--control-border);background:var(--hover)}
+#widgetTools button:focus-visible,#widgetTools select:focus-visible,#widgetTools input:focus-visible,#main summary:focus-visible,#main a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+#widgetTools button[aria-expanded=true]{background:var(--hover);border-color:var(--control-border)}
+#widgetTools .wm-icon-button{width:var(--control-height);flex:none;padding:0}
+#widgetTools .wm-icon-button svg,#widgetTools .wm-action svg,#widgetTools .wm-tool-icon{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#widgetTools .wm-search svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+#widgetTools #clearFilters{color:var(--accent-text);background:transparent}
+#widgetTools .matrix-group-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:0;border-top:1px solid var(--border);padding-top:7px}
+#widgetTools .wm-grouping{display:flex;flex-wrap:wrap;align-items:flex-end;flex:1 1 490px;min-width:0;gap:7px}
+#widgetTools .wm-grouping>.wm-field{flex:1 1 190px;max-width:250px;flex-direction:row;align-items:center;white-space:nowrap}
+#widgetTools .wm-grouping>.wm-field select{flex:1 1 120px;width:auto;min-width:0}
+#widgetTools .wm-grouping>.wm-icon-group{margin-left:2px}
+#widgetTools .wm-scale{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:var(--control-height);flex:0 0 auto;color:var(--muted);font-size:var(--text-caption)}
+#widgetTools #size{width:115px;height:24px;padding:0;border:0;background:transparent;accent-color:var(--accent);cursor:pointer}
+#widgetTools output{font-variant-numeric:tabular-nums;min-width:47px;color:var(--ink);text-align:right}
+#widgetTools .wm-advanced{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 14px;padding-top:10px;border-top:1px solid var(--border)}
+#widgetTools .wm-advanced>.wm-field{max-width:260px;flex:1 1 140px}
+#widgetTools .wm-checks{display:flex;flex:1 1 220px;gap:12px;align-items:center;flex-wrap:wrap;min-height:var(--control-height)}
+#widgetTools .wm-checks label{font-size:var(--text-caption);display:flex;align-items:center;gap:5px;cursor:pointer}
+#widgetTools .wm-checks input{accent-color:var(--accent);margin:0}
+.workspace>main#main{padding:0;margin-top:8px}
+#main .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--size,220px)),1fr));gap:8px;align-items:start}
+#main .card{border:1px solid var(--border);box-shadow:none;border-radius:var(--panel-radius);padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden}
+#main .card[data-preview=error]{border-color:var(--status-offline)}
+#main .card .name{font-size:var(--text-caption);line-height:1.35;font-weight:650;margin:2px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .preview-ident{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px 2px;font-size:var(--text-meta);color:var(--muted);font-variant-numeric:tabular-nums}
+#main .preview-ident span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#main .preview-ident span:last-child{white-space:nowrap;background:var(--panel);border-radius:3px;padding:2px 4px}
+#main .view{height:auto;aspect-ratio:var(--ratio);width:min(100%,var(--size,220px));flex:none;margin:0 auto;background:#090a0c;border-radius:4px}
+#main .view .missing,#main .view>.meta{font-size:var(--text-meta);padding:8px;text-align:center;color:#ddd;overflow-wrap:anywhere}
+#main .preview-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:1px 2px;font-size:var(--text-meta);min-height:24px}
+#main .preview-footer a.btn{padding:3px 5px;min-height:0;background:transparent;border-color:transparent;color:var(--ink);font-size:var(--text-meta);white-space:nowrap}
+#main .preview-footer a.btn:hover{background:var(--hover);border-color:var(--border)}
+#main .preview-status{min-width:0;color:var(--muted);display:flex;align-items:center;gap:5px}
+#main .preview-status:before{content:'';width:7px;height:7px;flex:none;border-radius:50%;background:var(--status-unknown)}
+#main .card[data-preview=active] .preview-status:before{background:var(--status-online)}
+#main .card[data-preview=loading] .preview-status:before{background:var(--status-warning)}
+#main .card[data-preview=error] .preview-status:before{background:var(--status-offline)}
+#main .linkbox{margin:0;padding:4px 2px 1px;border-top:1px solid var(--border);font-size:var(--text-meta);overflow-wrap:anywhere}
+#main .linkbox>summary{color:var(--muted);line-height:1.5}
+#main .linkbox>summary:hover{color:var(--ink)}
+#main .linkbox textarea{background:var(--panel);color:var(--ink);border-color:var(--border)}
+#main .matrix-group{margin:0 0 9px}
+#main .matrix-group>summary{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px;list-style:none;font-size:var(--text-label);background:var(--paper);border-radius:var(--control-radius);border:1px solid var(--border)}
+#main .matrix-group>summary::-webkit-details-marker{display:none}
+#main .matrix-group>summary:before{content:'';flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 4px 0 1px;color:var(--muted)}
+#main .matrix-group[open]>summary:before{transform:rotate(45deg)}
+#main .matrix-group>summary:hover{background:var(--hover)}
+#main .matrix-group>summary .group-name{min-width:0;overflow-wrap:anywhere}
+#main .matrix-group>summary .group-counts{margin-left:auto;text-align:right;font-size:var(--text-caption);white-space:nowrap}
+#main .matrix-group>summary .group-problems{font-size:var(--text-meta);white-space:nowrap}
+#main .matrix-group[data-level="2"]>summary{background:transparent;padding:6px 9px;border-color:transparent;border-bottom-color:var(--border);font-size:var(--text-caption)}
+#main .matrix-group[open]>summary{margin-bottom:6px}
+#main .matrix-group .matrix-group{margin-left:8px}
+@media(max-width:1100px){#widgetTools .wm-context{flex:1 1 200px;flex-direction:row;justify-content:space-between;align-items:center;padding:0}}
+@media(max-width:720px){.workspace>section#widgetTools,.workspace>main#main{margin-left:10px;margin-right:10px}#widgetTools .wm-overview{gap:7px}#widgetTools .wm-title{flex-basis:100%}#widgetTools .preview-summary{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}#widgetTools .wm-metric{padding:8px 10px}#widgetTools .wm-metric:nth-child(3){border-left:0}#widgetTools .wm-metric:nth-child(n+3){border-top:1px solid var(--border)}#widgetTools .wm-context{flex-wrap:wrap;gap:5px}#widgetTools .wm-panel{padding:9px;gap:8px}#widgetTools .wm-search-field{flex-basis:100%}#widgetTools .wm-field{flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping{flex-basis:100%}#widgetTools .wm-grouping>.wm-field{max-width:none;flex-direction:column;align-items:stretch;flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping>.wm-field select{flex:auto;width:100%}#widgetTools .wm-scale{flex-wrap:wrap}#main .grid{gap:6px}#main .matrix-group>summary{flex-wrap:wrap}#main .matrix-group>summary .group-counts{white-space:normal}#main .matrix-group .matrix-group{margin-left:4px}}
+</style><div class="shell"><aside class="sidebar" id="sidebar"><div class="brandidentity"><img class="brandlogo darklogo" src="../brands/geometriya/logo-white.svg" alt="Геометрия"><img class="brandlogo lightlogo" src="../brands/geometriya/logo.svg" alt="Геометрия"><span class='brandcompact'>DCE</span></div><nav id="menu"></nav><footer>DCE Operations Console</footer></aside><div class="workspace"><header><button id="collapse" aria-label="Свернуть меню">☰</button><h1>DCE Operations Console · Среда разработки</h1><button id="theme" type="button" class="theme-toggle" aria-label="Включить светлую тему" title="Включить светлую тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></header><h2 id="pageTitle"></h2><section id="overview" hidden>
+  <div class="ov-context"><div><strong id="ovRegistry"></strong><span class="meta" id="ovContext"></span></div><button id="ovRefresh" type="button">Обновить данные</button></div>
+  <div id="stats" class="stats" aria-label="Ключевые показатели"></div>
+  <div class="ov-grid">
+    <article class="ov-panel"><div class="ov-panel-head"><h3>География сети</h3><a href="#widgets">Виджеты →</a></div><div id="ovCities" class="ov-dist ov-scroll"></div><span class="meta">Количество поверхностей по реестру</span></article>
+    <article class="ov-panel"><div class="ov-panel-head"><h3>Разрешения</h3><a href="#widgets">Виджеты →</a></div><div id="ovFormats" class="ov-dist ov-scroll"></div><span class="meta">Включая форматы без реализованного виджета</span></article>
+    <article class="ov-panel"><div class="ov-panel-head"><h3>Состояние компонентов</h3><a href="#weather">Погода →</a></div><div id="ovHealth"></div><span class="meta" id="ovWeatherTime"></span></article>
+    <article class="ov-panel"><div class="ov-panel-head"><h3>Ресурсы текущей вкладки</h3><a href="#diagnostics">Диагностика →</a></div><div id="ovResources"></div><span class="meta">Монтаж не равен полной отрисовке. CPU, GPU и физические экраны не измеряются.</span></article>
+    <article class="ov-panel"><div class="ov-panel-head"><h3>Версии компонентов</h3><a href="#releases">Версии →</a></div><div id="ovVersions"></div><span class="meta">Отдельные сборки консоли и эфирного движка. <span id="ovVersionTime"></span></span></article>
+    <article class="ov-panel"><div class="ov-panel-head"><h3>События и предупреждения</h3><a href="#automation">Автоматизация →</a></div><div id="overviewAlerts" class="ov-scroll"></div><span class="meta">Погодный источник, статусы реестра и последние запуски сборщика</span></article>
+  </div>
+  <article class="ov-panel"><h3>Быстрый переход</h3><nav class="ov-nav" aria-label="Быстрый переход"><a href="#widgets">Виджеты <span>→</span></a><a href="#weather">Погода <span>→</span></a><a href="#diagnostics">Диагностика <span>→</span></a><a href="#configurator">Конфигуратор <span>→</span></a><a href="#laboratory">Лаборатория <span>→</span></a><a href="#automation">Автоматизация <span>→</span></a><a href="#releases">Версии <span>→</span></a></nav></article>
+</section>
+<section id="widgetTools">
+  <div class="wm-overview">
+    <h2 class="wm-title">Виджеты</h2>
+    <div class="preview-summary" aria-label="Сводка предпросмотров">
+      <div class="wm-metric"><span class="wm-metric-label">Всего поверхностей</span><b id="matrixTotal" class="wm-value"></b></div>
+      <div class="wm-metric"><span class="wm-metric-label">В выборке</span><div class="wm-value-row"><b id="summary" class="wm-value"></b><span id="matrixSelectionDetail" class="wm-metric-detail"></span></div></div>
+      <div class="wm-metric" data-kind="error" data-has-errors="false"><span class="wm-metric-label" title="Ошибки последнего монтажа для текущих настроек">Ошибки монтажа</span><b id="matrixErrors" class="wm-value">0</b></div>
+    </div>
+    <div class="wm-context">
+      <span class="meta" title="Предпросмотр выполнения кода в браузере, не фактическое изображение с физических LED">Предпросмотр кода · не эфир</span>
+      <div class="wm-actions">
+        <button id="reload" class="wm-icon-button" type="button" title="Повторить загрузку" aria-label="Повторить загрузку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+        <button id="full" class="wm-icon-button" type="button" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+        <button id="matrixSettings" class="wm-action" type="button" aria-expanded="false" aria-controls="matrixAdvanced"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg> Настройки <span id="matrixEnvLabel" class="wm-env"></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="wm-panel">
+    <nav class="preview-controls" aria-label="Фильтры предпросмотров">
+      <label class="wm-field wm-search-field"><span>Поиск</span><span class="wm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg><input id="q" type="search" placeholder="ID, название, адрес, город" aria-label="Поиск"></span></label>
+      <label class="wm-field">Город <select id="city" aria-label="Город"><option value="">Все города</option></select></label>
+      <label class="wm-field">Разрешение <select id="fmt" aria-label="Разрешение"><option value="">Все форматы</option></select></label>
+      <label class="wm-field">Тип поверхности <select id="surfaceFilter" aria-label="Тип поверхности"><option value="">Все типы</option></select></label>
+      <label class="wm-field">Предпросмотр <select id="previewFilter" aria-label="Состояние предпросмотра"><option value="">Все состояния</option><option value="error">Ошибки монтажа</option><option value="unsupported">Не поддерживается</option></select></label>
+      <button id="clearFilters" class="wm-action" type="button" hidden aria-label="Сброс фильтров" title="Сбросить поиск и фильтры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Сбросить <span id="filterCount"></span></button>
+    </nav>
+    <div class="matrix-group-tools" aria-label="Группировка и масштаб">
+      <div class="wm-grouping">
+        <label class="wm-field">Группа 1 <select id="groupPrimary"></select></label>
+        <label class="wm-field">Группа 2 <select id="groupSecondary"></select></label>
+        <div class="wm-icon-group" role="group" aria-label="Все группы">
+          <button id="expandGroups" class="wm-icon-button" type="button" title="Развернуть все" aria-label="Развернуть все"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7M5 3l7 7 7-7"/></svg></button>
+          <button id="collapseGroups" class="wm-icon-button" type="button" title="Свернуть все" aria-label="Свернуть все"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l7-7 7 7M5 21l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+      <label class="wm-scale"><svg class="wm-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Размер <input id="size" type="range" min="112" max="360" value="192" aria-label="Размер плиток"><output id="sizeValue" for="size">192 px</output></label>
+    </div>
+    <div id="matrixAdvanced" class="wm-advanced" hidden>
+      <label class="wm-field">Среда <select id="env" aria-label="Среда"><option value="">Рабочая среда</option><option value="staging/">Тестовая среда</option></select></label>
+      <label class="wm-field">Тип виджета <select id="widgetType" aria-label="Тип виджета"></select></label>
+      <label class="wm-field">Стиль виджета <select id="widgetStyle" aria-label="Стиль виджета"></select></label>
+      <div class="wm-checks">
+        <label><input type="checkbox" id="problems"> Проблемы данных</label>
+        <label><input type="checkbox" id="compact"> Без предпросмотров</label>
+      </div>
+    </div>
+  </div>
+</section><section class="ops" id="configPage"><div id="configurator">
+<p class="opsdesc">Формирование ссылок и параметров HUIDU. Изменения здесь — локальный черновик, а не изменение реестра или эфира.</p>
+<div class="cfg-grid"><label>Поиск поверхности <input id="cfgSearch" type="search" placeholder="Город, адрес, ID"></label><label>Поверхность <select id="cfgSurface"></select></label><label>Среда <select id="cfgEnv"><option value="">Рабочая среда</option><option value="staging/">Тестовая среда</option></select></label></div>
+<div id="cfgRegistry" class="cfg-registry"></div>
+<div id="cfgFields" class="cfg-grid">
+<label>Название локации <input id="cfgLocation" type="text" maxlength="100" required></label>
+<label>Широта <input id="cfgLat" type="number" min="-90" max="90" step="any" required></label>
+<label>Долгота <input id="cfgLon" type="number" min="-180" max="180" step="any" required></label>
+<label>Высота, м (необязательно) <input id="cfgAlt" type="number" min="-500" max="9000" step="any" placeholder="По умолчанию"></label>
+<label>Азимут, ° (необязательно) <input id="cfgAz" type="number" min="0" max="359.999999" step="any" placeholder="По умолчанию"></label>
+<label>Часовой пояс (IANA) <input id="cfgTz" type="text" maxlength="64" required></label>
+<label>Стиль часов <select id="cfgClock"><option value="segment">Сегментные</option><option value="modern">Современные</option><option value="cinematic">Кинематографические</option><option value="technical">Технические</option><option value="minimal">Минималистичные</option></select></label>
+<label>Качество графики <select id="cfgQuality"><option value="max">Максимальное</option><option value="cinematic">Кинематографическое</option><option value="lite">Облегчённое</option></select></label>
+</div><div class="cfg-actions"><button type="button" id="cfgReset">Восстановить из реестра</button><span id="cfgStatus" role="status" aria-live="polite"></span></div>
+<div id="cfgResult" class="linkbox"></div><div id="cfgEmbed"></div></div></section><section class="ops labpanel" id="labPage"><div id="laboratory"><p class="opsdesc">Изолированная проверка часов, погоды, оформления и праздничных эффектов. Тестовые сценарии не изменяют эфир или погодный сборщик.</p><div class="labcontrols"><label>Среда <select id="labEnv"><option value="staging/">Тестовая среда</option><option value="">Рабочая среда</option></select></label><label>Формат <select id="labFormat"></select></label></div><div id="labLinks" class="lablinks"></div><div id="labEmbed"></div></div></section><aside class="ops" id="automationPage"><div class="opshead"><strong>Обновление погодных данных</strong><span id="actionstate" class="meta">Загрузка истории…</span><a class="btn" href="https://github.com/geometry8x8/geometry-widgets/actions/workflows/weather-snapshot.yml" target="_blank" rel="noopener">Запустить сбор в GitHub ↗</a><button id="actionrefresh">Обновить историю</button></div><p class="opsdesc">Автоматический сборщик получает прогноз MET Norway для зарегистрированных погодных точек. Ниже — последние пять запусков проверки и обновления данных. Успешный запуск означает, что сборщик завершился без ошибок, но не обязательно запросил новый прогноз: действует шестичасовой интервал для каждой точки. Ручной запуск требует входа в GitHub и не отменяет это ограничение.</p><div id="runs"></div></aside><main id="main"></main><section id="weatherPage"></section><section id="diagnosticPage"></section><section id="releasePage"><p>Информация об опубликованных выпусках.</p><div id="releaseInfo" aria-live="polite"></div><a class="btn" href="https://github.com/geometry8x8/geometry-widgets/releases" target="_blank" rel="noopener">Выпуски GitHub</a></section></div></div><script src="../core/shared-resources.js?v=0.13.0-alpha"></script><script src="../core/visibility-manager.js?v=0.13.0-alpha"></script><script src="../core/native-host.js?v=0.13.0-alpha"></script><script type="text/plain" id="dce-console-main">const demoInventory=[{"id":"DEMO-001","city":"Бишкек","name":"Тестовая поверхность 1","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-001"},{"id":"DEMO-002","city":"Бишкек","name":"Тестовая поверхность 2","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-002"},{"id":"DEMO-003","city":"Бишкек","name":"Тестовая поверхность 3","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-003"},{"id":"DEMO-004","city":"Бишкек","name":"Тестовая поверхность 4","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-004"},{"id":"DEMO-005","city":"Бишкек","name":"Тестовая поверхность 5","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-005"},{"id":"DEMO-006","city":"Бишкек","name":"Тестовая поверхность 6","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-006"},{"id":"DEMO-007","city":"Бишкек","name":"Тестовая поверхность 7","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-007"},{"id":"DEMO-008","city":"Бишкек","name":"Тестовая поверхность 8","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-008"},{"id":"DEMO-009","city":"Бишкек","name":"Тестовая поверхность 9","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-009"},{"id":"DEMO-010","city":"Бишкек","name":"Тестовая поверхность 10","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-010"},{"id":"DEMO-011","city":"Бишкек","name":"Тестовая поверхность 11","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-011"},{"id":"DEMO-012","city":"Бишкек","name":"Тестовая поверхность 12","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-012"},{"id":"DEMO-013","city":"Бишкек","name":"Тестовая поверхность 13","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-013"},{"id":"DEMO-014","city":"Бишкек","name":"Тестовая поверхность 14","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-014"},{"id":"DEMO-015","city":"Бишкек","name":"Тестовая поверхность 15","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-015"},{"id":"DEMO-016","city":"Бишкек","name":"Тестовая поверхность 16","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-016"},{"id":"DEMO-017","city":"Бишкек","name":"Тестовая поверхность 17","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-017"},{"id":"DEMO-018","city":"Бишкек","name":"Тестовая поверхность 18","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-018"},{"id":"DEMO-019","city":"Бишкек","name":"Тестовая поверхность 19","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-019"},{"id":"DEMO-020","city":"Бишкек","name":"Тестовая поверхность 20","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-020"},{"id":"DEMO-021","city":"Бишкек","name":"Тестовая поверхность 21","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-021"},{"id":"DEMO-022","city":"Бишкек","name":"Тестовая поверхность 22","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.87,"lon":74.6,"w":448,"h":1344,"point":"demo-022"},{"id":"DEMO-023","city":"Бишкек","name":"Тестовая поверхность 23","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.87,"lon":74.6,"w":480,"h":1440,"point":"demo-023"},{"id":"DEMO-024","city":"Чолпон-Ата","name":"Тестовая поверхность 24","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-024"},{"id":"DEMO-025","city":"Чолпон-Ата","name":"Тестовая поверхность 25","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.65,"lon":77.08,"w":448,"h":1344,"point":"demo-025"},{"id":"DEMO-026","city":"Чолпон-Ата","name":"Тестовая поверхность 26","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-026"},{"id":"DEMO-027","city":"Чолпон-Ата","name":"Тестовая поверхность 27","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-027"},{"id":"DEMO-028","city":"Чолпон-Ата","name":"Тестовая поверхность 28","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.65,"lon":77.08,"w":448,"h":1344,"point":"demo-028"},{"id":"DEMO-029","city":"Чолпон-Ата","name":"Тестовая поверхность 29","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-029"},{"id":"DEMO-030","city":"Чолпон-Ата","name":"Тестовая поверхность 30","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-030"},{"id":"DEMO-031","city":"Чолпон-Ата","name":"Тестовая поверхность 31","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.65,"lon":77.08,"w":448,"h":1344,"point":"demo-031"},{"id":"DEMO-032","city":"Чолпон-Ата","name":"Тестовая поверхность 32","address":"Демонстрационные данные","type":"Тест","az":270,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-032"},{"id":"DEMO-033","city":"Чолпон-Ата","name":"Тестовая поверхность 33","address":"Демонстрационные данные","type":"Тест","az":0,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-033"},{"id":"DEMO-034","city":"Чолпон-Ата","name":"Тестовая поверхность 34","address":"Демонстрационные данные","type":"Тест","az":90,"lat":42.65,"lon":77.08,"w":448,"h":1344,"point":"demo-034"},{"id":"DEMO-035","city":"Чолпон-Ата","name":"Тестовая поверхность 35","address":"Демонстрационные данные","type":"Тест","az":180,"lat":42.65,"lon":77.08,"w":480,"h":1440,"point":"demo-035"},{"id":"DEMO-036","city":"Балыкчы","name":"Тестовая поверхность 36","address":"Демонстрационные данные","type":"Тест","az":null,"lat":42.46,"lon":76.19,"w":480,"h":1440,"point":"demo-036"},{"id":"DEMO-037","city":"Балыкчы","name":"Тестовая поверхность 37","address":"Демонстрационные данные","type":"Тест","az":null,"lat":42.46,"lon":76.19,"w":480,"h":1440,"point":"demo-037"}];const inventoryKey="dce-console-local-inventory-v1:"+new URL(".",location.href).pathname;
+function validateInventory(value){
+  if(!Array.isArray(value)||value.length<1||value.length>1000)throw Error("Ожидается массив из 1–1000 поверхностей");
+  const ids=new Set();
+  return value.map((r,i)=>{
+    const fail=()=>{throw Error("Некорректная запись "+(i+1))};
+    if(!r||typeof r!=="object"||Array.isArray(r))fail();
+    for(const k of ["id","city","name","address","type","point"])if(typeof r[k]!=="string"||r[k].length>250||/[\x00-\x1f]/.test(r[k]))fail();
+    if(!r.id||!r.city||!r.name||ids.has(r.id))fail();
+    ids.add(r.id);
+    if(!Number.isFinite(r.lat)||Math.abs(r.lat)>90||!Number.isFinite(r.lon)||Math.abs(r.lon)>180||(r.az!==null&&(!Number.isFinite(r.az)||r.az<0||r.az>=360))||!Number.isInteger(r.w)||!Number.isInteger(r.h)||r.w<1||r.h<1||r.w>16384||r.h>16384)fail();
+    return {id:r.id,city:r.city,name:r.name,address:r.address,type:r.type,point:r.point,lat:r.lat,lon:r.lon,az:r.az,w:r.w,h:r.h};
+  });
+}
+const protectedRegistry=document.getElementById("dce-protected-registry");
+const protectedMode=!!protectedRegistry||document.documentElement.dataset.registryMode==="protected";
+const pageHash=()=>location.hash.split("?")[0];
+let privateInventory=null,registryIssue=false;
+if(protectedMode){
+  try{privateInventory=validateInventory(JSON.parse(protectedRegistry.textContent));}
+  catch{
+    document.body.replaceChildren(Object.assign(document.createElement("p"),{textContent:"Закрытый реестр недоступен. Обратитесь к администратору."}));
+    throw Error("Protected registry unavailable");
+  }finally{protectedRegistry.remove();}
+}else{
+  try{const raw=sessionStorage.getItem(inventoryKey);if(raw)privateInventory=validateInventory(JSON.parse(raw));}catch{registryIssue=true}
+}
+const inventory=privateInventory||demoInventory;
+const demoMode=!privateInventory;
+const registryLabel=protectedMode?"Рабочий реестр":demoMode?"Демонстрационный реестр":"Локальный реестр";
+const grouped=new Map();for(const r of inventory){const key=[r.city,r.point||r.id,r.w,r.h,r.city==='Балыкчы'?'shared':r.az].join('|');if(!grouped.has(key))grouped.set(key,{...r,members:[]});grouped.get(key).members.push(r)}const catalog={"atmosphere":{"name":"Время и погода","styles":[{"id":"default","name":"Стандартный"}],"formats":{"448x1344":["test","clock","weather","weather-icon","visual","fireworks"],"480x1200":["test"],"480x1440":["test"]}}};const supported=new Set(Object.keys(catalog.atmosphere.formats));const rows=[...grouped.values()];const $=id=>document.getElementById(id);const demoNotice=document.createElement("div");demoNotice.className="warn";demoNotice.textContent=protectedMode?"Закрытый рабочий реестр · "+inventory.length+" поверхностей":demoMode?"Демонстрационный реестр. Ссылки и имена программ не предназначены для эфира.":"Реестр загружен локально в текущей вкладке. Не публикуется из консоли.";demoNotice.setAttribute("role","status");
+const importInput=document.createElement("input");importInput.type="file";importInput.accept=".json,application/json";importInput.hidden=true;importInput.setAttribute("aria-label","Загрузить локальный JSON-реестр");
+const importButton=document.createElement("button");importButton.textContent="Загрузить реестр JSON";importButton.onclick=()=>importInput.click();
+const resetInventory=document.createElement("button");resetInventory.textContent="Сбросить реестр";resetInventory.hidden=demoMode;resetInventory.onclick=()=>{sessionStorage.removeItem(inventoryKey);sessionStorage.removeItem(groupingKey+":local");location.reload()};
+importInput.onchange=async()=>{try{const file=importInput.files[0];if(!file)return;if(file.size>2*1024*1024)throw Error("Файл больше 2 МБ");const records=validateInventory(JSON.parse(await file.text()));sessionStorage.setItem(inventoryKey,JSON.stringify(records));location.reload();}catch(e){demoNotice.textContent="Ошибка импорта: "+e.message;registryIssue=true;diagEvent("WARN","Реестр","Импорт отклонён");paintDiagnostics();importInput.value=""}};
+document.querySelector("header").append(demoNotice);if(!protectedMode)document.querySelector("header").append(importInput,importButton,resetInventory);const format=r=>r.w+"x"+r.h;for(const [id,v] of Object.entries(catalog))$("widgetType").add(new Option(v.name,id));function styles(){const s=$("widgetStyle");s.replaceChildren();for(const v of catalog[$("widgetType").value].styles)s.add(new Option(v.name,v.id))}styles();for(const f of supported)$("labFormat").add(new Option(f,f));const labNames={test:["Комплексная проверка","Сценарии работы виджета"],clock:["Часы","Отображение времени"],weather:["Погода","Погодные сценарии"],"weather-icon":["Погодные иконки","Визуальные обозначения"],visual:["Оформление","Визуальные компоненты"],fireworks:["Фейерверки","Праздничные эффекты"]};const runtimeBase=new URL("../",location.href);const isolatedConsole=runtimeBase.pathname.endsWith("/staging/console/")||runtimeBase.pathname.endsWith("/console/");const consoleBase=isolatedConsole?new URL("../",runtimeBase):runtimeBase;const isStage=consoleBase.pathname.endsWith("/staging/");const siteBase=protectedMode?new URL("https://geometry8x8.github.io/geometry-widgets/"):isStage?new URL("../",consoleBase):consoleBase;const currentEnv=(isStage||protectedMode)?"staging/":"";const environmentNames={Production:"Рабочая среда",Staging:"Тестовая среда",Development:"Среда разработки"};const displayName=name=>name==="Runtime"?"Движок":environmentNames[name]||name.replace(/^Манифест (Production|Staging)$/,(_,env)=>"Манифест · "+environmentNames[env]);let CONSOLE_VERSION="1.0.0-rc.7";if(protectedMode)CONSOLE_VERSION="1.0.0";const CONSOLE_RUNTIME="0.13.0-alpha";document.querySelector(".workspace>header h1").textContent="DCE Operations Console · "+(protectedMode?"Рабочая консоль":isStage?environmentNames.Staging:environmentNames.Development);if(isolatedConsole){const title=document.querySelector(".workspace>header h1");title.title="Консоль "+CONSOLE_VERSION+" · закреплённый движок 0.13.0-alpha";}for(const id of ["env","cfgEnv","labEnv"])$(id).value=currentEnv;const environmentBase=env=>new URL(env,siteBase);const nativeHost=DCENativeHost.create(runtimeBase.href);function sameEnvironment(url){const u=new URL(url);return protectedMode?u.origin===siteBase.origin&&u.pathname.startsWith(new URL("staging/widgets/",siteBase).pathname):u.pathname.startsWith(consoleBase.pathname+"widgets/")};let matrixManager=null;const embedManagers=new Map();let labSession=null,labEpoch=0,labModule=null;
+function loadLab(){if(!labModule){labModule=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=new URL(protectedMode?"lab-native.js?v=1.0.0":"lab-native.js?v=1.0.0-rc.7",location.href).href;script.onload=()=>window.DCELab?resolve():reject(Error("Модуль лаборатории недоступен"));script.onerror=()=>{script.remove();reject(Error("Не удалось загрузить лабораторию"))};document.head.append(script)}).catch(error=>{labModule=null;throw error})}return labModule}
+const telemetry={attempts:0,completed:0,cancelled:0,errors:0,pending:0,samples:[]};
+async function measuredMount(host,config,signal){const start=performance.now();telemetry.attempts++;telemetry.pending++;try{const instance=await nativeHost.mount(host,config,signal);if(!instance||signal.aborted)telemetry.cancelled++;else{telemetry.completed++;telemetry.samples.push(Math.round(performance.now()-start));if(telemetry.samples.length>120)telemetry.samples.shift()}return instance}catch(error){if(signal.aborted)telemetry.cancelled++;else{telemetry.errors++;diagEvent("ERROR","Runtime","Ошибка монтажа предпросмотра")}throw error}finally{telemetry.pending--;paintTelemetry()}}
+function telemetrySummary(){const values=[...telemetry.samples].sort((a,b)=>a-b),p=q=>values.length?values[Math.ceil(values.length*q)-1]+" мс":"—",managers=[matrixManager,...embedManagers.values()].filter(Boolean),current=managers.reduce((a,m)=>{const v=m.stats();return {registered:a.registered+v.registered,active:a.active+v.active,pending:a.pending+v.pending}},{registered:0,active:0,pending:0}),cache=nativeHost.stats();return [["Зарегистрировано",current.registered],["Активные предпросмотры",current.active],["Ожидают монтажа",current.pending],["Попытки за сеанс",telemetry.attempts],["Успешные монтажи",telemetry.completed],["Отмены при уходе",telemetry.cancelled],["Ошибки монтажа",telemetry.errors],["Выполняются запросы монтажа",telemetry.pending],["Монтаж p50",p(.5)],["Монтаж p95",p(.95)],["Выборка",values.length],["Кэш конфигураций",cache.entries??0],["Незавершённые загрузки кэша",cache.pending??0],["Подписки времени",cache.timeSubscribers??0]]}
+function paintTelemetry(){if(!$("overview").hidden){ovResources();overviewStatus()}paintDiagnostics()}
+function nativeConfig(url){const u=new URL(url);return {format:u.pathname.match(/(?:^|\/)widgets\/([^/]+)\//)[1],search:u.search}}function nativeManager(){return DCEVisibility.create(measuredMount,{rootMargin:"-"+Math.ceil(document.querySelector(".workspace>header").getBoundingClientRect().height)+"px 0px 0px 0px",onError:(host,e)=>{(host.shadowRoot||host).replaceChildren(el("div","warn","Ошибка предпросмотра. Обновите страницу: "+e.message))}})}function embed(id,url){clearEmbed(id);const box=$(id);box.className="embedded";const close=el("button","","Закрыть предпросмотр");close.onclick=()=>clearEmbed(id);const host=el("div","native-preview");host.style.height="75vh";box.append(close,host);const manager=nativeManager();embedManagers.set(id,manager);manager.add(host,nativeConfig(url));}function clearEmbed(id){if(id==="labEmbed"){labEpoch++;if(labSession){labSession.dispose();labSession=null;}}embedManagers.get(id)?.dispose();embedManagers.delete(id);$(id).replaceChildren();$(id).className=""} function labs(){clearEmbed("labEmbed");const box=$("labLinks");box.replaceChildren();const id=$("widgetType").value,fmt=$("labFormat").value;for(const lab of catalog[id].formats[fmt]||[]){const a=el("a","btn",labNames[lab][0]);a.href=new URL("widgets/"+fmt+"/"+id+"/"+lab+"-lab.html",environmentBase($("labEnv").value)).href;a.target="_blank";a.rel="noopener";a.onclick=async e=>{if(!sameEnvironment(a.href))return;e.preventDefault();clearEmbed("labEmbed");const epoch=labEpoch,loading=$("labEmbed");loading.append(el("p","meta","Загрузка лаборатории…"));try{await loadLab()}catch(error){if(epoch===labEpoch)loading.replaceChildren(el("p","warn",error.message+". Повторите выбор раздела."));return}if(epoch!==labEpoch||pageHash()!=="#laboratory")return;loading.replaceChildren();const box=$("labEmbed"),grid=el("div","lab-grid"),controls=el("section","lab-pane lab-settings"),previewPane=el("section","lab-preview-pane"),inspection=el("section","lab-pane lab-inspection"),host=el("div","native-preview");const [fw,fh]=fmt.split("x").map(Number);box.className="lab-workbench";host.style.setProperty("--lab-aspect",String(fw/fh));controls.append(el("h3","lab-pane-title","Настройки и сценарии"));previewPane.append(el("p","lab-preview-format",fmt+" · Предпросмотр"),host);inspection.append(el("h3","lab-pane-title","Параметры и диагностика"));grid.append(controls,previewPane,inspection);box.append(grid);function fitLab(){const top=Math.max(grid.getBoundingClientRect().top,document.querySelector(".workspace>header").getBoundingClientRect().bottom+10);grid.style.setProperty("--lab-fit",Math.max(256,Math.floor(innerHeight-top-12))+"px")}fitLab();window.addEventListener("resize",fitLab);labSession=DCELab.mount(controls,lab,fmt,config=>{embedManagers.get("labEmbed")?.dispose();const manager=nativeManager();embedManagers.set("labEmbed",manager);manager.add(host,config)},{inspect:()=>{const m=embedManagers.get("labEmbed");return {runtime:m?.inspect()||[],instances:m?.stats()||{active:0,pending:0,registered:0},cache:nativeHost.stats()}},stop:()=>{embedManagers.get("labEmbed")?.dispose();embedManagers.delete("labEmbed")},base:runtimeBase.href,linkBase:consoleBase.href,prepare:nativeHost.prepare,inspection});const session=labSession;labSession={dispose(){window.removeEventListener("resize",fitLab);session.dispose()}}};a.append(el("small","",labNames[lab][1]));box.append(a)}}$("labEnv").onchange=labs;$("labFormat").onchange=labs;$("widgetType").onchange=()=>{styles();labs();render();configure()};$("widgetStyle").onchange=()=>{render();configure()};const cities=[...new Set(rows.map(r=>r.city))].sort((a,b)=>a==="Бишкек"?-1:b==="Бишкек"?1:a.localeCompare(b,"ru"));for(const c of cities)$("city").add(new Option(c,c));for(const f of [...new Set(rows.map(format))].sort())$("fmt").add(new Option(f,f));let observer,resize,snapshot=null,weatherError=false;const age=t=>Math.max(0,(Date.now()-t)/3600000);const stamp=t=>Number.isFinite(t)&&t>0?new Date(t).toLocaleString('ru-RU',{timeZone:'Asia/Bishkek'}):'—';function record(r){return snapshot&&Object.prototype.hasOwnProperty.call(snapshot.locations,r.point)?snapshot.locations[r.point]:null}function weatherStatus(status){return ({ok:"В норме",deferred:"Отложено", "fetch-error":"Ошибка запроса"})[status]||(/^http-\d+$/.test(status||"")?"HTTP "+status.slice(5):"Неизвестный статус")}function state(r){if(!supported.has(format(r)))return ['attention','Формат ещё не разработан'];if(demoMode)return ["pending","Демонстрационная запись"];if(!snapshot)return weatherError?['attention','Погодный снимок недоступен']:['pending','Ожидание погодной диагностики'];const v=record(r);if(!v)return ['critical','Погодная точка отсутствует'];if(v.status!=='ok')return ['critical','Ошибка источника: '+weatherStatus(v.status)];if(!Number.isFinite(v.checkedAt)||!Number.isFinite(v.updated))return ['critical','Некорректные метки времени'];if(age(v.checkedAt)>8||age(v.updated)>12)return ['critical','Погодные данные устарели'];if(!v.rows?.some(x=>Number.isFinite(x.temp)&&Math.abs(x.time-Date.now())<=5400000))return ['critical','Нет актуального прогноза'];if(weatherError)return ['attention','Снимок не обновился'];return ['healthy','Погодные данные в норме']}function problem(r){return ['critical','attention'].includes(state(r)[0])}function paint(card,r){const [cls,msg]=state(r);card.classList.remove('critical','attention','pending','healthy');card.classList.add(cls);card.querySelector('.state').textContent=msg}function weatherText(r){if(demoMode)return 'Демонстрационные данные';const v=record(r);if(!v)return 'Нет погодных данных';const near=(v.rows||[]).reduce((a,b)=>!a||Math.abs(b.time-Date.now())<Math.abs(a.time-Date.now())?b:a,null);return (near&&Number.isFinite(near.temp)?near.temp.toFixed(1)+' °C · ':'')+'Проверено '+stamp(v.checkedAt)+' · '+age(v.checkedAt).toFixed(1)+' ч'+(problem(r)?' · Внимание':'')}// Overview derives metrics from the existing registry and the current tab only.
+function ovCounts(key){const counts=new Map();for(const r of inventory){const label=key(r);counts.set(label,(counts.get(label)||0)+1)}return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ru",{numeric:true}))}
+function ovDistribution(id,values){const box=$(id),fragment=document.createDocumentFragment();for(const [label,n] of values){const row=el("div","ov-dist-row"),head=el("div","ov-dist-label"),bar=el("div","ov-bar"),fill=el("i");head.append(el("span","",label),el("b","",n+" · "+(100*n/inventory.length).toFixed(1)+"%"));fill.style.width=100*n/inventory.length+"%";bar.append(fill);row.append(head,bar);fragment.append(row)}box.replaceChildren(fragment)}
+function ovLine(box,label,value,tone=""){const row=el("div","ov-line");row.append(el("span","",label),el("span","ov-value"+(tone?" ov-state "+tone:""),String(value)));box.append(row)}
+function ovEvent(box,label,detail,tone=""){const event=el("div","ov-event");event.append(el("strong",tone?"ov-state "+tone:"",label),el("span","meta",detail));box.append(event)}
+function ovResources(){if($("overview").hidden)return;const box=$("ovResources"),t=Object.fromEntries(telemetrySummary());box.replaceChildren();for(const label of ["Ожидают монтажа","Успешные монтажи","Ошибки монтажа","Монтаж p50","Монтаж p95","Кэш конфигураций","Подписки времени"])ovLine(box,label,t[label]);const memory=performance.memory?.usedJSHeapSize;ovLine(box,"Память JS (браузер)",Number.isFinite(memory)?(memory/1048576).toFixed(2)+" МиБ":"Недоступно")}
+function overviewStatus(){
+  if($("overview").hidden)return;
+  const health=$("ovHealth"),versions=$("ovVersions"),alerts=$("overviewAlerts");health.replaceChildren();versions.replaceChildren();alerts.replaceChildren();
+  const available=inventory.filter(r=>supported.has(format(r))).length,unsupported=inventory.length-available;
+  ovLine(health,"Реестр",protectedMode?"Рабочий":demoMode?"Демонстрационный":"Локальный",demoMode?"unknown":"good");
+  ovLine(health,"Покрытие форматами",available+" из "+inventory.length,unsupported?"warning":"good");
+  ovLine(health,"Погодный снимок",weatherError?(snapshot?"Последние данные":"Недоступен"):snapshot?"Получен":"Ожидание",weatherError?"warning":snapshot?"good":"unknown");
+  const supportedRows=rows.filter(r=>supported.has(format(r))),bad=supportedRows.filter(problem).length;
+  ovLine(health,"Погода по карточкам",demoMode?"Не оценивается":!snapshot?"Нет снимка":bad?bad+" требуют внимания":"Без предупреждений",demoMode||!snapshot?"unknown":bad?"warning":"good");
+  const status=actionError?"Недоступно":actionData?(!actionData.length?"Нет запусков":actionLabel(actionData[0])):actionRefreshPending?"Загрузка…":"Не запрошено";
+  const last=actionData?.[0],result=last&&(last.status==="completed"?last.conclusion:last.status);
+  ovLine(health,"GitHub Actions",status,actionError?"warning":result==="success"?"good":result==="failure"||result==="timed_out"?"error":"unknown");
+  const consoleRecord=releaseRecords.get("Консоль");
+  const match=consoleRecord?.data?.version===CONSOLE_VERSION&&consoleRecord?.data?.runtimeVersion===CONSOLE_RUNTIME;
+  ovLine(health,"Публикация",!isolatedConsole?environmentNames.Development:consoleRecord?.error?"Манифест недоступен":consoleRecord?.data?(match?"Манифест совпадает":"Версии расходятся"):"Проверяется",isolatedConsole&&match&&!consoleRecord?.error?"good":consoleRecord?.error||consoleRecord?.data&&!match?"warning":"unknown");
+  const checks=snapshot?Object.values(snapshot.locations).map(v=>v.checkedAt).filter(Number.isFinite):[],next=snapshot?Object.values(snapshot.locations).map(v=>v.next).filter(Number.isFinite):[];
+  $("ovWeatherTime").textContent="Последняя проверка источника: "+stamp(checks.length?Math.max(...checks):NaN)+" · следующий опрос: "+stamp(next.length?Math.min(...next):NaN)+" · история Actions: "+stamp(actionRefreshAt);
+  ovLine(versions,"Консоль (эта сборка)",CONSOLE_VERSION);ovLine(versions,"Закреплённый движок",CONSOLE_RUNTIME);
+  for(const name of ["Production","Staging"]){const r=releaseRecords.get(name);ovLine(versions,displayName(name),r?.data?.version?(r.data.version+(r.error?" · кэш":"")):r?.error?"Недоступно":"—",r?.error?"warning":"")}
+  $("ovVersionTime").textContent=releaseAt?"Запрошены: "+stamp(releaseAt):"Не запрошены.";
+  if(isolatedConsole&&consoleRecord?.data&&!match)ovEvent(alerts,"Несовпадение манифеста","Версии сборки и публикации различаются. Проверьте кэш браузера.","warning");
+  if(demoMode)ovEvent(alerts,"Демонстрационный реестр","Состояние реальных погодных точек не оценивается.");
+  else if(!snapshot)ovEvent(alerts,"Погодная диагностика",weatherError?"Погодный снимок недоступен":"Ожидание погодного снимка",weatherError?"warning":"unknown");
+  else ovEvent(alerts,bad?bad+" карточек требуют внимания":"Погодных предупреждений нет","Статусы соответствуют последнему полученному снимку.",bad?"warning":"good");
+  if(weatherError)ovEvent(alerts,"Сбой обновления погоды",snapshot?"Сохранён последний корректный снимок.":"Снимок не получен.","warning");
+  if(unsupported)ovEvent(alerts,"Неподдерживаемые форматы",unsupported+" поверхностей без предпросмотра.","warning");
+  if(telemetry.errors)ovEvent(alerts,"Ошибки предпросмотра",telemetry.errors+" за текущий сеанс.","error");
+  if(actionError)ovEvent(alerts,"История Actions недоступна",actionData?"Показаны последние полученные записи.":"Откройте «Автоматизация» для повторной проверки.","warning");
+  for(const r of (actionData||[]).slice(0,5)){const result=r.status==="completed"?r.conclusion:r.status;ovEvent(alerts,"Сборщик #"+r.run_number+" · "+actionLabel(r),stamp(Date.parse(r.run_started_at||r.created_at)),result==="success"?"good":result==="failure"||result==="timed_out"?"error":"unknown")}
+  if(releasePaths().some(([name])=>releaseRecords.get(name)?.error))ovEvent(alerts,"Не все манифесты доступны","Отображены доступные версии или явно отмеченные последние данные.","warning");
+  if(!actionError&&!actionData)ovEvent(alerts,"История сборщика",actionRefreshPending?"Загрузка…":"Не запрошена");
+  if(actionData&&!actionData.length)ovEvent(alerts,"История сборщика","Нет запусков в полученном ответе.");
+  $("ovRefresh").disabled=!!(weatherRefreshPending||actionRefreshPending||releasePending);
+}
+function stats(){if($("overview").hidden)return;const cities=ovCounts(r=>r.city),formats=ovCounts(format),available=inventory.filter(r=>supported.has(format(r))).length;
+  $("ovRegistry").textContent=registryLabel+" · "+(protectedMode?"Рабочая консоль":isStage?environmentNames.Staging:environmentNames.Development);
+  $("ovContext").textContent="Данные консоли и погодного источника. Физические LED-экраны не контролируются.";
+  const vals=[["Поверхности",inventory.length,"#widgets","В реестре"],["С поддержкой",available,"#widgets","Реализованные форматы"],["Уникальные виджеты",rows.filter(r=>supported.has(format(r))).length,"#widgets","С учётом объединения"],["Города",cities.length,"#widgets","География сети"],["Разрешения",formats.length,"#widgets","В реестре"],["Погодные точки",new Set(inventory.map(r=>r.point).filter(Boolean)).size,"#weather",demoMode?"Синтетические точки":"По реестру"]];
+  const fragment=document.createDocumentFragment();for(const [label,value,href,note] of vals){const a=el("a","ov-kpi");a.href=href;a.append(el("span","",label),el("b","",String(value)),el("span","meta",note));fragment.append(a)}$("stats").replaceChildren(fragment);
+  ovDistribution("ovCities",cities);ovDistribution("ovFormats",formats);ovResources();overviewStatus();
+}
+// Bound request and body parsing together; never replace a valid snapshot with malformed data.
+async function fetchJSON(url,options={}){const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);try{const res=await fetch(url,{...options,signal:c.signal});if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}finally{clearTimeout(timer)}}
+function validSnapshot(j){return j?.schemaVersion===2&&j.locations&&typeof j.locations==='object'&&!Array.isArray(j.locations)&&Object.values(j.locations).every(v=>v&&typeof v.status==='string'&&(v.rows===undefined||(Array.isArray(v.rows)&&v.rows.every(r=>r&&Number.isFinite(r.time)))))}
+let weatherRefreshPending=null;
+function refreshWeather(){if(!weatherRefreshPending)weatherRefreshPending=refreshWeatherOnce().finally(()=>{weatherRefreshPending=null;overviewStatus();paintDiagnostics()});return weatherRefreshPending}
+async function refreshWeatherOnce(){const began=performance.now();try{const j=await fetchJSON('https://raw.githubusercontent.com/geometry8x8/geometry-widgets/weather-data/weather-points.json',{cache:'no-store'});if(!validSnapshot(j))throw Error('schema');snapshot=j;weatherError=false;diagSource("Погодный снимок",began,true)}catch(e){weatherError=true;diagSource("Погодный снимок",began,false)}for(const e of document.querySelectorAll('[data-weather]')){const r=rows[+e.dataset.weather];paint(e.closest('.card'),r)}if(($('problems').checked||dimensions().includes('status'))&&statusSignature!==currentStatusSignature())render();else updateGroupSummaries();dataPages()}function workingParams(r){const p=new URLSearchParams({lat:r.lat,lon:r.lon,tz:"Asia/Bishkek",location:r.city,clock:"segment",quality:"max",brand:"geometriya",region:"kgz"});if(r.city!=="Балыкчы"&&Number.isFinite(r.az))p.set("azimuth",r.az);if($("widgetStyle").value!=="default")p.set("style",$("widgetStyle").value);return p}
+function workingURL(r,env,p=workingParams(r)){if(!["","staging/"].includes(env)||!supported.has(format(r))||!catalog[$("widgetType").value])throw Error("Неподдерживаемая среда или формат");const allowed=new Set(["lat","lon","tz","location","clock","quality","brand","region","azimuth","alt","style"]);if([...p.keys()].some(k=>!allowed.has(k)))throw Error("Тестовые параметры запрещены в рабочей ссылке");return new URL("widgets/"+format(r)+"/"+$("widgetType").value+"/?"+p,environmentBase(env)).href}
+function url(r,env=$("env").value){return workingURL(r,env)}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}function program(r){return demoMode?"DEMO-WGT-"+format(r)+"-"+$("widgetType").value.toUpperCase()+"-"+r.id:(r.city==="Балыкчы"&&r.members?.length>1?"WGT-480x1440-ATMOSPHERE-BLK-RED-PETROLEUM":"WGT-"+format(r)+"-"+$("widgetType").value.toUpperCase()+"-"+r.id)}function copyButton(value,label){const b=el("button","",label);b.onclick=async()=>{try{await navigator.clipboard.writeText(value);b.textContent="Скопировано"}catch{prompt(label,value)}};return b}// The draft never mutates inventory, matrix URLs or remote resources.
+let cfgBase=null,cfgCurrentId=null;
+const cfgIds=["cfgLocation","cfgLat","cfgLon","cfgAlt","cfgAz","cfgTz","cfgClock","cfgQuality"];
+function cfgRow(){return rows.find(r=>r.id===$("cfgSurface").value)}
+function cfgDefaults(r){return {cfgLocation:r.city,cfgLat:String(r.lat),cfgLon:String(r.lon),cfgAlt:"",cfgAz:r.city==="Балыкчы"||!Number.isFinite(r.az)?"":String(r.az),cfgTz:"Asia/Bishkek",cfgClock:"segment",cfgQuality:"max"}}
+function setCfgStatus(message,bad=false){const e=$("cfgStatus");e.textContent=message;e.className=bad?"warn":"meta";}
+function cfgOutput(box,label,value,id,rowsCount=2){const t=el("textarea");t.id=id;t.readOnly=true;t.rows=rowsCount;t.value=value;t.onclick=()=>t.select();const l=el("label","meta",label);l.htmlFor=id;box.append(l,t,copyButton(value,"Копировать "+label.toLowerCase()));return t}
+function configure(){const r=cfgRow();clearEmbed("cfgEmbed");cfgCurrentId=r?.id||null;cfgBase=r?cfgDefaults(r):null;const info=$("cfgRegistry");info.replaceChildren();$("cfgFields").hidden=!r;$("cfgReset").disabled=!r;
+ if(!r){$("cfgResult").replaceChildren();setCfgStatus("Нет поддерживаемых поверхностей по выбранному поиску.",true);return}
+ for(const id of cfgIds)$(id).value=cfgBase[id];$("cfgAz").disabled=r.city==="Балыкчы";
+ const facts=[["ID",r.id],["Формат",format(r)],["Тип",r.type||"—"],["Виджет",catalog[$("widgetType").value].name],["Погодная точка",r.point||"Не назначена"],["Адрес",r.address||"—"]];
+ for(const [label,value] of facts){const item=el("div","cfg-fact");item.append(el("span","meta",label),el("strong","",value));info.append(item)}
+ if(r.members.length>1){const d=el("details","cfg-members");d.append(el("summary","",r.members.length+" поверхностей в общем виджете"));for(const m of r.members)d.append(el("div","meta",m.id+" · "+m.name));info.append(d)}
+ updateCfg();
+}
+function updateCfg(){clearEmbed("cfgEmbed");const r=cfgRow(),box=$("cfgResult");box.replaceChildren();if(!r||!cfgBase)return;
+ for(const id of cfgIds){const field=$(id);if(!field.disabled&&!field.checkValidity()){setCfgStatus("Некорректное поле: "+field.parentElement.textContent.trim(),true);return}}
+ const v=id=>$(id).value.trim();if(!v("cfgLocation")||/[\x00-\x1f]/.test(v("cfgLocation"))){setCfgStatus("Укажите корректное название локации.",true);return}
+ try{new Intl.DateTimeFormat("ru",{timeZone:v("cfgTz")}).format()}catch{setCfgStatus("Некорректный часовой пояс. Например, Asia/Bishkek.",true);return}
+ const p=workingParams(r);for(const [key,id] of [["lat","cfgLat"],["lon","cfgLon"],["tz","cfgTz"],["location","cfgLocation"],["clock","cfgClock"],["quality","cfgQuality"],["alt","cfgAlt"],["azimuth","cfgAz"]]){const field=$(id);if(!field.disabled&&v(id))p.set(key,v(id));else p.delete(key)}
+ const env=$("cfgEnv").value,production=workingURL(r,"",p),staging=workingURL(r,"staging/",p),selected=env?staging:production,changed=cfgIds.some(id=>$(id).value!==cfgBase[id]);
+ setCfgStatus(changed?"Локальный черновик изменён. Проверьте параметры перед копированием.":"Параметры соответствуют исходному реестру.",changed);
+ const name=program(r),selectedName=env?"STG-"+name:name;
+ if(demoMode)box.append(el("p","warn","ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ — не для эфира."));
+ if(r.city==="Балыкчы")box.append(el("p","meta","Общий виджет Балыкчы: азимут исключён из URL, как в действующей программе."));
+ cfgOutput(box,"Имя программы HUIDU ("+(env?environmentNames.Staging:environmentNames.Production)+")",selectedName,"cfgProgram");
+ cfgOutput(box,"Ссылка ("+(env?environmentNames.Staging:environmentNames.Production)+")",selected,"cfgURL",3);
+ const actions=el("div","cfg-actions"),a=el("a","btn",sameEnvironment(selected)?"Открыть предпросмотр":"Открыть в отдельной вкладке");a.id="cfgOpen";a.href=selected;a.target="_blank";a.rel="noopener";a.onclick=e=>{if(!sameEnvironment(selected))return;e.preventDefault();embed("cfgEmbed",selected)};actions.append(a);box.append(actions);
+ const other=el("details","cfg-other"),otherName=env?environmentNames.Production:environmentNames.Staging;other.append(el("summary","",otherName+" — альтернативная ссылка"));cfgOutput(other,"Имя программы "+otherName,env?name:"STG-"+name,"cfgOtherProgram");cfgOutput(other,"Ссылка "+otherName,env?production:staging,"cfgOtherURL",3);box.append(other);
+ const huidu=el("details","cfg-other");huidu.append(el("summary","","Параметры программы HUIDU"),el("p","meta","Размер "+format(r)+" · X=0 / Y=0 · HTTPS, настольный режим, без масштабирования и компенсации."),el("p","meta","Показ (Hold) 10 сек. · Обновление (Refresh) 120 сек. Настраиваются в HUIDU Cloud, не передаются в URL."));box.append(huidu);
+}
+function fillCfgSurface(keep){const q=$("cfgSearch").value.trim().toLowerCase(),select=$("cfgSurface"),previous=keep||select.value;select.replaceChildren();const groups=new Map();for(const r of rows.filter(r=>supported.has(format(r))).sort((a,b)=>(a.city+" "+a.name).localeCompare(b.city+" "+b.name,"ru"))){if(q&&!r.members.some(m=>[m.city,m.name,m.address,m.id].join(" ").toLowerCase().includes(q)))continue;if(!groups.has(r.city)){const g=el("optgroup");g.label=r.city;groups.set(r.city,g);select.append(g)}groups.get(r.city).append(new Option(r.name+" · "+format(r)+" · "+r.id,r.id))}if([...select.options].some(o=>o.value===previous))select.value=previous;select.disabled=!select.options.length;if(keep||cfgCurrentId!==select.value||!cfgBase)configure();else updateCfg()}
+function initConfigurator(){$("cfgSearch").oninput=()=>fillCfgSurface();$("cfgSurface").onchange=configure;$("cfgEnv").onchange=updateCfg;$("cfgReset").onclick=configure;for(const id of cfgIds)$(id).addEventListener("input",updateCfg);fillCfgSurface()}
+// Matrix grouping changes organization, never the set of filtered unique previews.
+const groupOptions=[["none","Без группировки"],["city","Город"],["resolution","Разрешение"],["surface","Тип поверхности"],["widget","Тип виджета"],["status","Состояние данных"],["point","Погодная точка"]];
+const groupChoices=new Set(groupOptions.map(x=>x[0]));
+const groupingKey="dce-console-grouping-v1:"+consoleBase.pathname;
+const collapsedKey=groupingKey+":"+ (protectedMode?"protected":demoMode?"demo":"local");
+let primaryGroup="none",secondaryGroup="none",closedGroups=new Set(),matrixGroups=[],statusSignature="",matrixCards=new Map(),matrixSignature="";
+try{const p=JSON.parse(localStorage.getItem(groupingKey)||"{}");if(groupChoices.has(p.primary))primaryGroup=p.primary;if(groupChoices.has(p.secondary)&&p.secondary!==primaryGroup)secondaryGroup=p.secondary;}catch{}
+try{const keys=JSON.parse((demoMode?localStorage:sessionStorage).getItem(collapsedKey)||"[]");if(Array.isArray(keys))closedGroups=new Set(keys.filter(x=>typeof x==="string").slice(-4000));}catch{}
+function saveGroups(){try{localStorage.setItem(groupingKey,JSON.stringify({primary:primaryGroup,secondary:secondaryGroup}));(demoMode?localStorage:sessionStorage).setItem(collapsedKey,JSON.stringify([...closedGroups].slice(-4000)));}catch{}}
+function syncGrouping(){for(const [id,other,selected] of [["groupPrimary",secondaryGroup,primaryGroup],["groupSecondary",primaryGroup,secondaryGroup]]){const input=$(id);input.replaceChildren();for(const [value,label] of groupOptions)input.add(new Option(label,value));input.value=selected;}}
+function dimensions(){return [primaryGroup,secondaryGroup].filter(x=>x!=="none")}
+function groupValue(r,key){switch(key){case "city":return r.city;case "resolution":return format(r);case "surface":{const types=[...new Set(r.members.map(m=>m.type||"Не указан"))];return types.length===1?types[0]:"Смешанные типы";}case "widget":return catalog[$("widgetType").value].name;case "status":return ({critical:"Ошибка",attention:"Предупреждение",pending:"Нет данных / ожидание",healthy:"Норма"})[state(r)[0]];case "point":return r.point||"Не назначена";default:return "";}}
+function matrixPlural(n,forms){return n+" "+forms[n%100>=11&&n%100<=14?2:n%10===1?0:n%10>=2&&n%10<=4?1:2]}
+function groupSummary(entry){const count=entry.rows.reduce((n,r)=>n+r.members.length,0),bad=entry.rows.filter(problem).length;entry.counts.textContent=matrixPlural(count,["поверхность","поверхности","поверхностей"])+(count===entry.rows.length?"":" · "+matrixPlural(entry.rows.length,["карточка","карточки","карточек"]));entry.problems.textContent=bad?matrixPlural(bad,["проблемная","проблемные","проблемных"]):"";entry.problems.hidden=!bad;entry.problems.classList.toggle("group-problems",bad>0);}
+function updateGroupSummaries(){for(const entry of matrixGroups)groupSummary(entry)}
+function syncGroupButtons(){const groups=matrixGroups.map(e=>e.node);$("expandGroups").disabled=!groups.some(g=>!g.open);$("collapseGroups").disabled=!groups.some(g=>g.open);}
+function setGroupOpen(entry,open){entry.node.open=open;if(open)closedGroups.delete(entry.key);else closedGroups.add(entry.key)}
+function allGroups(open){for(const entry of matrixGroups)setGroupOpen(entry,open);saveGroups();syncGroupButtons();}
+function matrixPartitions(list,key){const bins=new Map();for(const r of list){const value=groupValue(r,key);if(!bins.has(value))bins.set(value,[]);bins.get(value).push(r)}return [...bins].sort(([a],[b])=>key==="status"?["Ошибка","Предупреждение","Нет данных / ожидание","Норма"].indexOf(a)-["Ошибка","Предупреждение","Нет данных / ожидание","Норма"].indexOf(b):a.localeCompare(b,"ru",{numeric:true}));}
+function buildMatrix(parent,list,dims,depth,path){if(depth===dims.length){const grid=el("div","grid");parent.append(grid);for(const r of list)renderCard(grid,r);return}const key=dims[depth];for(const [value,items] of matrixPartitions(list,key)){const next=[...path,[key,value]],group=el("details","matrix-group"),summary=el("summary"),counts=el("span","group-counts"),problems=el("span");summary.append(el("span","group-name",value),counts,problems);const entry={node:group,key:JSON.stringify([primaryGroup,secondaryGroup,next]),rows:items,counts,problems};group.dataset.level=String(depth+1);group.open=!closedGroups.has(entry.key);group.append(summary);parent.append(group);matrixGroups.push(entry);groupSummary(entry);buildMatrix(group,items,dims,depth+1,next)}}
+// One delegated listener, no per-group closures retained by queued toggle events.
+$("main").addEventListener("toggle",event=>{const group=event.target;if(!group.isConnected||!group.classList.contains("matrix-group"))return;const entry=matrixGroups.find(e=>e.node===group);if(!entry||group.open===!closedGroups.has(entry.key))return;if(group.open)closedGroups.delete(entry.key);else closedGroups.add(entry.key);saveGroups();syncGroupButtons()},true);
+function currentStatusSignature(){return rows.map(r=>state(r)[0]).join("|")}
+syncGrouping();$("groupPrimary").onchange=()=>{const previous=primaryGroup;primaryGroup=$("groupPrimary").value;if(primaryGroup!=="none"&&primaryGroup===secondaryGroup)secondaryGroup=previous;syncGrouping();saveGroups();render()};$("groupSecondary").onchange=()=>{const previous=secondaryGroup;secondaryGroup=$("groupSecondary").value;if(secondaryGroup!=="none"&&secondaryGroup===primaryGroup)primaryGroup=previous;syncGrouping();saveGroups();render()};$("expandGroups").onclick=()=>allGroups(true);$("collapseGroups").onclick=()=>allGroups(false);
+// Matrix metadata is prepared once per registry, kept in memory only.
+const matrixIndex=new Map(rows.map((r,i)=>[r.id,{i,search:r.members.flatMap(m=>[m.id,m.name,m.address,m.city,m.type]).join(" ").toLocaleLowerCase("ru"),types:new Set(r.members.map(m=>m.type||"Не указан"))}]));
+for(const type of [...new Set(inventory.map(r=>r.type||"Не указан"))].sort((a,b)=>a.localeCompare(b,"ru"))) $("surfaceFilter").add(new Option(type,type));
+const matrixFailed=new Set(),matrixByHost=new WeakMap();
+let matrixCountFrame=0,matrixSelection="",matrixFilterDirty=false,matrixHeaderObserver=null,matrixHeaderHeight=0;
+const matrixLabels={idle:"Вне окна",loading:"Загрузка",active:"Запущен",error:"Ошибка монтажа",unsupported:"Не поддерживается",paused:"Отключён",external:"Другая среда"};
+function matrixCounters(){
+  matrixCountFrame=0;if(pageHash()!=="#widgets")return;
+  $("matrixErrors").textContent=String(matrixFailed.size);$("matrixErrors").parentElement.dataset.hasErrors=String(matrixFailed.size>0);
+  if(matrixFilterDirty){matrixFilterDirty=false;if($("previewFilter").value==="error")render()}
+}
+function queueMatrixCounters(){if(!matrixCountFrame&&pageHash()==="#widgets")matrixCountFrame=requestAnimationFrame(matrixCounters)}
+function previewState(entry,status){
+  if(!entry)return;
+  entry.card.dataset.preview=status;entry.status.textContent=matrixLabels[status];queueMatrixCounters();
+}
+async function matrixMount(host,config,signal){
+  const entry=matrixByHost.get(host),token={};if(entry)entry.token=token;previewState(entry,"loading");
+  const current=()=>entry&&entry.token===token;
+  try{
+    const instance=await measuredMount(host,config,signal);
+    if(!instance||signal.aborted){if(current())previewState(entry,matrixFailed.has(entry.r.id)?"error":"idle");return instance}
+    if(current()){
+      if(matrixFailed.delete(entry.r.id))matrixFilterDirty=true;
+      previewState(entry,"active");
+    }
+    return {inspect:instance.inspect,dispose(){instance.dispose();if(current())previewState(entry,matrixFailed.has(entry.r.id)?"error":"idle")}};
+  }catch(error){
+    if(current()){
+      if(!signal.aborted){if(!matrixFailed.has(entry.r.id))matrixFilterDirty=true;matrixFailed.add(entry.r.id);previewState(entry,"error")}
+      else previewState(entry,matrixFailed.has(entry.r.id)?"error":"idle");
+    }
+    throw error;
+  }finally{queueMatrixCounters()}
+}
+function matrixPreviewManager(){
+  matrixHeaderHeight=Math.ceil(document.querySelector(".workspace>header").getBoundingClientRect().height);
+  return DCEVisibility.create(matrixMount,{rootMargin:"-"+matrixHeaderHeight+"px 0px 0px 0px",onError:(host)=>{(host.shadowRoot||host).replaceChildren(el("div","warn","Ошибка предпросмотра. Повторите загрузку."));queueMatrixCounters()}});
+}
+function setMatrixSize(){
+  const value=$("size").value;
+  $("main").style.setProperty("--size",value+"px");$("sizeValue").textContent=value+" px";
+}
+function resetMatrix(){
+  matrixHeaderObserver?.disconnect();matrixHeaderObserver=null;matrixManager?.dispose();matrixManager=null;matrixCards.clear();matrixGroups=[];matrixSignature="";matrixSelection="";matrixFailed.clear();matrixFilterDirty=false;
+  $("main").replaceChildren();if(matrixCountFrame)cancelAnimationFrame(matrixCountFrame);matrixCountFrame=0;
+}
+function render(){
+  if(pageHash()!=="#widgets"){resetMatrix();return}
+  const signature=[$("env").value,$("widgetType").value,$("widgetStyle").value,$("compact").checked].join("|");
+  if(signature!==matrixSignature){resetMatrix();matrixSignature=signature}
+  setMatrixSize();
+  $("matrixEnvLabel").textContent=$("env").selectedOptions[0]?.textContent||"";
+  const q=$("q").value.trim().toLocaleLowerCase("ru"),city=$("city").value,fmt=$("fmt").value,type=$("surfaceFilter").value,filter=$("previewFilter").value,problems=$("problems").checked;
+  const filtered=rows.filter(r=>(!city||r.city===city)&&(!fmt||format(r)===fmt)&&(!type||matrixIndex.get(r.id).types.has(type))&&(!problems||problem(r))&&(!q||matrixIndex.get(r.id).search.includes(q))&&(filter!=="error"||matrixFailed.has(r.id))&&(filter!=="unsupported"||!supported.has(format(r))));
+  const surfaces=filtered.reduce((n,r)=>n+r.members.length,0);
+  $("matrixTotal").textContent=String(inventory.length);$("summary").textContent=String(surfaces);
+  $("matrixSelectionDetail").textContent=matrixPlural(filtered.length,["карточка","карточки","карточек"]);
+  const activeFilters=[q,city,fmt,type,filter,problems].filter(Boolean).length;
+  $("filterCount").textContent=activeFilters?"("+activeFilters+")":"";$("clearFilters").hidden=!activeFilters;
+  const next=JSON.stringify([dimensions(),filtered.map(r=>[r.id,...dimensions().map(k=>groupValue(r,k))])]);
+  statusSignature=currentStatusSignature();
+  if(next===matrixSelection){updateGroupSummaries();queueMatrixCounters();return}
+  matrixSelection=next;matrixGroups=[];
+  if(!matrixManager){
+    matrixManager=matrixPreviewManager();
+    // Header can wrap after a responsive resize. Rebuild only the observer when its clipping offset changes.
+    matrixHeaderObserver=new ResizeObserver(()=>{
+      const height=Math.ceil(document.querySelector(".workspace>header").getBoundingClientRect().height);
+      if(!matrixManager||height===matrixHeaderHeight||pageHash()!=="#widgets")return;
+      matrixManager.dispose();matrixManager=matrixPreviewManager();
+      if(!$("compact").checked)for(const entry of matrixCards.values())if(supported.has(format(entry.r))&&sameEnvironment(url(entry.r)))matrixManager.add(entry.view,nativeConfig(url(entry.r)));
+      queueMatrixCounters();
+    });matrixHeaderObserver.observe(document.querySelector(".workspace>header"));
+  }
+  const wanted=new Set(filtered.map(r=>r.id));
+  for(const [id,entry] of matrixCards)if(!wanted.has(id)){matrixManager.remove(entry.view);matrixCards.delete(id)}
+  const fragment=document.createDocumentFragment();if(filtered.length)buildMatrix(fragment,filtered,dimensions(),0,[]);else fragment.append(el("p","meta","Нет виджетов по выбранным фильтрам"));
+  $("main").replaceChildren(fragment);syncGroupButtons();queueMatrixCounters();
+}
+function renderCard(grid,r){
+  const existing=matrixCards.get(r.id);if(existing){grid.append(existing.card);return}
+  const card=el("article","card"),v=el("div","view"),status=el("span","preview-status"),entry={card,view:v,status,r};
+  matrixCards.set(r.id,entry);matrixByHost.set(v,entry);
+  v.style.setProperty("--ratio",r.w+"/"+r.h);
+  const name=el("div","name",r.name),ident=el("div","preview-ident"),id=el("span","",r.id);
+  name.title=r.city+" · "+r.name+" · "+r.address;id.title=r.id;ident.append(id,el("span","",format(r)));
+  const info=el("div","weatherline"),dataState=el("div","state");
+  // Kept for grouping by source data, not presented as physical-device health.
+  info.dataset.weather=matrixIndex.get(r.id).i;info.hidden=dataState.hidden=true;
+  const footer=el("div","preview-footer");footer.append(status);
+  card.append(name,ident,v,footer,info,dataState);paint(card,r);grid.append(card);
+  if(!supported.has(format(r))){v.append(el("div","missing","Виджет для "+format(r)+" ещё не реализован"));previewState(entry,"unsupported");return}
+  const u=url(r),a=el("a","btn","Открыть ↗");a.href=u;a.target="_blank";a.rel="noopener";a.dataset.matrixOpen=r.id;footer.append(a);
+  const links=el("details","linkbox");links.dataset.matrixLinks=r.id;links.append(el("summary","",r.members.length>1?"Ссылки · "+r.members.length+" поверхности":"Ссылки HUIDU"));card.append(links);
+  if($("compact").checked||!sameEnvironment(u)){v.append(el("span","meta",sameEnvironment(u)?"Предпросмотр отключён":"Другая среда — открыть отдельно"));previewState(entry,sameEnvironment(u)?"paused":"external")}
+  else{previewState(entry,matrixFailed.has(r.id)?"error":"idle");matrixManager.add(v,nativeConfig(u))}
+}
+// Build working links on demand; close releases contents and listeners.
+$("main").addEventListener("toggle",event=>{
+  const details=event.target,id=details.dataset?.matrixLinks;if(!id||!details.isConnected)return;
+  if(!details.open){while(details.children.length>1)details.lastElementChild.remove();return}
+  if(details.children.length>1)return;
+  const r=matrixCards.get(id)?.r;if(!r)return;
+  details.append(el("div","meta",r.city+" · "+r.address),el("div","meta",r.type+" · Азимут "+(r.az===null?"—":r.az+"°")));
+  if(r.members.length>1)for(const m of r.members)details.append(el("div","meta",m.id+" · "+(m.az===null?"—":m.az+"°")));
+  const pn=el("textarea");pn.readOnly=true;pn.rows=2;pn.value=program(r);details.append(el("div","meta","Имя программы HUIDU"),pn,copyButton(pn.value,"Копировать имя программы"));
+  for(const [label,value] of [[environmentNames.Production,url(r,"")],[environmentNames.Staging,url(r,"staging/")]]){const t=el("textarea");t.readOnly=true;t.rows=3;t.value=value;t.onclick=()=>t.select();details.append(el("div","meta",label),t,copyButton(value,"Копировать "+label))}
+},true);
+$("main").addEventListener("click",e=>{
+  const a=e.target.closest("a[data-matrix-open]");if(!a||!sameEnvironment(a.href))return;
+  const r=matrixCards.get(a.dataset.matrixOpen)?.r;if(!r)return;
+  e.preventDefault();$("cfgSearch").value="";fillCfgSurface(r.id);$("cfgEnv").value=$("env").value;location.hash="configurator";updateCfg();embed("cfgEmbed",a.href);
+});
+let searchFrame=0;
+$("q").addEventListener("input",()=>{if(!searchFrame)searchFrame=requestAnimationFrame(()=>{searchFrame=0;render()})});
+for(const id of ["city","env","fmt","problems","compact","surfaceFilter","previewFilter"])$(id).addEventListener("input",render);
+$("matrixSettings").onclick=()=>{const open=$("matrixAdvanced").hidden;$("matrixAdvanced").hidden=!open;$("matrixSettings").setAttribute("aria-expanded",String(open));};
+$("matrixAdvanced").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();$("matrixAdvanced").hidden=true;$("matrixSettings").setAttribute("aria-expanded","false");$("matrixSettings").focus()}});
+$("clearFilters").onclick=()=>{for(const id of ["q","city","fmt","surfaceFilter","previewFilter"])$(id).value="";$("problems").checked=false;render()};
+$("size").oninput=setMatrixSize;
+$("reload").onclick=()=>{resetMatrix();render();refreshWeather()};
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+let actionData=null,actionError=false;
+function actionLabel(r){const labels={success:"Успешно",failure:"Ошибка",cancelled:"Отменён",queued:"В очереди",in_progress:"Выполняется",completed:"Завершён",timed_out:"Тайм-аут"};return labels[r.status==="completed"?r.conclusion:r.status]||"Неизвестный статус"}
+async function refreshActions(){const began=performance.now();const box=$('runs'),status=$('actionstate');try{const data=await fetchJSON('https://api.github.com/repos/geometry8x8/geometry-widgets/actions/workflows/weather-snapshot.yml/runs?per_page=5',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!Array.isArray(data.workflow_runs)||!data.workflow_runs.every(r=>r&&typeof r.status==="string"&&Number.isInteger(r.run_number)))throw Error('Некорректный ответ');actionData=data.workflow_runs.slice(0,5).map(({run_number,status,conclusion,html_url,run_started_at,created_at,updated_at,event})=>({run_number,status,conclusion,html_url,run_started_at,created_at,updated_at,event}));actionError=false;diagSource("GitHub Actions",began,true);box.replaceChildren();box.className='runlist';const head=el('div','runrow runheader');for(const label of ['Запуск','Результат','Дата и время (Бишкек)','Причина запуска','Длительность'])head.append(el('span','',label));box.append(head);for(const r of actionData){const row=el('div','runrow'),a=el('a','','#'+r.run_number);a.href=r.html_url;a.target='_blank';a.rel='noopener';const result=r.status==='completed'?r.conclusion:r.status;const labels={success:'Успешно',failure:'Ошибка',cancelled:'Отменён',queued:'В очереди',in_progress:'Выполняется',completed:'Завершён',timed_out:'Тайм-аут'};const t=el('span',result==='success'?'ok':result==='failure'||result==='timed_out'?'bad':'warn',labels[result]||"Неизвестный статус");const start=Date.parse(r.run_started_at||r.created_at),end=r.status==='completed'?Date.parse(r.updated_at):Date.now(),seconds=Math.max(0,Math.round((end-start)/1000));row.append(a,t,el('span','meta',stamp(start)),el('span','meta',({push:'Изменение кода',schedule:'По расписанию',workflow_dispatch:'Вручную',repository_dispatch:'Внешняя команда'})[r.event]||'Другой способ запуска'),el('span','duration meta',Number.isFinite(seconds)?Math.floor(seconds/60)+' мин '+seconds%60+' сек':'—'));box.append(row)}status.textContent=data.workflow_runs.length?'Последний запуск: '+(({success:'успешно',failure:'ошибка',cancelled:'отменён',queued:'в очереди',in_progress:'выполняется',timed_out:'тайм-аут'})[data.workflow_runs[0].conclusion||data.workflow_runs[0].status]||'неизвестный статус'):'Нет запусков'}catch(e){actionError=true;diagSource("GitHub Actions",began,false);status.textContent='История недоступна: '+e.message;box.replaceChildren(el('div','meta','Откройте GitHub для просмотра истории. Авторизация выполняется только на GitHub.'))}}const theme=$('theme');function applyTheme(value){value=value==='light'?'light':'dark';document.documentElement.dataset.theme=value;const label=value==='dark'?'Включить светлую тему':'Включить тёмную тему';theme.title=label;theme.setAttribute('aria-label',label)}let savedTheme='dark';try{savedTheme=localStorage.getItem('dce-dashboard-theme')||'dark'}catch{}applyTheme(savedTheme);theme.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(next);try{localStorage.setItem('dce-dashboard-theme',next)}catch{}};let actionRefreshPending=null,actionRefreshAt=0;
+function updateActions(force=false){if(document.hidden||($("automationPage").hidden&&$("overview").hidden&&$("diagnosticPage").hidden))return;if(actionRefreshPending)return actionRefreshPending;if(!force&&Date.now()-actionRefreshAt<300000)return;actionRefreshAt=Date.now();actionRefreshPending=refreshActions().finally(()=>{actionRefreshPending=null;overviewStatus();paintDiagnostics()});overviewStatus();return actionRefreshPending}
+$('actionrefresh').onclick=()=>updateActions(true);labs();initConfigurator();const pages=[["overview","Обзор","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],["widgets","Виджеты","M3 3h5v18H3z M10 3h5v18h-5z M17 3h4v18h-4z"],["weather","Погода","M6 16h12a4 4 0 0 0 0-8 6 6 0 0 0-11-1A5 5 0 0 0 6 16"],["diagnostics","Диагностика","M2 12h5l3-8 4 16 3-8h5"],["configurator","Конфигуратор","M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6"],["laboratory","Лаборатория","M9 3h6 M10 3v7L4 20h16l-6-10V3 M7 15h10"],["automation","Автоматизация","M3 3h6v6H3z M15 15h6v6h-6z M6 9v9h9"],["releases","Версии","M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5"]];const sections={overview:["overview"],widgets:["widgetTools","main"],weather:["weatherPage"],diagnostics:["diagnosticPage"],configurator:["configPage"],laboratory:["labPage"],automation:["automationPage"],releases:["releasePage"]};for(const [i,p] of pages.entries()){if([0,4,6].includes(i))$("menu").append(el("small","",({0:"МОНИТОРИНГ",4:"ИНСТРУМЕНТЫ",6:"СИСТЕМА"})[i]));const a=el("a");a.href="#"+p[0];a.title=p[1];const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");const path=document.createElementNS(svg.namespaceURI,"path");path.setAttribute("d",p[2]);svg.append(path);a.append(svg,el("span","",p[1]));$("menu").append(a)}function dataTable(parent,labels){const table=el("table","data-table");const cols=el("colgroup");for(const label of labels)cols.append(el("col"));const head=el("thead"),tr=el("tr");for(const label of labels){const th=el("th","",label);th.scope="col";tr.append(th)}head.append(tr);const body=el("tbody");table.append(cols,head,body);parent.append(table);return body}
+function tableRow(body,cells){const tr=el("tr");for(const [value,cls] of cells)tr.append(el("td",cls||"",value));body.append(tr)}
+function dataPages(){$("weatherPage").replaceChildren();if(!$("weatherPage").hidden){if(weatherError)$("weatherPage").append(el("p","warn","Погодный снимок не обновился"+(snapshot?" — показаны последние полученные данные.":".")));const weatherBody=dataTable($("weatherPage"),["Локация / поверхность","Погодная точка","Погодные данные / актуальность","Статус источника"]);const seen=new Set();for(const r of inventory){if(!r.point||seen.has(r.point))continue;seen.add(r.point);const v=snapshot?record(r):null;tableRow(weatherBody,[[r.city+" · "+r.name],[r.point,"meta"],[snapshot?weatherText(r):"Нет погодных данных"],[v?weatherStatus(v.status):"Нет данных","meta"]])}}if(!$("overview").hidden)stats();paintDiagnostics()}
+// One cache and one in-flight read per manifest set, shared by Overview and Releases.
+const releaseRecords=new Map();let releasePending=null,releaseAt=0;
+function releasePaths(){const paths=[["Production","release/approval.json"],["Staging","staging/release.json"]];if(isolatedConsole)paths.unshift(["Консоль",new URL("release.json",runtimeBase).href]);return paths}
+function paintReleases(){if($("releasePage").hidden)return;const box=$("releaseInfo");box.replaceChildren();for(const [name] of releasePaths()){const r=releaseRecords.get(name),card=el("div","release-record"),j=r?.data;let detail=j?j.version+(name==="Консоль"?" · движок "+j.runtimeVersion:"")+(name==="Production"&&j.approvedAt?" · "+j.approvedAt:"")+(r.error?" · последние данные":""):r?.error?"Информация о выпуске недоступна":"Загрузка…";card.append(el("strong","",displayName(name)),el("div","",detail));if(j)card.append(el("div","meta",name==="Production"?"Утверждённый выпуск":name==="Консоль"?"Независимый выпуск · версии эфира ниже":"Тестовый выпуск · не для эфира"));box.append(card)}}
+function releases(force=false){paintReleases();if(document.hidden)return;if(releasePending)return releasePending;if(!force&&Date.now()-releaseAt<300000)return;
+  releaseAt=Date.now();releasePending=Promise.all(releasePaths().map(async ([name,path])=>{const previous=releaseRecords.get(name)?.data,began=performance.now();try{const j=await fetchJSON(new URL(path,siteBase),{cache:"no-store"});if(typeof j.version!=="string"||(name==="Консоль"&&typeof j.runtimeVersion!=="string"))throw Error("version");releaseRecords.set(name,{data:{version:j.version,runtimeVersion:j.runtimeVersion,approvedAt:j.approvedAt},error:false});diagSource("Манифест "+name,began,true)}catch{releaseRecords.set(name,{data:previous,error:true});diagSource("Манифест "+name,began,false)}})).finally(()=>{releasePending=null;paintReleases();overviewStatus();paintDiagnostics()});overviewStatus();return releasePending;
+}
+$("ovRefresh").onclick=()=>{refreshWeather();updateActions(true);releases(true);overviewStatus()};
+// Diagnostics owns only bounded observations of existing source reads and session events.
+const diagReads=new Map(),diagJournal=[];let diagActive=null,diagLastCheck=null;
+function diagEvent(level,source,message){
+  diagJournal.push({at:Date.now(),level,source,message});
+  if(diagJournal.length>60)diagJournal.shift();
+}
+function diagSource(source,began,ok){
+  const prior=diagReads.get(source),at=Date.now(),ms=Math.round(performance.now()-began);
+  diagReads.set(source,{at,ms,ok});
+  if(!prior||prior.ok!==ok)diagEvent(ok?"INFO":"WARN",source,ok?"Ответ проверен":"Ответ недоступен или не прошёл проверку");
+}
+function diagModel(){
+  const t=Object.fromEntries(telemetrySummary()),unsupported=inventory.filter(r=>!supported.has(format(r))).length;
+  const points=new Map();for(const r of inventory)if(r.point&&supported.has(format(r))&&!points.has(r.point))points.set(r.point,r);
+  const checkable=!demoMode&&!!snapshot,weather={points:points.size,healthy:null,warning:null,critical:null,missing:null,checkedAt:null};
+  if(checkable){
+    weather.healthy=weather.warning=weather.critical=weather.missing=0;
+    for(const r of points.values()){const v=record(r),[status]=state(r);if(!v)weather.missing++;if(status==="healthy")weather.healthy++;else if(status==="attention")weather.warning++;else if(status==="critical")weather.critical++;if(Number.isFinite(v?.checkedAt))weather.checkedAt=Math.max(weather.checkedAt||0,v.checkedAt)}
+  }
+  const components=[],add=(name,status,detail,source)=>components.push({name,status,detail,ms:source?diagReads.get(source)?.ms??null:null,at:source?diagReads.get(source)?.at??null:null});
+  add("Реестр",registryIssue?"warning":"good",registryIssue?"Последний импорт отклонён":"Активный реестр валиден");
+  add("Совместимость форматов",unsupported?"warning":"good",inventory.length-unsupported+" из "+inventory.length);
+  add("Погодный снимок",weatherError?(snapshot?"warning":"error"):snapshot?"good":"unknown",weatherError?(snapshot?"Последние данные":"Недоступен"):snapshot?"Ответ проверен":"Нет данных","Погодный снимок");
+  add("Погодные точки",!checkable?"unknown":weather.critical?"error":weather.warning||!points.size?"warning":"good",!checkable?"Нет данных":weather.critical+" ошибок · "+weather.warning+" предупреждений");
+  const last=actionData?.[0],result=last&&(last.status==="completed"?last.conclusion:last.status);
+  add("GitHub Actions",actionError?"warning":result==="success"?"good":["failure","timed_out"].includes(result)?"error":"unknown",actionError?(actionData?"Последние данные":"Недоступно"):last?actionLabel(last):"Нет данных","GitHub Actions");
+  for(const [name] of releasePaths()){
+    const r=releaseRecords.get(name),match=name!=="Консоль"||r?.data?.version===CONSOLE_VERSION&&r?.data?.runtimeVersion===CONSOLE_RUNTIME;
+    add("Манифест "+name,r?.error?"warning":r?.data?(match?"good":"error"):"unknown",r?.error?(r.data?"Последние данные":"Недоступен"):r?.data?(match?"Ответ проверен":"Версии расходятся"):"Нет данных","Манифест "+name);
+  }
+  add("Движок / запуск",telemetry.errors?"error":telemetry.completed?"good":"unknown",telemetry.errors?telemetry.errors+" ошибок за сеанс":telemetry.completed?telemetry.completed+" успешных монтажей":"Нет данных");
+  add("Жизненный цикл",t["Активные предпросмотры"]||t["Выполняются запросы монтажа"]||t["Ожидают монтажа"]||t["Подписки времени"]?"warning":"good","Подписки времени: "+t["Подписки времени"]);
+  add("Физические LED / HUIDU","unknown","Нет данных");
+  const heap=performance.memory?.usedJSHeapSize,nav=performance.getEntriesByType?.("navigation")?.[0];
+  // No raw registry, coordinates, point keys, URLs, remote error text or private IDs in the report.
+  const events=[...diagJournal,...(actionData||[]).map(r=>({at:Date.parse(r.run_started_at||r.created_at),level:["failure","timed_out"].includes(r.conclusion)?"ERROR":r.conclusion==="success"?"INFO":"WARN",source:"Сборщик",message:"#"+r.run_number+" · "+(["success","failure","cancelled","queued","in_progress","timed_out","completed"].includes(r.conclusion||r.status)?actionLabel(r):"Неизвестный статус")}))].filter(e=>Number.isFinite(e.at)).sort((a,b)=>b.at-a.at).slice(0,65);
+  return {schemaVersion:1,consoleVersion:CONSOLE_VERSION,runtimeVersion:CONSOLE_RUNTIME,scope:"current-tab",registry:{mode:protectedMode?"protected":demoMode?"demo":"local",surfaces:inventory.length,configs:rows.length,unsupported,missingPoint:inventory.filter(r=>!r.point).length,valid:true,lastImportRejected:registryIssue},components,weather:{...weather,cached:weatherError&&!!snapshot,available:!!snapshot},telemetry:t,performance:{heapBytes:Number.isFinite(heap)?heap:null,navigationMs:nav?.loadEventEnd>0?Math.round(nav.loadEventEnd-nav.startTime):null,mountSamples:telemetry.samples.length,mountMinMs:telemetry.samples.length?Math.min(...telemetry.samples):null,mountMaxMs:telemetry.samples.length?Math.max(...telemetry.samples):null,cpu:null,gpu:null,disk:null},events,lastCheck:diagLastCheck};
+}
+function diagPanel(id,title,body,wide=false){return '<article class="dg-panel'+(wide?' dg-wide':'')+'"'+(id?' id="'+id+'"':'')+'><h3>'+title+'</h3>'+body+'</article>'}
+function initDiagnostics(){
+  const p=$("diagnosticPage");if($("dgRun"))return;
+  // All markup is static; dynamic observations use textContent.
+  p.innerHTML='<div class="ov-context"><div><strong>Инженерная диагностика · текущая вкладка</strong><span class="meta" id="dgContext"></span></div><div class="dg-controls"><button id="dgRun" type="button">Запустить проверки</button><button id="dgExport" type="button">Экспорт JSON</button></div></div><div class="dg-kpis" id="dgSummary"></div><div class="dg-grid">'+
+    diagPanel("","Состояние компонентов",'<div id="dgComponents" class="dg-table"></div><span class="meta">Задержка — запрос и проверка ответа, не RTT. «Нет данных» — показатель не измерен.</span>',true)+
+    diagPanel("consoleTelemetry","Движок · предпросмотры",'<div class="telemetry-grid"></div><span class="meta">Счётчики сеанса. Монтаж не равен полной отрисовке.</span>')+
+    diagPanel("","Производительность",'<div id="dgPerf"></div><div id="dgHistogram"></div><span class="meta">Распределение последних 120 успешных монтажей. CPU/GPU/диск не измеряются.</span>')+
+    diagPanel("","Целостность данных",'<div id="dgIntegrity"></div><a href="#widgets">Реестр виджетов →</a>')+
+    diagPanel("","Погодная диагностика",'<div id="dgWeather"></div><a href="#weather">Подробности по точкам →</a>')+
+    diagPanel("","Журнал событий",'<div class="dg-controls"><label>Уровень <select id="dgLevel"><option value="">Все</option><option value="ERROR">Ошибка</option><option value="WARN">Предупреждение</option><option value="INFO">Информация</option></select></label><label>Источник <select id="dgSource"><option value="">Все</option><option value="Runtime">Движок</option><option>Реестр</option><option>Погодный снимок</option><option>GitHub Actions</option><option>Манифест Консоль</option><option value="Манифест Production">Манифест · Рабочая среда</option><option value="Манифест Staging">Манифест · Тестовая среда</option><option>Сборщик</option><option>Проверки</option></select></label></div><div class="dg-log"><div class="dg-table" id="dgEvents"></div></div><span class="meta">До 60 локальных событий + 5 запусков сборщика. Не журнал сервера.</span>',true)+'</div>';
+  $("dgRun").onclick=runDiagnostics;$("dgExport").onclick=exportDiagnostics;$("dgLevel").onchange=$("dgSource").onchange=paintDiagnostics;
+}
+function diagRows(id,entries){const box=$(id);box.replaceChildren();for(const [label,value,tone] of entries)ovLine(box,label,value===null||value===undefined||value==="—"?"Нет данных":value,tone)}
+function diagTable(id,head,items){const b=$(id);b.replaceChildren();const row=(cells,cls)=>{const d=el("div",cls);for(const [value,tone] of cells)d.append(el("span",tone?"ov-state "+tone:"",String(value)));b.append(d)};row(head.map(v=>[v]),"dg-head");for(const item of items)row(item,"")}
+const diagNames={good:"В норме",warning:"Внимание",error:"Ошибка",unknown:"Нет данных"};const eventNames={ERROR:"Ошибка",WARN:"Предупреждение",INFO:"Информация"};
+function paintDiagnostics(){
+  if($("diagnosticPage").hidden)return;
+  initDiagnostics();const m=diagModel(),t=m.telemetry,counts=Object.fromEntries(Object.keys(diagNames).map(k=>[k,m.components.filter(c=>c.status===k).length]));
+  $("dgContext").textContent=registryLabel+" · "+(diagActive?"Проверки выполняются…":diagLastCheck?"Проверки завершены "+stamp(diagLastCheck.at):"Пассивная телеметрия · активные проверки по запросу");
+  $("dgRun").disabled=!!diagActive;
+  const k=$("dgSummary");k.replaceChildren();for(const [label,num,tone] of [["В норме",counts.good,"good"],["Предупреждения",counts.warning,"warning"],["Ошибки",counts.error,"error"],["Не оценено",counts.unknown,"unknown"]]){const card=el("div","stat");card.append(el("span","ov-state "+tone,label),el("b","",String(num)));k.append(card)}
+  diagTable("dgComponents",["Компонент","Результат","Задержка"],m.components.map(c=>[[displayName(c.name)],[diagNames[c.status]+(c.detail&&c.detail!==diagNames[c.status]?" · "+c.detail:""),c.status],[c.ms===null?"Нет данных":c.ms+" мс"]]));
+  const grid=$("consoleTelemetry").querySelector(".telemetry-grid");grid.replaceChildren();for(const [label,value] of Object.entries(t)){if(label==="Активные предпросмотры")continue;const item=el("div","stat",label);item.append(el("b","",value==="—"?"Нет данных":String(value)));grid.append(item)}
+  const p=m.performance;diagRows("dgPerf",[["Память JS (браузер)",p.heapBytes===null?null:(p.heapBytes/1048576).toFixed(2)+" МиБ"],["Загрузка документа",p.navigationMs===null?null:p.navigationMs+" мс"],["Монтаж: мин. / макс.",p.mountMinMs===null?null:p.mountMinMs+" / "+p.mountMaxMs+" мс"],["CPU / GPU / диск","Нет данных"]]);
+  const hist=$("dgHistogram");hist.replaceChildren();if(!p.mountSamples)hist.append(el("span","meta","Нет данных · нет успешных монтажей"));else for(const [label,min,max] of [["0–50 мс",0,50],["51–100 мс",51,100],["101–250 мс",101,250],[">250 мс",251,Infinity]]){const n=telemetry.samples.filter(v=>v>=min&&v<=max).length,d=el("div","dg-samplebar"),bar=el("div","ov-bar"),fill=el("i");fill.style.width=100*n/p.mountSamples+"%";bar.append(fill);d.append(el("span","meta",label),bar,el("b","",String(n)));hist.append(d)}
+  diagRows("dgIntegrity",[["Активный реестр","Валиден","good"],["Поверхности / конфигурации",m.registry.surfaces+" / "+m.registry.configs],["Неподдерживаемые поверхности",m.registry.unsupported,m.registry.unsupported?"warning":""],["Без погодной точки",m.registry.missingPoint,m.registry.missingPoint?"warning":""],["Последний импорт",registryIssue?"Отклонён / локальное восстановление":"Нет зарегистрированных ошибок",registryIssue?"warning":""]]);
+  const w=m.weather;diagRows("dgWeather",[["Снимок",w.cached?"Последние данные":w.available?"Получен":"Нет данных",w.cached?"warning":""],["Уникальные поддерживаемые точки",w.points],["В норме",w.healthy],["Предупреждения",w.warning],["Критические",w.critical],["Не найдены в снимке",w.missing],["Последняя проверка точки",w.checkedAt?stamp(w.checkedAt):null]]);
+  const level=$("dgLevel").value,source=$("dgSource").value,events=m.events.filter(e=>(!level||e.level===level)&&(!source||e.source===source));
+  diagTable("dgEvents",["Время (Бишкек)","Уровень","Источник / событие"],events.map(e=>[[stamp(e.at)],[eventNames[e.level]||e.level,e.level==="ERROR"?"error":e.level==="WARN"?"warning":"unknown"],[displayName(e.source)+" · "+e.message]]));
+  if(!events.length)$("dgEvents").append(el("p","meta","Нет событий по фильтру"));
+}
+function runDiagnostics(){
+  if(diagActive||document.hidden)return;
+  const began=performance.now();diagEvent("INFO","Проверки","Запуск чтения существующих источников");
+  diagActive=Promise.allSettled([refreshWeather(),updateActions(true),releases(true)]).then(()=>{
+    const m=diagModel();diagLastCheck={at:Date.now(),durationMs:Math.round(performance.now()-began),errors:m.components.filter(c=>c.status==="error").length,warnings:m.components.filter(c=>c.status==="warning").length};
+    diagEvent(diagLastCheck.errors?"ERROR":diagLastCheck.warnings?"WARN":"INFO","Проверки","Проверки завершены · ошибки "+diagLastCheck.errors+" · предупреждения "+diagLastCheck.warnings);
+  }).finally(()=>{diagActive=null;paintDiagnostics()});paintDiagnostics();return diagActive;
+}
+function exportDiagnostics(){
+  const report={...diagModel(),generatedAt:new Date().toISOString(),privacy:"aggregate-only"};
+  const href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"})),a=el("a");a.href=href;a.download="dce-diagnostics-"+CONSOLE_VERSION+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
+}
+
+function route(){const key=pageHash().slice(1);const page=sections[key]?key:"overview";if(page!=="laboratory")clearEmbed("labEmbed");if(page!=="configurator")clearEmbed("cfgEmbed");for(const ids of Object.values(sections))for(const id of ids)$(id).hidden=!sections[page].includes(id);for(const a of $("menu").querySelectorAll("a"))a.setAttribute("aria-current",a.hash==="#"+page?"page":"false");$("pageTitle").textContent=pages.find(p=>p[0]===page)[1];$("pageTitle").hidden=page==="widgets";render();dataPages();if(page==="releases"||page==="overview"||page==="diagnostics")releases();if(page==="automation"||page==="overview"||page==="diagnostics")updateActions()}$("collapse").onclick=()=>{const v=document.querySelector(".shell").classList.toggle("collapsed");try{localStorage.setItem("dce-sidebar",v?"1":"0")}catch{}};try{document.querySelector(".shell").classList.toggle("collapsed",localStorage.getItem("dce-sidebar")==="1")}catch{}window.addEventListener("hashchange",route);route();refreshWeather();const weatherTimer=setInterval(refreshWeather,300000),actionsTimer=setInterval(updateActions,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateActions()});window.addEventListener("pagehide",e=>{if(e.persisted)return;clearInterval(weatherTimer);clearInterval(actionsTimer);matrixManager?.dispose();clearEmbed("labEmbed");clearEmbed("cfgEmbed");nativeHost.dispose();},{once:false});</script><script>
+(function(){
+  const main=document.getElementById("dce-console-main");
+  function start(){const script=document.createElement("script");script.textContent=main.textContent;main.remove();document.body.append(script);}
+  const pathname=location.pathname;
+  const stable=/\/console\/dashboard\/(?:index\.html)?$/.test(pathname)&&!pathname.includes("/staging/console/");
+  if(!stable){start();return;}
+  document.documentElement.dataset.registryMode="protected";
+  const shell=document.querySelector(".shell");if(shell)shell.hidden=true;
+  const status=document.createElement("p");status.style.cssText="padding:24px;font:16px system-ui";status.setAttribute("role","status");status.textContent="Загрузка закрытого реестра…";document.body.append(status);
+  const bytes=value=>{
+    if(typeof value!=="string"||! /^[A-Za-z0-9_-]+$/.test(value))throw Error("encoding");
+    return Uint8Array.from(atob(value.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+  };
+  (async()=>{
+    const fragment=location.hash.slice(1),split=fragment.indexOf("?");
+    const page=split<0?fragment:fragment.slice(0,split);
+    const key=new URLSearchParams(split<0?"":fragment.slice(split+1)).get("key");
+    if(!key||key.length!==43||!window.crypto?.subtle)throw Error("key");
+    const decoded=bytes(key);if(decoded.length!==32)throw Error("key");
+    const res=await fetch("director-registry.enc.json",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+    if(!res.ok)throw Error("registry");
+    const j=await res.json();
+    if(j.schemaVersion!==1||j.algorithm!=="AES-256-GCM"||Object.keys(j).length!==4||j.iv.length!==16||j.ciphertext.length>3000000)throw Error("registry");
+    const iv=bytes(j.iv);if(iv.length!==12)throw Error("iv");
+    const secret=await crypto.subtle.importKey("raw",decoded,{name:"AES-GCM"},false,["decrypt"]);
+    const plaintext=await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode("DCE Director Registry v1")},secret,bytes(j.ciphertext));
+    const data=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(plaintext));
+    const node=document.createElement("script");node.type="application/json";node.id="dce-protected-registry";node.textContent=JSON.stringify(data);document.body.append(node);
+    const suffix="?key="+key;
+    const update=()=>{const route=location.hash.slice(1).split("?")[0]||"widgets";if(location.hash!=="#"+route+suffix)history.replaceState(null,"","#"+route+suffix);};
+    history.replaceState(null,"","#"+(page||"widgets")+suffix);
+    addEventListener("hashchange",update);
+    status.remove();if(shell)shell.hidden=false;start();
+  })().catch(()=>{document.body.replaceChildren(Object.assign(document.createElement("p"),{textContent:"Закрытый реестр недоступен. Откройте полную ссылку или обратитесь к администратору."}));});
+})();
+</script></html>
