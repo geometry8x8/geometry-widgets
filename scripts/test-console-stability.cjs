@@ -23,7 +23,7 @@ module.exports=async function stability(browser,site){
   await page.locator("input[type=file]").setInputFiles({name:"synthetic.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(registry))});
   await page.waitForFunction(()=>typeof demoMode!=="undefined"&&!demoMode&&typeof weatherRefreshPending!=="undefined"&&!weatherRefreshPending);
   await go("widgets");await page.locator(".missing").waitFor();assert.equal(await page.locator(".card").count(),2);assert.equal(await page.locator(".card a.btn").count(),1);
-  assert.ok((await page.locator("#summary").innerText()).startsWith("2 поверхностей"));
+  assert.equal(await page.locator("#summary").innerText(),"2");
   await page.waitForFunction(()=>!!document.querySelector(".card.healthy"));
   await go("weather");await settled();weatherMode="malformed";let before=weatherCalls;await page.evaluate(()=>Promise.all([refreshWeather(),refreshWeather(),refreshWeather()]));assert.equal(weatherCalls,before+1);
   assert.ok((await page.locator("#weatherPage").innerText()).includes("12.0 °C"));assert.ok((await page.locator("#weatherPage").innerText()).includes("последние полученные данные"));
