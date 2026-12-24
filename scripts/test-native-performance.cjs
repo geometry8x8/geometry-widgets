@@ -1,6 +1,6 @@
 /* Compare exact previous source with checkout in identical browser/network fixtures. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),http=require("node:http"),{execFileSync}=require("node:child_process");
-const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="ad671924a8f6ee066139fbe9920160093487ce3a";
+const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="8f2fc47e118ec302dd23891443480a0c0ca1b110";
 module.exports=async function compare(browser){
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),"dce-compare-")),baseline=path.join(folder,"base"),previous=path.join(folder,"previous");fs.mkdirSync(baseline);fs.mkdirSync(previous);
  let server;
@@ -27,7 +27,7 @@ module.exports=async function compare(browser){
     assert.deepEqual(errors,[]);return {label,coldMs:cold,warmMs:warm,coldRequests,labRequests,actionRequests,active:raster.n,canvasPixels:raster.pixels,largestCanvas:raster.largest,cpuTaskMs:Math.round((m2.TaskDuration-m1.TaskDuration)*1000),scriptMs:Math.round((m2.ScriptDuration-m1.ScriptDuration)*1000)};
    }finally{await context.close()}
   }
-  const results=[];for(const order of [["baseline","previous","candidate"],["candidate","previous","baseline"]])for(const label of order)results.push(await sample(label));
+  const results=[];for(const order of [["baseline","previous","candidate"],["candidate","previous","baseline"],["previous","baseline","candidate"],["candidate","baseline","previous"],["previous","candidate","baseline"]])for(const label of order)results.push(await sample(label));
   console.log("PERF_COMPARISON "+JSON.stringify({baselineSHA:BASE,previousSHA:PREVIOUS,viewport:"1920x1080 @1x",moduleDelayMs:90,cpuWindowMs:2000,runs:results}));
   const b=results.filter(x=>x.label==="baseline"),c=results.filter(x=>x.label==="candidate");
   assert.ok(c.every(x=>x.labRequests===0&&x.actionRequests===0),"unrelated lab/Actions requests during cold startup");

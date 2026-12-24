@@ -106,6 +106,29 @@ class Gates(unittest.TestCase):
         self.assertEqual(m["version"], "0.14.0-alpha")
         self.assertEqual(m["runtimeVersion"], "0.8.6-alpha")
 
+    def test_isolated_console_rollback_uses_fresh_baseline(self):
+        previous, published, old_manifest = self.console_candidate()
+        self.git("checkout", "-q", "--detach", previous)
+        self.write("dashboard/index.html", "candidate rc")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.0.0-rc.1","runtimeVersion":"0.8.6-alpha"}')
+        rc = self.save("rc source")
+        def publish(source, base, label):
+            self.git("checkout", "-q", "--detach", base)
+            out = Path(self.temp.name) / label
+            m = gate.prepare(self.repo, source, base, out, isolated_console=True)
+            for path in out.rglob("*"):
+                if path.is_file():
+                    self.write(str(path.relative_to(out)), path.read_bytes())
+            head = self.save(label)
+            self.assertEqual(gate.verify_pr(self.repo, base, head)["sourceCommit"], source)
+            return head, m
+        current, _ = publish(rc, published, "rc")
+        restored, rollback = publish(previous, current, "rollback")
+        self.assertEqual(rollback["files"], old_manifest["files"])
+        self.assertEqual(rollback["publicationBaseline"], current)
+        self.assertEqual(gate.root(gate.tree(self.repo, restored)), gate.root(gate.tree(self.repo, current)))
+        self.assertNotEqual(rollback, old_manifest)
+
     def test_isolated_console_cannot_touch_existing_staging(self):
         source, candidate, _ = self.console_candidate("staging/widgets/448x1344/atmosphere/index.html")
         with self.assertRaises(ValueError):

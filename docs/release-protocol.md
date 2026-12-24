@@ -41,3 +41,13 @@ Source documentation (AGENTS, README, docs) can be committed independently to ma
 - Запрещён прямой авто-merge/auto-deploy development → production или auto-push импортера в корень production. Устаревший workflow `import-visual-assets.yml` удалён из main/development при очистке; ручной importer сохранён. Историческая копия в ветке widgets удалена 18.12 после интеграционной проверки, без изменения runtime. Обновление weather-data остаётся независимым и не вызывает выпуск виджетов. Не менять существующие настройки публикации/Actions без проверки и отдельной задачи.
 
 Автоматизация CI, read-only release gates и проверенный PR check установлены; порядок работы, точный artifact manifest и ограничения в [CI-CD.md](CI-CD.md). Обязательные branch rules пока не включены; workflow не выполняет push. PR в widgets должен пройти Publication candidate integrity, затем только согласованный squash с проверкой фактического landed commit и tree. Положительный результат gate не заменяет G3/G4.
+
+### Откат независимой Staging Console (RC)
+
+Целевой предыдущий релиз: **0.15.0-alpha**, точный source `8f2fc47e118ec302dd23891443480a0c0ca1b110`, исходный CI [51601823762](https://github.com/geometry8x8/geometry-widgets/actions/runs/51601823762). Предыдущая публикация `627f11b067f6775a01c4f2402d55fb8515f245d2`. Откат — повторная публикация именно проверенного артефакта, не revert всей ветки widgets и не восстановление старого manifest с устаревшим baseline.
+
+1. Зафиксировать текущий widgets HEAD и причину отката; получить разрешение на смену Staging. Не менять main, weather-data, корень Pages или прежний staging/widgets.
+2. Из исходного SHA предыдущей версии и **текущего** widgets HEAD подготовить новый артефакт: `python scripts/release-gate.py prepare --isolated-console --source <previous-source> --baseline <current-widgets> --out <empty-new-directory>`. Новый manifest содержит свежий publicationBaseline, прежние version/runtimeVersion и точные хэши.
+3. На отдельной ветке от текущего widgets HEAD заменить только staging/console/ точным артефактом, включая удаление файлов, отсутствующих в прежнем scope, если появятся. Один коммит, PR в widgets, `verify-pr` и зелёный Publication candidate integrity для exact head/base; сверить последний успешный source CI. Squash без force.
+4. Сверить landed tree, все blobs вне staging/console/ и Pages success. Открыть `staging/console/dashboard/?v=0.15.0-alpha#widgets`, проверить версию, группировки, живые предпросмотры и безопасные ссылки. Откат не запускался на живом Staging; synthetic gate тест проверяет обратную публикацию с новым baseline.
+5. При любом несовпадении остановиться. Production для Console требует отдельного согласования и отдельного узкого PR-барьера; этот механизм его не разрешает.
