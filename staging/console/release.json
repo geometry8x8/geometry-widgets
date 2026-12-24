@@ -209,7 +209,7 @@
     },
     "dashboard/index.html": {
       "mode": "100644",
-      "sha": "0524b5f83ded4f6580bcc8b24b2de51b0f244dad",
+      "sha": "9a164feaed89825fbcb73588b87cc9987ea6bb27",
       "type": "blob"
     },
     "dashboard/lab-native.js": {
@@ -364,9 +364,9 @@
     }
   },
   "productionRootDigest": "7326d8ccd1165e056b94bfb50ecf13736416ef828f14d838bbe6b927763a2d7c",
-  "publicationBaseline": "4698c68abaa93c3626f277da041c18b5b266b20f",
+  "publicationBaseline": "9e59daed018e345699d1aae22e4f4184f0ea2fc3",
   "runtimeVersion": "0.13.0-alpha",
   "schemaVersion": 1,
-  "sourceCommit": "178602a59ce41348c86b37b24ef2e6b058856242",
-  "version": "1.0.0-rc.3"
+  "sourceCommit": "0fbfa2cdf60a15388e5e50e1fc684a1b48378788",
+  "version": "1.0.0-rc.4"
 }
