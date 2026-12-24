@@ -230,45 +230,94 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
 @media(max-width:1300px){#overview .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){#overview .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-grid{grid-template-columns:minmax(0,1fr)}.ov-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-panel{padding:12px}.ov-context{padding:12px}.ov-kpi b{font-size:1.7rem}}
 
-/* Preview matrix: a compact toolbar and actual aspect ratio, not device monitoring. */
-.workspace>section#widgetTools{margin-bottom:8px;display:grid;gap:6px}
+/* Widget Matrix: operational hierarchy, compact GDS controls, no new runtime. */
+.workspace>section#widgetTools{margin:10px 24px 8px;display:grid;gap:8px}
 #widgetTools[hidden]{display:none}
-#widgetTools .preview-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);font-size:var(--text-label)}
-.preview-summary b{font-variant-numeric:tabular-nums;font-weight:650}
-.preview-summary .meta{margin-left:auto;font-size:var(--text-meta)}
-#widgetTools .preview-controls,#widgetTools .matrix-group-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
-#widgetTools .preview-controls label,#widgetTools .matrix-group-tools label{display:flex;flex-direction:row;align-items:center;gap:5px;min-width:0;font-size:var(--text-caption)}
-#widgetTools input,#widgetTools select,#widgetTools button{min-height:30px;padding:5px 7px;max-width:100%;font-size:var(--text-caption);border-radius:var(--control-radius)}
-#widgetTools #q{flex:1 1 200px;min-width:120px}
-#widgetTools #size{width:105px;padding:0;min-height:22px}
-#widgetTools .preview-controls input[type=checkbox]{min-height:0}
-#widgetTools output{font-variant-numeric:tabular-nums}
-#widgetTools .matrix-group-tools select{max-width:180px}
+#widgetTools .wm-overview{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+#widgetTools .wm-title{font-size:var(--text-page-compact);font-weight:650;align-self:center;margin:0 8px 0 0;padding:0;border:0;flex:none}
+#widgetTools .preview-summary{flex:1 1 540px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);overflow:hidden}
+#widgetTools .wm-metric{padding:7px 14px;min-width:0;display:flex;flex-direction:column;gap:4px}
+#widgetTools .wm-metric+.wm-metric{border-left:1px solid var(--border)}
+#widgetTools .wm-metric-label{font-size:var(--text-caption);font-weight:500;color:var(--muted);line-height:1.2}
+#widgetTools .wm-value{font-size:1.65rem;line-height:1;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+#widgetTools .wm-value-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+#widgetTools .wm-metric-detail{font-size:var(--text-meta);color:var(--muted);white-space:nowrap}
+#widgetTools .wm-metric[data-kind=active] .wm-metric-label:before,#widgetTools .wm-metric[data-kind=error] .wm-metric-label:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--status-online);vertical-align:1px}
+#widgetTools .wm-metric[data-kind=error] .wm-metric-label:before{background:var(--status-unknown)}
+#widgetTools .wm-metric[data-kind=error][data-has-errors=true] .wm-metric-label:before{background:var(--status-offline)}
+#widgetTools .wm-metric[data-kind=error][data-has-errors=true] .wm-value{color:var(--accent-text)}
+#widgetTools .wm-context{display:flex;flex:0 1 auto;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px;min-width:0;padding:3px 0}
+#widgetTools .wm-context .meta{font-size:var(--text-meta);line-height:1.3}
+#widgetTools .wm-env{padding:2px 5px;background:var(--paper);border:1px solid var(--border);border-radius:3px;color:var(--muted);font-size:var(--text-meta)}
+#widgetTools .wm-actions,#widgetTools .wm-icon-group{display:flex;gap:5px;align-items:center}
+#widgetTools .wm-panel{background:var(--paper);border:1px solid var(--border);border-radius:var(--panel-radius);padding:8px 12px;display:grid;gap:6px;min-width:0}
+#widgetTools .preview-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0}
+#widgetTools .wm-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 122px;font-size:var(--text-caption);color:var(--muted)}
+#widgetTools .wm-search-field{flex:2 1 230px}
+#widgetTools .wm-search{position:relative;min-width:0}
+#widgetTools .wm-search>svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+#widgetTools input:not([type=checkbox]),#widgetTools select,#widgetTools button{font:inherit;font-size:var(--text-label);height:var(--control-height);min-width:0;border:1px solid var(--border);border-radius:var(--control-radius);background:var(--panel);color:var(--ink)}
+#widgetTools select{width:100%;padding:0 8px;text-overflow:ellipsis;cursor:pointer}
+#widgetTools #q{width:100%;padding:0 9px 0 33px}
+#widgetTools #q::placeholder{color:var(--muted)}
+#widgetTools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;white-space:nowrap;cursor:pointer}
+#widgetTools button:disabled{opacity:.42;cursor:not-allowed}
+#widgetTools button:not(:disabled):hover,#widgetTools select:hover{border-color:var(--control-border);background:var(--hover)}
+#widgetTools button:focus-visible,#widgetTools select:focus-visible,#widgetTools input:focus-visible,#main summary:focus-visible,#main a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+#widgetTools button[aria-expanded=true]{background:var(--hover);border-color:var(--control-border)}
+#widgetTools .wm-icon-button{width:var(--control-height);flex:none;padding:0}
+#widgetTools .wm-icon-button svg,#widgetTools .wm-action svg,#widgetTools .wm-tool-icon{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#widgetTools .wm-search svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+#widgetTools #clearFilters{color:var(--accent-text);background:transparent}
+#widgetTools .matrix-group-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:0;border-top:1px solid var(--border);padding-top:7px}
+#widgetTools .wm-grouping{display:flex;flex-wrap:wrap;align-items:flex-end;flex:1 1 490px;min-width:0;gap:7px}
+#widgetTools .wm-grouping>.wm-field{flex:1 1 190px;max-width:250px;flex-direction:row;align-items:center;white-space:nowrap}
+#widgetTools .wm-grouping>.wm-field select{flex:1 1 120px;width:auto;min-width:0}
+#widgetTools .wm-grouping>.wm-icon-group{margin-left:2px}
+#widgetTools .wm-scale{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:var(--control-height);flex:0 0 auto;color:var(--muted);font-size:var(--text-caption)}
+#widgetTools #size{width:115px;height:24px;padding:0;border:0;background:transparent;accent-color:var(--accent);cursor:pointer}
+#widgetTools output{font-variant-numeric:tabular-nums;min-width:47px;color:var(--ink);text-align:right}
+#widgetTools .wm-advanced{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 14px;padding-top:10px;border-top:1px solid var(--border)}
+#widgetTools .wm-advanced>.wm-field{max-width:260px;flex:1 1 140px}
+#widgetTools .wm-checks{display:flex;flex:1 1 220px;gap:12px;align-items:center;flex-wrap:wrap;min-height:var(--control-height)}
+#widgetTools .wm-checks label{font-size:var(--text-caption);display:flex;align-items:center;gap:5px;cursor:pointer}
+#widgetTools .wm-checks input{accent-color:var(--accent);margin:0}
 .workspace>main#main{padding:0;margin-top:8px}
 #main .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--size,220px)),1fr));gap:8px;align-items:start}
-#main .card{border:1px solid var(--border);box-shadow:none;border-radius:var(--control-radius);padding:6px;display:flex;flex-direction:column;gap:5px;min-width:0;overflow:hidden}
+#main .card{border:1px solid var(--border);box-shadow:none;border-radius:var(--panel-radius);padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden}
 #main .card[data-preview=error]{border-color:var(--status-offline)}
-#main .card .name{font-size:var(--text-caption);font-weight:650;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#main .preview-ident{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font-size:var(--text-meta);color:var(--muted)}
+#main .card .name{font-size:var(--text-caption);line-height:1.35;font-weight:650;margin:2px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .preview-ident{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px 2px;font-size:var(--text-meta);color:var(--muted);font-variant-numeric:tabular-nums}
 #main .preview-ident span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#main .preview-ident span:last-child{white-space:nowrap}
-#main .view{height:auto;aspect-ratio:var(--ratio);width:min(100%,var(--size,220px));flex:none;margin:0 auto;background:#090a0c;border-radius:3px}
+#main .preview-ident span:last-child{white-space:nowrap;background:var(--panel);border-radius:3px;padding:2px 4px}
+#main .view{height:auto;aspect-ratio:var(--ratio);width:min(100%,var(--size,220px));flex:none;margin:0 auto;background:#090a0c;border-radius:4px}
 #main .view .missing,#main .view>.meta{font-size:var(--text-meta);padding:8px;text-align:center;color:#ddd;overflow-wrap:anywhere}
-#main .preview-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;font-size:var(--text-meta);min-height:22px}
-#main .preview-footer a.btn{padding:3px 5px;min-height:0;font-size:var(--text-meta);white-space:nowrap}
-#main .preview-status{min-width:0;color:var(--muted);display:flex;align-items:center;gap:4px}
+#main .preview-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:1px 2px;font-size:var(--text-meta);min-height:24px}
+#main .preview-footer a.btn{padding:3px 5px;min-height:0;background:transparent;border-color:transparent;color:var(--ink);font-size:var(--text-meta);white-space:nowrap}
+#main .preview-footer a.btn:hover{background:var(--hover);border-color:var(--border)}
+#main .preview-status{min-width:0;color:var(--muted);display:flex;align-items:center;gap:5px}
 #main .preview-status:before{content:'';width:7px;height:7px;flex:none;border-radius:50%;background:var(--status-unknown)}
 #main .card[data-preview=active] .preview-status:before{background:var(--status-online)}
 #main .card[data-preview=loading] .preview-status:before{background:var(--status-warning)}
 #main .card[data-preview=error] .preview-status:before{background:var(--status-offline)}
-#main .linkbox{margin:0;padding:0;font-size:var(--text-meta);overflow-wrap:anywhere}
-#main .linkbox>summary{color:var(--muted)}
+#main .linkbox{margin:0;padding:4px 2px 1px;border-top:1px solid var(--border);font-size:var(--text-meta);overflow-wrap:anywhere}
+#main .linkbox>summary{color:var(--muted);line-height:1.5}
+#main .linkbox>summary:hover{color:var(--ink)}
 #main .linkbox textarea{background:var(--panel);color:var(--ink);border-color:var(--border)}
-#main .matrix-group{margin:0 0 8px}
-#main .matrix-group>summary{padding:7px 10px;font-size:var(--text-label)}
+#main .matrix-group{margin:0 0 9px}
+#main .matrix-group>summary{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px;list-style:none;font-size:var(--text-label);background:var(--paper);border-radius:var(--control-radius);border:1px solid var(--border)}
+#main .matrix-group>summary::-webkit-details-marker{display:none}
+#main .matrix-group>summary:before{content:'';flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin:0 4px 0 1px;color:var(--muted)}
+#main .matrix-group[open]>summary:before{transform:rotate(45deg)}
+#main .matrix-group>summary:hover{background:var(--hover)}
+#main .matrix-group>summary .group-name{min-width:0;overflow-wrap:anywhere}
+#main .matrix-group>summary .group-counts{margin-left:auto;text-align:right;font-size:var(--text-caption);white-space:nowrap}
+#main .matrix-group>summary .group-problems{font-size:var(--text-meta);white-space:nowrap}
+#main .matrix-group[data-level="2"]>summary{background:transparent;padding:6px 9px;border-color:transparent;border-bottom-color:var(--border);font-size:var(--text-caption)}
 #main .matrix-group[open]>summary{margin-bottom:6px}
-#main .matrix-group .matrix-group{margin-left:6px}
-@media(max-width:720px){.workspace>section#widgetTools,.workspace>main#main{margin-left:10px;margin-right:10px}#widgetTools .preview-summary .meta{margin-left:0;flex-basis:100%}#widgetTools .matrix-group-tools label{flex-wrap:wrap}#widgetTools .matrix-group-tools select{max-width:150px}#main .grid{gap:6px}}
+#main .matrix-group .matrix-group{margin-left:8px}
+@media(max-width:1100px){#widgetTools .wm-context{flex:1 1 200px;flex-direction:row;justify-content:space-between;align-items:center;padding:0}}
+@media(max-width:720px){.workspace>section#widgetTools,.workspace>main#main{margin-left:10px;margin-right:10px}#widgetTools .wm-overview{gap:7px}#widgetTools .wm-title{flex-basis:100%}#widgetTools .preview-summary{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}#widgetTools .wm-metric{padding:8px 10px}#widgetTools .wm-metric:nth-child(3){border-left:0}#widgetTools .wm-metric:nth-child(n+3){border-top:1px solid var(--border)}#widgetTools .wm-context{flex-wrap:wrap;gap:5px}#widgetTools .wm-panel{padding:9px;gap:8px}#widgetTools .wm-search-field{flex-basis:100%}#widgetTools .wm-field{flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping{flex-basis:100%}#widgetTools .wm-grouping>.wm-field{max-width:none;flex-direction:column;align-items:stretch;flex-basis:calc(50% - 8px)}#widgetTools .wm-grouping>.wm-field select{flex:auto;width:100%}#widgetTools .wm-scale{flex-wrap:wrap}#main .grid{gap:6px}#main .matrix-group>summary{flex-wrap:wrap}#main .matrix-group>summary .group-counts{white-space:normal}#main .matrix-group .matrix-group{margin-left:4px}}
 </style><div class="shell"><aside class="sidebar" id="sidebar"><div class="brandidentity"><img class="brandlogo darklogo" src="../brands/geometriya/logo-white.svg" alt="Геометрия"><img class="brandlogo lightlogo" src="../brands/geometriya/logo.svg" alt="Геометрия"><span class='brandcompact'>DCE</span></div><nav id="menu"></nav><footer>DCE Operations Console</footer></aside><div class="workspace"><header><button id="collapse" aria-label="Свернуть меню">☰</button><h1>DCE Operations Console · Development</h1><button id="theme" type="button" class="theme-toggle" aria-label="Включить светлую тему" title="Включить светлую тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button></header><h2 id="pageTitle"></h2><section id="overview" hidden>
   <div class="ov-context"><div><strong id="ovRegistry"></strong><span class="meta" id="ovContext"></span></div><button id="ovRefresh" type="button">Обновить данные</button></div>
   <div id="stats" class="stats" aria-label="Ключевые показатели"></div>
@@ -283,9 +332,53 @@ body{background:var(--outer);color:var(--ink);font:14px var(--font-ui)}.shell{gr
   <article class="ov-panel"><h3>Быстрый переход</h3><nav class="ov-nav" aria-label="Быстрый переход"><a href="#widgets">Виджеты <span>→</span></a><a href="#weather">Погода <span>→</span></a><a href="#diagnostics">Диагностика <span>→</span></a><a href="#configurator">Конфигуратор <span>→</span></a><a href="#laboratory">Лаборатория <span>→</span></a><a href="#automation">Автоматизация <span>→</span></a><a href="#releases">Версии <span>→</span></a></nav></article>
 </section>
 <section id="widgetTools">
-  <div class="preview-summary" aria-label="Сводка предпросмотров"><span>Всего <b id="matrixTotal"></b></span><span>В выборке <b id="summary" class="summary"></b></span><span>Активны <b id="matrixActive">0</b></span><span>Ошибки последнего монтажа <b id="matrixErrors">0</b></span><span class="meta">Предпросмотр в браузере · не изображение с физических LED</span></div>
-  <nav class="preview-controls" aria-label="Фильтры предпросмотров"><input id="q" placeholder="Поиск: ID, название, адрес, город" aria-label="Поиск"><select id="city" aria-label="Город"><option value="">Все города</option></select><select id="fmt" aria-label="Разрешение"><option value="">Все форматы</option></select><select id="surfaceFilter" aria-label="Тип поверхности"><option value="">Все типы поверхностей</option></select><select id="previewFilter" aria-label="Состояние предпросмотра"><option value="">Все предпросмотры</option><option value="error">Ошибки последнего монтажа</option><option value="unsupported">Неподдерживаемые форматы</option></select><select id="widgetType" aria-label="Тип виджета"></select><select id="widgetStyle" aria-label="Стиль виджета"></select><select id="env" aria-label="Среда"><option value="">Production</option><option value="staging/">Staging</option></select></nav>
-  <div class="matrix-group-tools" aria-label="Группировка виджетов"><label>Группа 1 <select id="groupPrimary"></select></label><label>Группа 2 <select id="groupSecondary"></select></label><button id="expandGroups" type="button">Развернуть все</button><button id="collapseGroups" type="button">Свернуть все</button><label>Размер <input id="size" type="range" min="112" max="360" value="220" aria-label="Размер плиток"><output id="sizeValue" for="size">220 px</output></label><label><input type="checkbox" id="problems"> Проблемы данных</label><label><input type="checkbox" id="compact"> Без предпросмотров</label><button id="full" type="button">На весь экран</button><button id="reload" type="button">Повторить загрузку</button><button id="clearFilters" type="button">Сброс фильтров</button></div>
+  <div class="wm-overview">
+    <h2 class="wm-title">Виджеты</h2>
+    <div class="preview-summary" aria-label="Сводка предпросмотров">
+      <div class="wm-metric"><span class="wm-metric-label">Всего поверхностей</span><b id="matrixTotal" class="wm-value"></b></div>
+      <div class="wm-metric"><span class="wm-metric-label">В выборке</span><div class="wm-value-row"><b id="summary" class="wm-value"></b><span id="matrixSelectionDetail" class="wm-metric-detail"></span></div></div>
+      <div class="wm-metric" data-kind="active"><span class="wm-metric-label">Активные экземпляры</span><b id="matrixActive" class="wm-value">0</b></div>
+      <div class="wm-metric" data-kind="error" data-has-errors="false"><span class="wm-metric-label" title="Ошибки последнего монтажа для текущих настроек">Ошибки монтажа</span><b id="matrixErrors" class="wm-value">0</b></div>
+    </div>
+    <div class="wm-context">
+      <span class="meta" title="Предпросмотр выполнения кода в браузере, не фактическое изображение с физических LED">Предпросмотр кода · не эфир</span>
+      <div class="wm-actions">
+        <button id="reload" class="wm-icon-button" type="button" title="Повторить загрузку" aria-label="Повторить загрузку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+        <button id="full" class="wm-icon-button" type="button" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+        <button id="matrixSettings" class="wm-action" type="button" aria-expanded="false" aria-controls="matrixAdvanced"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg> Настройки <span id="matrixEnvLabel" class="wm-env"></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="wm-panel">
+    <nav class="preview-controls" aria-label="Фильтры предпросмотров">
+      <label class="wm-field wm-search-field"><span>Поиск</span><span class="wm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg><input id="q" type="search" placeholder="ID, название, адрес, город" aria-label="Поиск"></span></label>
+      <label class="wm-field">Город <select id="city" aria-label="Город"><option value="">Все города</option></select></label>
+      <label class="wm-field">Разрешение <select id="fmt" aria-label="Разрешение"><option value="">Все форматы</option></select></label>
+      <label class="wm-field">Тип поверхности <select id="surfaceFilter" aria-label="Тип поверхности"><option value="">Все типы</option></select></label>
+      <label class="wm-field">Предпросмотр <select id="previewFilter" aria-label="Состояние предпросмотра"><option value="">Все состояния</option><option value="error">Ошибки монтажа</option><option value="unsupported">Не поддерживается</option></select></label>
+      <button id="clearFilters" class="wm-action" type="button" hidden aria-label="Сброс фильтров" title="Сбросить поиск и фильтры"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Сбросить <span id="filterCount"></span></button>
+    </nav>
+    <div class="matrix-group-tools" aria-label="Группировка и масштаб">
+      <div class="wm-grouping">
+        <label class="wm-field">Группа 1 <select id="groupPrimary"></select></label>
+        <label class="wm-field">Группа 2 <select id="groupSecondary"></select></label>
+        <div class="wm-icon-group" role="group" aria-label="Все группы">
+          <button id="expandGroups" class="wm-icon-button" type="button" title="Развернуть все" aria-label="Развернуть все"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7M5 3l7 7 7-7"/></svg></button>
+          <button id="collapseGroups" class="wm-icon-button" type="button" title="Свернуть все" aria-label="Свернуть все"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l7-7 7 7M5 21l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+      <label class="wm-scale"><svg class="wm-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Размер <input id="size" type="range" min="112" max="360" value="192" aria-label="Размер плиток"><output id="sizeValue" for="size">192 px</output></label>
+    </div>
+    <div id="matrixAdvanced" class="wm-advanced" hidden>
+      <label class="wm-field">Среда <select id="env" aria-label="Среда"><option value="">Production</option><option value="staging/">Staging</option></select></label>
+      <label class="wm-field">Тип виджета <select id="widgetType" aria-label="Тип виджета"></select></label>
+      <label class="wm-field">Стиль виджета <select id="widgetStyle" aria-label="Стиль виджета"></select></label>
+      <div class="wm-checks">
+        <label><input type="checkbox" id="problems"> Проблемы данных</label>
+        <label><input type="checkbox" id="compact"> Без предпросмотров</label>
+      </div>
+    </div>
+  </div>
 </section><section class="ops" id="configPage"><div id="configurator">
 <p class="opsdesc">Формирование ссылок и параметров HUIDU. Изменения здесь — локальный черновик, а не изменение реестра или эфира.</p>
 <div class="cfg-grid"><label>Поиск поверхности <input id="cfgSearch" type="search" placeholder="Город, адрес, ID"></label><label>Поверхность <select id="cfgSurface"></select></label><label>Среда <select id="cfgEnv"><option value="">Production</option><option value="staging/">Staging</option></select></label></div>
@@ -323,8 +416,8 @@ const importInput=document.createElement("input");importInput.type="file";import
 const importButton=document.createElement("button");importButton.textContent="Загрузить реестр JSON";importButton.onclick=()=>importInput.click();
 const resetInventory=document.createElement("button");resetInventory.textContent="Сбросить реестр";resetInventory.hidden=demoMode;resetInventory.onclick=()=>{sessionStorage.removeItem(inventoryKey);location.reload()};
 importInput.onchange=async()=>{try{const file=importInput.files[0];if(!file)return;if(file.size>2*1024*1024)throw Error("Файл больше 2 МБ");const records=validateInventory(JSON.parse(await file.text()));sessionStorage.setItem(inventoryKey,JSON.stringify(records));location.reload();}catch(e){demoNotice.textContent="Ошибка импорта: "+e.message;registryIssue=true;diagEvent("WARN","Реестр","Импорт отклонён");paintDiagnostics();importInput.value=""}};
-document.querySelector("header").append(demoNotice,importInput,importButton,resetInventory);const format=r=>r.w+"x"+r.h;for(const [id,v] of Object.entries(catalog))$("widgetType").add(new Option(v.name,id));function styles(){const s=$("widgetStyle");s.replaceChildren();for(const v of catalog[$("widgetType").value].styles)s.add(new Option(v.name,v.id))}styles();for(const f of supported)$("labFormat").add(new Option(f,f));const labNames={test:["Комплексная проверка","Сценарии работы виджета"],clock:["Часы","Отображение времени"],weather:["Погода","Погодные сценарии"],"weather-icon":["Погодные иконки","Визуальные обозначения"],visual:["Оформление","Визуальные компоненты"],fireworks:["Фейерверки","Праздничные эффекты"]};const runtimeBase=new URL("../",location.href);const isolatedConsole=runtimeBase.pathname.endsWith("/staging/console/")||runtimeBase.pathname.endsWith("/console/");const consoleBase=isolatedConsole?new URL("../",runtimeBase):runtimeBase;const isStage=consoleBase.pathname.endsWith("/staging/");const siteBase=isStage?new URL("../",consoleBase):consoleBase;const currentEnv=isStage?"staging/":"";const CONSOLE_VERSION="1.0.0-rc.4",CONSOLE_RUNTIME="0.13.0-alpha";document.querySelector(".workspace>header h1").textContent="DCE Operations Console · "+(isStage?"Staging":"Development");if(isolatedConsole){const title=document.querySelector(".workspace>header h1");title.title="Консоль "+CONSOLE_VERSION+" · закреплённый движок 0.13.0-alpha";}for(const id of ["env","cfgEnv","labEnv"])$(id).value=currentEnv;const environmentBase=env=>new URL(env,siteBase);const nativeHost=DCENativeHost.create(runtimeBase.href);function sameEnvironment(url){return new URL(url).pathname.startsWith(consoleBase.pathname+"widgets/")};let matrixManager=null;const embedManagers=new Map();let labSession=null,labEpoch=0,labModule=null;
-function loadLab(){if(!labModule){labModule=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=new URL("lab-native.js?v=1.0.0-rc.4",location.href).href;script.onload=()=>window.DCELab?resolve():reject(Error("Модуль лаборатории недоступен"));script.onerror=()=>{script.remove();reject(Error("Не удалось загрузить лабораторию"))};document.head.append(script)}).catch(error=>{labModule=null;throw error})}return labModule}
+document.querySelector("header").append(demoNotice,importInput,importButton,resetInventory);const format=r=>r.w+"x"+r.h;for(const [id,v] of Object.entries(catalog))$("widgetType").add(new Option(v.name,id));function styles(){const s=$("widgetStyle");s.replaceChildren();for(const v of catalog[$("widgetType").value].styles)s.add(new Option(v.name,v.id))}styles();for(const f of supported)$("labFormat").add(new Option(f,f));const labNames={test:["Комплексная проверка","Сценарии работы виджета"],clock:["Часы","Отображение времени"],weather:["Погода","Погодные сценарии"],"weather-icon":["Погодные иконки","Визуальные обозначения"],visual:["Оформление","Визуальные компоненты"],fireworks:["Фейерверки","Праздничные эффекты"]};const runtimeBase=new URL("../",location.href);const isolatedConsole=runtimeBase.pathname.endsWith("/staging/console/")||runtimeBase.pathname.endsWith("/console/");const consoleBase=isolatedConsole?new URL("../",runtimeBase):runtimeBase;const isStage=consoleBase.pathname.endsWith("/staging/");const siteBase=isStage?new URL("../",consoleBase):consoleBase;const currentEnv=isStage?"staging/":"";const CONSOLE_VERSION="1.0.0-rc.5",CONSOLE_RUNTIME="0.13.0-alpha";document.querySelector(".workspace>header h1").textContent="DCE Operations Console · "+(isStage?"Staging":"Development");if(isolatedConsole){const title=document.querySelector(".workspace>header h1");title.title="Консоль "+CONSOLE_VERSION+" · закреплённый движок 0.13.0-alpha";}for(const id of ["env","cfgEnv","labEnv"])$(id).value=currentEnv;const environmentBase=env=>new URL(env,siteBase);const nativeHost=DCENativeHost.create(runtimeBase.href);function sameEnvironment(url){return new URL(url).pathname.startsWith(consoleBase.pathname+"widgets/")};let matrixManager=null;const embedManagers=new Map();let labSession=null,labEpoch=0,labModule=null;
+function loadLab(){if(!labModule){labModule=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=new URL("lab-native.js?v=1.0.0-rc.5",location.href).href;script.onload=()=>window.DCELab?resolve():reject(Error("Модуль лаборатории недоступен"));script.onerror=()=>{script.remove();reject(Error("Не удалось загрузить лабораторию"))};document.head.append(script)}).catch(error=>{labModule=null;throw error})}return labModule}
 const telemetry={attempts:0,completed:0,cancelled:0,errors:0,pending:0,samples:[]};
 async function measuredMount(host,config,signal){const start=performance.now();telemetry.attempts++;telemetry.pending++;try{const instance=await nativeHost.mount(host,config,signal);if(!instance||signal.aborted)telemetry.cancelled++;else{telemetry.completed++;telemetry.samples.push(Math.round(performance.now()-start));if(telemetry.samples.length>120)telemetry.samples.shift()}return instance}catch(error){if(signal.aborted)telemetry.cancelled++;else{telemetry.errors++;diagEvent("ERROR","Runtime","Ошибка монтажа предпросмотра")}throw error}finally{telemetry.pending--;paintTelemetry()}}
 function telemetrySummary(){const values=[...telemetry.samples].sort((a,b)=>a-b),p=q=>values.length?values[Math.ceil(values.length*q)-1]+" мс":"—",managers=[matrixManager,...embedManagers.values()].filter(Boolean),current=managers.reduce((a,m)=>{const v=m.stats();return {registered:a.registered+v.registered,active:a.active+v.active,pending:a.pending+v.pending}},{registered:0,active:0,pending:0}),cache=nativeHost.stats();return [["Зарегистрировано",current.registered],["Активные предпросмотры",current.active],["Ожидают монтажа",current.pending],["Попытки за сеанс",telemetry.attempts],["Успешные монтажи",telemetry.completed],["Отмены при уходе",telemetry.cancelled],["Ошибки монтажа",telemetry.errors],["Выполняются запросы монтажа",telemetry.pending],["Монтаж p50",p(.5)],["Монтаж p95",p(.95)],["Выборка",values.length],["Кэш конфигураций",cache.entries??0],["Незавершённые загрузки кэша",cache.pending??0],["Подписки времени",cache.timeSubscribers??0]]}
@@ -429,13 +522,14 @@ function saveGroups(){try{localStorage.setItem(groupingKey,JSON.stringify({prima
 function syncGrouping(){for(const [id,other,selected] of [["groupPrimary",secondaryGroup,primaryGroup],["groupSecondary",primaryGroup,secondaryGroup]]){const input=$(id);input.replaceChildren();for(const [value,label] of groupOptions)input.add(new Option(label,value));input.value=selected;}}
 function dimensions(){return [primaryGroup,secondaryGroup].filter(x=>x!=="none")}
 function groupValue(r,key){switch(key){case "city":return r.city;case "resolution":return format(r);case "surface":{const types=[...new Set(r.members.map(m=>m.type||"Не указан"))];return types.length===1?types[0]:"Смешанные типы";}case "widget":return catalog[$("widgetType").value].name;case "status":return ({critical:"Ошибка",attention:"Предупреждение",pending:"Нет данных / ожидание",healthy:"Норма"})[state(r)[0]];case "point":return r.point||"Не назначена";default:return "";}}
-function groupSummary(entry){const count=entry.rows.reduce((n,r)=>n+r.members.length,0),bad=entry.rows.filter(problem).length;entry.counts.textContent=count+" поверхностей · "+entry.rows.length+" карточек · ";entry.problems.textContent=bad+" проблемных";entry.problems.classList.toggle("group-problems",bad>0);}
+function matrixPlural(n,forms){return n+" "+forms[n%100>=11&&n%100<=14?2:n%10===1?0:n%10>=2&&n%10<=4?1:2]}
+function groupSummary(entry){const count=entry.rows.reduce((n,r)=>n+r.members.length,0),bad=entry.rows.filter(problem).length;entry.counts.textContent=matrixPlural(count,["поверхность","поверхности","поверхностей"])+(count===entry.rows.length?"":" · "+matrixPlural(entry.rows.length,["карточка","карточки","карточек"]));entry.problems.textContent=bad?matrixPlural(bad,["проблемная","проблемные","проблемных"]):"";entry.problems.hidden=!bad;entry.problems.classList.toggle("group-problems",bad>0);}
 function updateGroupSummaries(){for(const entry of matrixGroups)groupSummary(entry)}
 function syncGroupButtons(){const groups=matrixGroups.map(e=>e.node);$("expandGroups").disabled=!groups.some(g=>!g.open);$("collapseGroups").disabled=!groups.some(g=>g.open);}
 function setGroupOpen(entry,open){entry.node.open=open;if(open)closedGroups.delete(entry.key);else closedGroups.add(entry.key)}
 function allGroups(open){for(const entry of matrixGroups)setGroupOpen(entry,open);saveGroups();syncGroupButtons();}
 function matrixPartitions(list,key){const bins=new Map();for(const r of list){const value=groupValue(r,key);if(!bins.has(value))bins.set(value,[]);bins.get(value).push(r)}return [...bins].sort(([a],[b])=>key==="status"?["Ошибка","Предупреждение","Нет данных / ожидание","Норма"].indexOf(a)-["Ошибка","Предупреждение","Нет данных / ожидание","Норма"].indexOf(b):a.localeCompare(b,"ru",{numeric:true}));}
-function buildMatrix(parent,list,dims,depth,path){if(depth===dims.length){const grid=el("div","grid");parent.append(grid);for(const r of list)renderCard(grid,r);return}const key=dims[depth];for(const [value,items] of matrixPartitions(list,key)){const next=[...path,[key,value]],group=el("details","matrix-group"),summary=el("summary"),counts=el("span","group-counts"),problems=el("span");summary.append(el("span","group-name",value),counts);counts.after(problems);const entry={node:group,key:JSON.stringify([primaryGroup,secondaryGroup,next]),rows:items,counts,problems};group.dataset.level=String(depth+1);group.open=!closedGroups.has(entry.key);group.append(summary);parent.append(group);matrixGroups.push(entry);groupSummary(entry);buildMatrix(group,items,dims,depth+1,next)}}
+function buildMatrix(parent,list,dims,depth,path){if(depth===dims.length){const grid=el("div","grid");parent.append(grid);for(const r of list)renderCard(grid,r);return}const key=dims[depth];for(const [value,items] of matrixPartitions(list,key)){const next=[...path,[key,value]],group=el("details","matrix-group"),summary=el("summary"),counts=el("span","group-counts"),problems=el("span");summary.append(el("span","group-name",value),counts,problems);const entry={node:group,key:JSON.stringify([primaryGroup,secondaryGroup,next]),rows:items,counts,problems};group.dataset.level=String(depth+1);group.open=!closedGroups.has(entry.key);group.append(summary);parent.append(group);matrixGroups.push(entry);groupSummary(entry);buildMatrix(group,items,dims,depth+1,next)}}
 // One delegated listener, no per-group closures retained by queued toggle events.
 $("main").addEventListener("toggle",event=>{const group=event.target;if(!group.isConnected||!group.classList.contains("matrix-group"))return;const entry=matrixGroups.find(e=>e.node===group);if(!entry||group.open===!closedGroups.has(entry.key))return;if(group.open)closedGroups.delete(entry.key);else closedGroups.add(entry.key);saveGroups();syncGroupButtons()},true);
 function currentStatusSignature(){return rows.map(r=>state(r)[0]).join("|")}
@@ -445,11 +539,11 @@ const matrixIndex=new Map(rows.map((r,i)=>[r.id,{i,search:r.members.flatMap(m=>[
 for(const type of [...new Set(inventory.map(r=>r.type||"Не указан"))].sort((a,b)=>a.localeCompare(b,"ru"))) $("surfaceFilter").add(new Option(type,type));
 const matrixFailed=new Set(),matrixByHost=new WeakMap();
 let matrixCountFrame=0,matrixSelection="",matrixFilterDirty=false,matrixHeaderObserver=null,matrixHeaderHeight=0;
-const matrixLabels={idle:"Вне окна / ожидание",loading:"Загрузка",active:"Смонтирован",error:"Ошибка монтажа",unsupported:"Не поддерживается",paused:"Отключён",external:"Другая среда"};
+const matrixLabels={idle:"Вне окна",loading:"Загрузка",active:"Смонтирован",error:"Ошибка монтажа",unsupported:"Не поддерживается",paused:"Отключён",external:"Другая среда"};
 function matrixCounters(){
   matrixCountFrame=0;if(location.hash!=="#widgets")return;
   $("matrixActive").textContent=String(matrixManager?.stats().active||0);
-  $("matrixErrors").textContent=String(matrixFailed.size);
+  $("matrixErrors").textContent=String(matrixFailed.size);$("matrixErrors").parentElement.dataset.hasErrors=String(matrixFailed.size>0);
   if(matrixFilterDirty){matrixFilterDirty=false;if($("previewFilter").value==="error")render()}
 }
 function queueMatrixCounters(){if(!matrixCountFrame&&location.hash==="#widgets")matrixCountFrame=requestAnimationFrame(matrixCounters)}
@@ -493,10 +587,14 @@ function render(){
   const signature=[$("env").value,$("widgetType").value,$("widgetStyle").value,$("compact").checked].join("|");
   if(signature!==matrixSignature){resetMatrix();matrixSignature=signature}
   setMatrixSize();
+  $("matrixEnvLabel").textContent=$("env").selectedOptions[0]?.textContent||"";
   const q=$("q").value.trim().toLocaleLowerCase("ru"),city=$("city").value,fmt=$("fmt").value,type=$("surfaceFilter").value,filter=$("previewFilter").value,problems=$("problems").checked;
   const filtered=rows.filter(r=>(!city||r.city===city)&&(!fmt||format(r)===fmt)&&(!type||matrixIndex.get(r.id).types.has(type))&&(!problems||problem(r))&&(!q||matrixIndex.get(r.id).search.includes(q))&&(filter!=="error"||matrixFailed.has(r.id))&&(filter!=="unsupported"||!supported.has(format(r))));
   const surfaces=filtered.reduce((n,r)=>n+r.members.length,0);
-  $("matrixTotal").textContent=String(inventory.length);$("summary").textContent=surfaces+" поверхностей · "+filtered.length+" карточек";
+  $("matrixTotal").textContent=String(inventory.length);$("summary").textContent=String(surfaces);
+  $("matrixSelectionDetail").textContent=matrixPlural(filtered.length,["карточка","карточки","карточек"]);
+  const activeFilters=[q,city,fmt,type,filter,problems].filter(Boolean).length;
+  $("filterCount").textContent=activeFilters?"("+activeFilters+")":"";$("clearFilters").hidden=!activeFilters;
   const next=JSON.stringify([dimensions(),filtered.map(r=>[r.id,...dimensions().map(k=>groupValue(r,k))])]);
   statusSignature=currentStatusSignature();
   if(next===matrixSelection){updateGroupSummaries();queueMatrixCounters();return}
@@ -530,8 +628,8 @@ function renderCard(grid,r){
   const footer=el("div","preview-footer");footer.append(status);
   card.append(name,ident,v,footer,info,dataState);paint(card,r);grid.append(card);
   if(!supported.has(format(r))){v.append(el("div","missing","Виджет для "+format(r)+" ещё не реализован"));previewState(entry,"unsupported");return}
-  const u=url(r),a=el("a","btn","Открыть");a.href=u;a.target="_blank";a.rel="noopener";a.dataset.matrixOpen=r.id;footer.append(a);
-  const links=el("details","linkbox");links.dataset.matrixLinks=r.id;links.append(el("summary","",r.members.length>1?"Ссылки · "+r.members.length+" поверхности":"Ссылки и программа HUIDU"));card.append(links);
+  const u=url(r),a=el("a","btn","Открыть ↗");a.href=u;a.target="_blank";a.rel="noopener";a.dataset.matrixOpen=r.id;footer.append(a);
+  const links=el("details","linkbox");links.dataset.matrixLinks=r.id;links.append(el("summary","",r.members.length>1?"Ссылки · "+r.members.length+" поверхности":"Ссылки HUIDU"));card.append(links);
   if($("compact").checked||!sameEnvironment(u)){v.append(el("span","meta",sameEnvironment(u)?"Предпросмотр отключён":"Другая среда — открыть отдельно"));previewState(entry,sameEnvironment(u)?"paused":"external")}
   else{previewState(entry,matrixFailed.has(r.id)?"error":"idle");matrixManager.add(v,nativeConfig(u))}
 }
@@ -554,6 +652,8 @@ $("main").addEventListener("click",e=>{
 let searchFrame=0;
 $("q").addEventListener("input",()=>{if(!searchFrame)searchFrame=requestAnimationFrame(()=>{searchFrame=0;render()})});
 for(const id of ["city","env","fmt","problems","compact","surfaceFilter","previewFilter"])$(id).addEventListener("input",render);
+$("matrixSettings").onclick=()=>{const open=$("matrixAdvanced").hidden;$("matrixAdvanced").hidden=!open;$("matrixSettings").setAttribute("aria-expanded",String(open));};
+$("matrixAdvanced").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();$("matrixAdvanced").hidden=true;$("matrixSettings").setAttribute("aria-expanded","false");$("matrixSettings").focus()}});
 $("clearFilters").onclick=()=>{for(const id of ["q","city","fmt","surfaceFilter","previewFilter"])$(id).value="";$("problems").checked=false;render()};
 $("size").oninput=setMatrixSize;
 $("reload").onclick=()=>{resetMatrix();render();refreshWeather()};
@@ -656,4 +756,4 @@ function exportDiagnostics(){
   const href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+"\n"],{type:"application/json"})),a=el("a");a.href=href;a.download="dce-diagnostics-"+CONSOLE_VERSION+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
 }
 
-function route(){const key=location.hash.slice(1);const page=sections[key]?key:"overview";if(page!=="laboratory")clearEmbed("labEmbed");if(page!=="configurator")clearEmbed("cfgEmbed");for(const ids of Object.values(sections))for(const id of ids)$(id).hidden=!sections[page].includes(id);for(const a of $("menu").querySelectorAll("a"))a.setAttribute("aria-current",a.hash==="#"+page?"page":"false");$("pageTitle").textContent=pages.find(p=>p[0]===page)[1];render();dataPages();if(page==="releases"||page==="overview"||page==="diagnostics")releases();if(page==="automation"||page==="overview"||page==="diagnostics")updateActions()}$("collapse").onclick=()=>{const v=document.querySelector(".shell").classList.toggle("collapsed");try{localStorage.setItem("dce-sidebar",v?"1":"0")}catch{}};try{document.querySelector(".shell").classList.toggle("collapsed",localStorage.getItem("dce-sidebar")==="1")}catch{}window.addEventListener("hashchange",route);route();refreshWeather();const weatherTimer=setInterval(refreshWeather,300000),actionsTimer=setInterval(updateActions,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateActions()});window.addEventListener("pagehide",e=>{if(e.persisted)return;clearInterval(weatherTimer);clearInterval(actionsTimer);matrixManager?.dispose();clearEmbed("labEmbed");clearEmbed("cfgEmbed");nativeHost.dispose();},{once:false});</script></html>
+function route(){const key=location.hash.slice(1);const page=sections[key]?key:"overview";if(page!=="laboratory")clearEmbed("labEmbed");if(page!=="configurator")clearEmbed("cfgEmbed");for(const ids of Object.values(sections))for(const id of ids)$(id).hidden=!sections[page].includes(id);for(const a of $("menu").querySelectorAll("a"))a.setAttribute("aria-current",a.hash==="#"+page?"page":"false");$("pageTitle").textContent=pages.find(p=>p[0]===page)[1];$("pageTitle").hidden=page==="widgets";render();dataPages();if(page==="releases"||page==="overview"||page==="diagnostics")releases();if(page==="automation"||page==="overview"||page==="diagnostics")updateActions()}$("collapse").onclick=()=>{const v=document.querySelector(".shell").classList.toggle("collapsed");try{localStorage.setItem("dce-sidebar",v?"1":"0")}catch{}};try{document.querySelector(".shell").classList.toggle("collapsed",localStorage.getItem("dce-sidebar")==="1")}catch{}window.addEventListener("hashchange",route);route();refreshWeather();const weatherTimer=setInterval(refreshWeather,300000),actionsTimer=setInterval(updateActions,300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateActions()});window.addEventListener("pagehide",e=>{if(e.persisted)return;clearInterval(weatherTimer);clearInterval(actionsTimer);matrixManager?.dispose();clearEmbed("labEmbed");clearEmbed("cfgEmbed");nativeHost.dispose();},{once:false});</script></html>
