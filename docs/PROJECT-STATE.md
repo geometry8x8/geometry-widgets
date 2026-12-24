@@ -2,9 +2,11 @@
 
 **Срез консоли: 24.12.2026 (Asia/Bishkek).** Нижние разделы отражают исторический срез 18.12.2026. Обновлять при смене статуса, релиза, архитектурного решения, приёмки или следующего шага. Не превращать в журнал всех коммитов. Состав: [widget-registry.json](widget-registry.json).
 
-## DCE Operations Console — 0.14.1-alpha (кандидат)
+## DCE Operations Console — 0.14.1-alpha (Staging)
 - Лаборатория: трёхколоночное рабочее пространство с настройками слева, нативным предпросмотром по центру и дополнительными параметрами/галереями/диагностикой справа. Предпросмотр остаётся в поле зрения при прокрутке на desktop; компактная сетка полей, адаптивная двухколоночная и одноколоночная раскладка. Изменение только Console; pinned Atmosphere 0.13.0-alpha, рабочие ссылки и прежний эфир не меняются.
-- Критерии: проверка 1920/1440/1024/390 px, пропорции, отсутствие горизонтального переполнения, прежние сценарии, журнал, галереи и освобождение нативного движка. Staging после CI и PR gate.
+- Критерии: проверка 1920/1440/1024/390 px, пропорции, отсутствие горизонтального переполнения, прежние сценарии, журнал, галереи и освобождение нативного движка. PASS: четыре viewport-теста, шесть лабораторий, 33 release gate tests. [DCE CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51407053512), [PR #29](https://github.com/geometry8x8/geometry-widgets/pull/29), [Publication Gate](https://github.com/geometry8x8/geometry-widgets/actions/runs/51407342722), [Pages](https://github.com/geometry8x8/geometry-widgets/actions/runs/51407491184). Source `ad671924a8f6ee066139fbe9920160093487ce3a`, landed `fd8931207b7d9062b21bf9cde78a5e24b2ec889c`. Landed tree идентичен проверенному; 3 изменения только в staging/console/. Production runtime и main неизменны.
+- Live Chrome после восстановления сессии: окно 1718×1263, три колонки, предпросмотр 296×889 px целиком видим, mounted=true, iframe=0, горизонтального переполнения нет. [Лаборатория](https://geometry8x8.github.io/geometry-widgets/staging/console/dashboard/#laboratory). Weather-data обновлялся штатным MET bot, не изменялся консольными релизами.
+- Следующий этап: диагностика и профилирование cold/warm, длительная ресурсная проверка, затем RC; только независимый Staging. 
 
 ## DCE Operations Console — независимый Staging 0.14.0-alpha
 - Консоль и движок имеют отдельные версии: 0.14.0-alpha / закреплённый Atmosphere 0.13.0-alpha. Новый изолированный артефакт предназначен для `staging/console/dashboard/`, отдельный manifest `staging/console/release.json`. Один исходный движок, отдельная публикационная копия зависимостей; нет второго движка в браузере. Канонические ссылки конфигуратора и лаборатории остаются `staging/widgets/` и `widgets/`. Погодный источник и URL HUIDU неизменны.
