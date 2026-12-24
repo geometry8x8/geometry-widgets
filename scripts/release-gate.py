@@ -1,5 +1,6 @@
 """Read-only tree verification + staging artifact generation. Never pushes refs."""
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -16,6 +17,10 @@ MANIFEST = "staging/release.json"
 CONSOLE_PREFIX = "staging/console/"
 CONSOLE_MANIFEST = CONSOLE_PREFIX + "release.json"
 CONSOLE_METADATA = "dashboard/console-release.json"
+DIRECTOR_PREFIX = "console/"
+DIRECTOR_MANIFEST = DIRECTOR_PREFIX + "release.json"
+DIRECTOR_METADATA = "dashboard/director-console-release.json"
+DIRECTOR_REGISTRY = "dashboard/director-registry.enc.json"
 APPROVAL = "release/approval.json"
 ROLLBACK = "release/rollback.json"
 # The pre-gate trial is documented in the 2026-12-17 operator approval.
@@ -138,6 +143,40 @@ def verify_console_staging(repo, source, baseline, candidate):
     require(json_file(repo, c, CONSOLE_MANIFEST) == m, "console manifest mismatch")
     return m
 
+def director_manifest(repo, source, baseline):
+    src, b = tree(repo, source), tree(repo, baseline)
+    require(CONSOLE_FILES | {DIRECTOR_METADATA, DIRECTOR_REGISTRY} <= src.keys(), "incomplete director source")
+    meta = json_file(repo, src, DIRECTOR_METADATA)
+    require(meta == {"schemaVersion": 1, "version": "1.0.0",
+                     "runtimeVersion": json_file(repo, src, "config/atmosphere.json")["version"]}, "invalid director metadata")
+    encrypted = json_file(repo, src, DIRECTOR_REGISTRY)
+    require(set(encrypted) == {"schemaVersion", "algorithm", "iv", "ciphertext"} and
+            encrypted["schemaVersion"] == 1 and encrypted["algorithm"] == "AES-256-GCM", "invalid encrypted registry envelope")
+    for k in ("iv", "ciphertext"):
+        require(isinstance(encrypted[k], str) and re.fullmatch(r"[A-Za-z0-9_-]+", encrypted[k]) is not None, "invalid encrypted registry encoding")
+    require(len(encrypted["iv"]) == 16 and 22 <= len(encrypted["ciphertext"]) <= 3000000,
+            "invalid encrypted registry length")
+    require(len(base64.urlsafe_b64decode(encrypted["iv"])) == 12, "invalid IV")
+    files = scope(src, True)
+    files[DIRECTOR_REGISTRY] = src[DIRECTOR_REGISTRY]
+    outside = {p: e for p, e in b.items() if not p.startswith(DIRECTOR_PREFIX)}
+    return {**meta, "environment": "director-console", "sourceCommit": source,
+            "publicationBaseline": baseline, "protectedTreeDigest": digest(outside),
+            "approval": "not approved for broadcast", "files": files}
+
+def verify_director(repo, source, baseline, candidate):
+    b, c = tree(repo, baseline), tree(repo, candidate)
+    m = director_manifest(repo, source, baseline)
+    require(parent(repo, candidate) == [baseline], "director candidate must be one commit on exact Pages baseline")
+    outside = lambda files: {p: e for p, e in files.items() if not p.startswith(DIRECTOR_PREFIX)}
+    require(outside(b) == outside(c), "director changed protected paths")
+    actual = {p[len(DIRECTOR_PREFIX):]: e for p, e in c.items()
+              if p.startswith(DIRECTOR_PREFIX) and p != DIRECTOR_MANIFEST}
+    require(actual == m["files"], "director bundle differs from tested source")
+    require(c[DIRECTOR_MANIFEST]["mode"] == "100644" and json_file(repo, c, DIRECTOR_MANIFEST) == m,
+            "director manifest mismatch")
+    return m
+
 def verify_approval(a, m, source, baseline, staging):
     require(a.get("schemaVersion") == 1 and a.get("version") == m["version"], "approval version mismatch")
     for key, expected in (("sourceCommit", source), ("stagingCommit", staging),
@@ -243,7 +282,22 @@ def verify_pr(repo, base, candidate):
         return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
         return verify_rollback(repo, base, candidate)
-    if b.get(CONSOLE_MANIFEST) != c.get(CONSOLE_MANIFEST):
+    if b.get(DIRECTOR_MANIFEST) != c.get(DIRECTOR_MANIFEST):
+        record = json_file(repo, c, DIRECTOR_MANIFEST)
+        if record.get("environment") == "director-console-disabled":
+            previous = json_file(repo, b, DIRECTOR_MANIFEST)
+            require(previous.get("environment") == "director-console", "no active director release")
+            expected = {"schemaVersion": 1, "version": previous["version"], "environment": "director-console-disabled",
+                        "sourceCommit": previous["sourceCommit"], "publicationBaseline": base}
+            require(record == expected, "invalid director disable record")
+            require({p: e for p, e in b.items() if not p.startswith(DIRECTOR_PREFIX)} ==
+                    {p: e for p, e in c.items() if not p.startswith(DIRECTOR_PREFIX)}, "director disable changed protected paths")
+            require({p for p in c if p.startswith(DIRECTOR_PREFIX)} == {DIRECTOR_MANIFEST}, "partial director disable")
+            m = record
+        else:
+            m = verify_director(repo, record["sourceCommit"], base, candidate)
+        kind = "director-console"
+    elif b.get(CONSOLE_MANIFEST) != c.get(CONSOLE_MANIFEST):
         record = json_file(repo, c, CONSOLE_MANIFEST)
         m = verify_console_staging(repo, record["sourceCommit"], base, candidate)
         kind = "staging"
