@@ -43,7 +43,7 @@ module.exports=async function widgetMatrix(browser,site){
   await go("overview");await page.waitForFunction(()=>!document.querySelector("#main .view")&&telemetry.pending===0&&Object.fromEntries(telemetrySummary())["Подписки времени"]===0);
   // Cold failure produces a real error; manual re-load after recovery clears/retries.
   let fail=true;await page.route("**/staging/console/widgets/*/atmosphere/index.html?*",r=>fail?r.fulfill({status:503,body:"unavailable"}):r.continue());
-  await page.goto(base+"#widgets");await page.waitForFunction(()=>Number(document.querySelector("#matrixErrors")?.textContent)>0);
+  await page.goto(base+"?fault=1#widgets");await page.waitForFunction(()=>Number(document.querySelector("#matrixErrors")?.textContent)>0);
   await page.selectOption("#previewFilter","error");assert.ok(await count()>0);
   fail=false;await page.locator("#clearFilters").click();await page.locator("#reload").click();await exact();assert.equal(await page.locator("#matrixErrors").innerText(),"0");
   assert.deepEqual(errors,[]);
