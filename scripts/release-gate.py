@@ -147,8 +147,17 @@ def director_manifest(repo, source, baseline):
     src, b = tree(repo, source), tree(repo, baseline)
     require(CONSOLE_FILES | {DIRECTOR_METADATA, DIRECTOR_REGISTRY} <= src.keys(), "incomplete director source")
     meta = json_file(repo, src, DIRECTOR_METADATA)
-    require(meta == {"schemaVersion": 1, "version": "1.0.0",
-                     "runtimeVersion": json_file(repo, src, "config/atmosphere.json")["version"]}, "invalid director metadata")
+    require(set(meta) == {"schemaVersion", "version", "runtimeVersion"} and
+            meta["schemaVersion"] == 1 and isinstance(meta["version"], str) and
+            re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", meta["version"]) and
+            meta["runtimeVersion"] == json_file(repo, src, "config/atmosphere.json")["version"], "invalid director metadata")
+    # Stable version promotion must not silently rotate the active registry.
+    # Same-version registry maintenance remains subject to the existing envelope/CI checks.
+    if DIRECTOR_MANIFEST in b:
+        previous = json_file(repo, b, DIRECTOR_MANIFEST)
+        if previous.get("environment") == "director-console" and previous.get("version") != meta["version"]:
+            require(src[DIRECTOR_REGISTRY] == b.get(DIRECTOR_PREFIX + DIRECTOR_REGISTRY),
+                    "director version change must preserve encrypted registry bytes")
     encrypted = json_file(repo, src, DIRECTOR_REGISTRY)
     require(set(encrypted) == {"schemaVersion", "algorithm", "iv", "ciphertext"} and
             encrypted["schemaVersion"] == 1 and encrypted["algorithm"] == "AES-256-GCM", "invalid encrypted registry envelope")
