@@ -1,3 +1,13 @@
+## 1.0.2 — Logo+ Frame Refinement (Stable)
+
+- Two symmetric graphite CSS frame bars connect the Logo+ cabinets visually; same gap and stage, no extra DOM or Runtime, both themes.
+- Staging accepted; director 1.0.2 published separately, encrypted registry and broadcast unchanged. Stable director version gate supports subsequent verified stable versions.
+
+## 1.0.1 — Surface Geometry Correction (Staging released)
+
+- Logo+ classification and native preview geometry corrected; 32 px-equivalent provisional visual gap in UI only. One Runtime, unchanged broadcast frame.
+- Director, broadcast and portable release remain pinned pending acceptance.
+
 # Product evolution (L2, compact history)
 
 - 0.8.x → 0.9.0/0.9.1: Atmosphere clock/weather, season/event visuals, Russian declension, layout and third format; approved baseline and controlled HUIDU trials.

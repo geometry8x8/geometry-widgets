@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-25-ai-ready",
+  "contextRevision": "2026-12-25-stable-1.0.2",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
@@ -16,7 +16,7 @@
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+    "publicationCommit": "7c235fa607bb9332a8f3785b734d801816ea3acd",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -32,17 +32,17 @@
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.0.0-rc.7",
+      "version": "1.0.2",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "78a269b6a47c5d512f4e75968e1d00ee865331b2"
+      "sourceCommit": "7f4f400f55e1534d2806876afa1f446265e5f41b"
     },
     "directorConsole": {
       "path": "console/dashboard/",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "console/release.json",
-      "sourceCommit": "b2cc18b4ab6b6d7bbaf09d250eec4cd0ec489d3c",
+      "sourceCommit": "2705ef24cd41edd345a198f79aa4b12a04428ea4",
       "registryEnvelope": "console/dashboard/director-registry.enc.json",
       "approval": "not approved for broadcast"
     }
@@ -59,7 +59,24 @@
       "widgets/448x1344/atmosphere/index.html",
       "widgets/480x1200/atmosphere/index.html",
       "widgets/480x1440/atmosphere/index.html"
-    ]
+    ],
+    "surfaceGeometry": {
+      "logoPlus": {
+        "format": "448x1344",
+        "topHeight": 192,
+        "bottomHeight": 1152,
+        "previewGapLogicalEquivalent": 32,
+        "gapStatus": "provisional UI only",
+        "previewFrame": {
+          "bars": 2,
+          "widthLogicalEquivalent": 18,
+          "insetLogicalEquivalent": 56,
+          "status": "provisional CSS only"
+        }
+      },
+      "otherFormats": "continuous LED",
+      "source": "core/native-host.js"
+    }
   },
   "source": {
     "console": "dashboard/index.html",
@@ -109,7 +126,7 @@
   ],
   "portable": {
     "publishedBlobCount": 296,
-    "sourcePublicationTree": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+    "sourcePublicationTree": "7c235fa607bb9332a8f3785b734d801816ea3acd",
     "retainedDirectories": [
       "assets",
       "brands",
@@ -158,7 +175,9 @@
       }
     ],
     "publishedFileIndex": "docs/archive/portable-files.json",
-    "statusOwner": "docs/PROJECT-STATE.md"
+    "statusOwner": "docs/PROJECT-STATE.md",
+    "previousSnapshot": "7f6422e3ce494c9aecc0554bbccffec1aab1ddbc",
+    "version": "1.0.2"
   },
   "context": {
     "L0": [

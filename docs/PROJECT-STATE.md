@@ -1,25 +1,25 @@
 # Current project state — authoritative status (L1)
 
-Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Last product change is director 1.0.0; this finalization is documentation/distribution only.
+Snapshot: 2026-12-25 (Asia/Bishkek). Exact release refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). Live release manifests override this snapshot.
 
 ## Status
-- DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging RC.7 preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
-- Registry reconciliation at release: 37 active surfaces (Bishkek 23 / Cholpon-Ata 12 / Balykchy 2); 36 preview cards (two Balykchy surfaces share one), 20 supported surfaces, 17 unsupported resolutions. 2 dismantled IDs and 7 active records without IDs excluded. Aggregate snapshot only; don't infer actual broadcast health.
-- Development complete for agreed console scope. No pending feature release. Maintain published branches/URLs; new functionality only under separately approved scope.
-- Product distribution: separate non-publishing branch based on exact Pages tree; static root, Staging compatibility copy, Console, release metadata and operational dependencies. Source CI and historical branches retained in development; no product version bump. See PORTABILITY.
+- DCE Operations Console 1.0.2 accepted by operator and deployed to director console and Staging Console. One native Runtime per visible preview; Logo+ 448x1344 only, two CSS graphite supports between 448x192 and 448x1152; provisional dimensions. Other formats continuous LED.
+- Director private URL and AES-GCM registry envelope unchanged by promotion. Registry reconciliation at original release: 37 active surfaces (23/12/2), 36 preview cards (Balykchy pair shares one), 20 supported surfaces, 17 unsupported resolutions; 2 dismantled IDs and 7 active rows without IDs excluded. Counts are historical reconciliation, not physical telemetry.
+- Broadcast Runtime independently remains approved 0.9.2-alpha. Legacy Staging runtime 0.13.0-alpha remains pinned. Neither broadcast, main, legacy Staging nor weather collector was changed.
+- Portable 1.0.2 snapshot is based on the exact published Pages tree, with static runtime scope and operational compatibility paths; no active workflows or engineering tests. Original 1.0.0 baseline retained in Git history. Branch path remains product/portable-1.0.0 for continuity. See PORTABILITY and published-file index.
 
-## Evidence (original release, not newly rerun)
-- [PR #38](https://github.com/geometry8x8/geometry-widgets/pull/38) merged; [exact-source CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51647673013), [publication gate](https://github.com/geometry8x8/geometry-widgets/actions/runs/51648457217), [Pages deploy](https://github.com/geometry8x8/geometry-widgets/actions/runs/51648539389) PASS. RC.7 [CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51642071088) and [Pages](https://github.com/geometry8x8/geometry-widgets/actions/runs/51642998560) PASS.
-- Original CI: 35 release-gate tests, synthetic 1000 surfaces/20 cities, 16/16 visible mounted; 180120 ms soak, 188 cycles, heap 3.30→4.46 MB, DOM 2144→2144, listeners 122→122; pending/subscriptions/errors=0 idle. These are synthetic, not SLA or physical acceptance.
-- Live Chrome 25 Dec: without key refused, 0 cards; correct key 37 surfaces/36 cards/17 unsupported, 8 sections, iframe=0, overflow=false, errors=0, no manual import. Earlier live acceptance covered both themes and viewport exact mount. Current report does not repeat private key or registry.
-- 24h real workstation observation NOT performed. Hardware HUIDU acceptance coverage is separate from console and not proven for all physical panels; operator reports existing deployment works. No claim of full 24h or universal device coverage.
-- First director rollback: disable console/ only via approved PR and disable manifest; synthetic gate exercised, no live rollback. Prior production/Stage baselines retained.
+## Evidence
+- Staging PR #45, exact-source CI [51815842929](https://github.com/geometry8x8/geometry-widgets/actions/runs/51815842929), publication gate [51816500345](https://github.com/geometry8x8/geometry-widgets/actions/runs/51816500345), Pages [51816576006](https://github.com/geometry8x8/geometry-widgets/actions/runs/51816576006) PASS; live light/dark browser geometry checked and operator accepted.
+- Director PR #48, source PR #46 [CI 51820032436](https://github.com/geometry8x8/geometry-widgets/actions/runs/51820032436), exact-source [CI 51820670962](https://github.com/geometry8x8/geometry-widgets/actions/runs/51820670962), publication [gate 51821359676](https://github.com/geometry8x8/geometry-widgets/actions/runs/51821359676) and [Pages 51821413980](https://github.com/geometry8x8/geometry-widgets/actions/runs/51821413980) successful. Engineering-only PR #47 separately authorized; old runtime gate rejected bootstrap by design; updated gate verified new director release. Nine paths inside console/ changed; encrypted envelope hash unchanged.
+- Synthetic protected browser CI: 37 records, wrong/missing key fail closed, all eight sections, no key or synthetic record in requests/storage, reload pass. Surface geometry 18 format/context/theme combinations; source PR 192 cycles/180265 ms soak. 36 release-gate tests. No real-key test required or performed at promotion. The original director 1.0.0 real-key validation counts remain historical.
+- Physical dimensions of supports and gap unverified; preview is not proof of LED display. 24-hour actual-workstation observation not performed. No SLA or universal hardware acceptance claimed.
+- Director rollback: exact previous tested source b2cc18b4ab6b6d7bbaf09d250eec4cd0ec489d3c with fresh current widgets baseline; preserve encrypted registry; publication gate verifies. No live rollback executed.
 
-## Remaining operation, not release blockers
-1. Operator shares private link only with intended recipient; observe on actual workstation for at least 24h, record resource trends/failure/recovery.
-2. Periodically reconcile approved source 03, encrypt updated inventory; do not invent IDs or create dummy surfaces. 7 active rows without IDs need reconciliation.
-3. Expand format support only on request, separately from stable console. 17 unsupported surfaces are catalog limits, not failures of physical devices.
-4. Optional administrative branch rulesets: PR/verifier exists; mandatory protection not configured at baseline. Do not enable or alter without authorization.
-5. Independent hosting migration requires endpoint rebinding and acceptance; not performed here.
+## Remaining operations
+1. Observe actual workstation for 24h and record resource trends/failure/recovery; share only intended private capability link.
+2. Reconcile approved inventory periodically (7 active rows without IDs); no invented surfaces.
+3. Expand format support or change physical broadcast only on separate request/approval. 17 unsupported surfaces are catalog limitations.
+4. Independent host migration and actual HUIDU acceptance require separate testing; not performed.
+5. Temporary branches cleaned through explicitly approved archival procedure; consult live refs and tags, not the pre-cleanup audit.
 
-Historical detailed evidence (including superseded plans): [archive index](archive/README.md). Never read old state as current.
+Historical evidence: [archive index](archive/README.md). Historical root and legacy Staging copies remain pinned and may retain old labels. Main README corrected via PR #42; do not modify broadcast copies for a console-only release.
