@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.0.2",
   "runtimeVersion": "0.13.0-alpha",
   "environment": "director-console",
-  "sourceCommit": "b2cc18b4ab6b6d7bbaf09d250eec4cd0ec489d3c",
-  "publicationBaseline": "20977c353178bb9fcefda977451556f97588e256",
-  "protectedTreeDigest": "9b8cbe9cc08d23b4ab80bb876366501c7c32d420d9cd0087bfca6367dc88fb5b",
+  "sourceCommit": "2705ef24cd41edd345a198f79aa4b12a04428ea4",
+  "publicationBaseline": "531e0fde8ef7a8e02df9b84e5b5d72131946a4ac",
+  "protectedTreeDigest": "879152ef8136cbba91df910158aa1f4e70c0fc6811a4a9cb201e7cd5f80bd0b9",
   "approval": "not approved for broadcast",
   "files": {
     "assets/backgrounds/kgz/candidates.json": {
@@ -196,7 +196,7 @@
     "core/native-host.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "1f7bc05116961de64d28b87712b9ff17fd58a68f"
+      "sha": "2c64ec43be10b75565ab161cf161a88d37eacb94"
     },
     "core/shared-resources.js": {
       "mode": "100644",
@@ -213,10 +213,15 @@
       "type": "blob",
       "sha": "0245351c2e58c00450d6e5e6b8c009430c7646ca"
     },
+    "dashboard/director-registry.enc.json": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a39fb9cfd06b4b4dfcd0681373aea9e4aa6acce5"
+    },
     "dashboard/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "4e339fe980ccf403c55b7fddd6d8bd2c6548d7ff"
+      "sha": "11734f4c240c85611e9c2d1f66bd5c71bd370738"
     },
     "dashboard/lab-native.js": {
       "mode": "100644",
@@ -336,12 +341,12 @@
     "widgets/480x1200/atmosphere/README.md": {
       "mode": "100644",
       "type": "blob",
-      "sha": "a118edfba336b141139204c92643d536edf19ac0"
+      "sha": "d3fcce1bc63c9787f8ba85b04a0ed5c977746052"
     },
     "widgets/480x1200/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "b5e43ec8a10790dc75c6767f43cd9506123a7829"
+      "sha": "c7fa35f1b34f37ba3b39970f646a4904e7a97dc2"
     },
     "widgets/480x1200/atmosphere/layout.css": {
       "mode": "100644",
@@ -351,27 +356,22 @@
     "widgets/480x1200/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "d0c808cd3b7612fb40dc1987a2ba0c9c99c9471a"
+      "sha": "cc54b685474353c0e6d416a29f8ef47988044e5e"
     },
     "widgets/480x1440/atmosphere/README.md": {
       "mode": "100644",
       "type": "blob",
-      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b"
+      "sha": "fc4053bce19453207647d8d3feb8e2ba36760d41"
     },
     "widgets/480x1440/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "642161037a845c0c84b05f2301b83da367080aa6"
+      "sha": "ebcd2b8a07dbca18ecf1d92ee966d58dfd7a73e6"
     },
     "widgets/480x1440/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "e051f2dc50ca3e720150501e93221a894976f66c"
-    },
-    "dashboard/director-registry.enc.json": {
-      "mode": "100644",
-      "type": "blob",
-      "sha": "a39fb9cfd06b4b4dfcd0681373aea9e4aa6acce5"
+      "sha": "29e9d5c4a0eec2fb8f783d3277d27603c2f9da89"
     }
   }
 }
