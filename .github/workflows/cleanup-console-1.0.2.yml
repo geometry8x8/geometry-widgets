@@ -1,0 +1,88 @@
+name: One-time scoped 1.0.2 branch archive
+on:
+  push:
+    branches: [ci/cleanup-console-1.0.2]
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/ci/cleanup-console-1.0.2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify PRs, archive exact SHA and delete only leased temporary refs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          prefix=archive/2026-12-25
+          service=ci/cleanup-console-1.0.2
+          test "$GITHUB_REF" = "refs/heads/$service"
+          test "$GITHUB_REPOSITORY" = geometry8x8/geometry-widgets
+          remote_sha() { git ls-remote --refs origin "$1" | awk '{print $1}'; }
+          archive() {
+            local sha="$1" tag="$2" existing
+            test "$(git cat-file -t "$sha")" = commit
+            existing="$(remote_sha "refs/tags/$tag")"
+            if [[ -z "$existing" ]]; then git push origin "$sha:refs/tags/$tag"; else test "$existing" = "$sha"; fi
+            test "$(remote_sha "refs/tags/$tag")" = "$sha"
+            printf 'Verified tag %s -> %s\n' "$tag" "$sha"
+          }
+          mapfile -t records <<'END_REFS'
+          41 fix/console-1.0.1-surface-geometry b2e701de772ade6934b3948e2ee679025a6fa5f3 development
+          42 docs/main-surface-classification 30c2be9aee70981e608b74fc43ce6d3a800b57bd main
+          43 release/console-1.0.1-staging 1b2a3a5ce9553f08052c661a8c7207fdc0aad69d widgets
+          44 fix/console-1.0.2-logo-plus-frame be9d72aeabd2947e2a7a168570d12b904582d19d development
+          45 release/console-1.0.2-staging 3cde18dc44ec6f98c7c5e79e69ec41d0289d7e0a widgets
+          46 release/director-1.0.2-source 5f05a59e09d5d5f64677d2f3b1be30a670e1f16a development
+          47 ci/director-stable-release-gate 9ee55b4fb31a1455476e09363ebdd20723ca4b52 widgets
+          48 release/director-1.0.2 0a11361c1ed2ec9ec4466f6b8d4a68752d039ae7 widgets
+          49 docs/finish-console-1.0.2 12396bfa4f88aaae71fdf07995cd3efcb12284ee development
+          50 release/portable-1.0.2 055e0b3a9e4fcd3e18f8aff9709c2823635c5437 product/portable-1.0.0
+          END_REFS
+          # Require every listed PR to have been merged from its exact tip into the expected permanent branch.
+          open="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref')"
+          leases=()
+          deletes=()
+          for record in "${records[@]}"; do
+            read -r pr branch sha base <<< "$record"
+            case "$branch" in main|development|widgets|weather-data|product/*) exit 1;; esac
+            test "$(remote_sha "refs/heads/$branch")" = "$sha"
+            if grep -Fxq -- "$branch" <<< "$open"; then echo "Open PR uses $branch"; exit 1; fi
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" | jq -e --arg branch "$branch" --arg sha "$sha" --arg base "$base" '.merged == true and .head.ref == $branch and .head.sha == $sha and .base.ref == $base' >/dev/null
+            leases+=("--force-with-lease=refs/heads/$branch:$sha")
+            deletes+=(":refs/heads/$branch")
+          done
+          if grep -Fxq -- "$service" <<< "$open"; then exit 1; fi
+          test "$(remote_sha "refs/heads/$service")" = "$GITHUB_SHA"
+          old=7f6422e3ce494c9aecc0554bbccffec1aab1ddbc
+          git merge-base --is-ancestor "$old" origin/product/portable-1.0.0
+          archive "$old" "$prefix/portable-1.0.0-baseline"
+          for record in "${records[@]}"; do
+            read -r pr branch sha base <<< "$record"
+            archive "$sha" "$prefix/$branch"
+          done
+          archive "$GITHUB_SHA" "$prefix/$service"
+          # Recheck open PRs before deleting and use exact compare-and-delete leases in one atomic push.
+          open="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref')"
+          for record in "${records[@]}"; do
+            read -r pr branch sha base <<< "$record"
+            if grep -Fxq -- "$branch" <<< "$open"; then exit 1; fi
+            test "$(remote_sha "refs/heads/$branch")" = "$sha"
+            test "$(remote_sha "refs/tags/$prefix/$branch")" = "$sha"
+          done
+          git push --atomic "${leases[@]}" origin "${deletes[@]}"
+          for record in "${records[@]}"; do
+            read -r pr branch sha base <<< "$record"
+            test -z "$(remote_sha "refs/heads/$branch")"
+            test "$(remote_sha "refs/tags/$prefix/$branch")" = "$sha"
+          done
+          test "$(remote_sha "refs/tags/$prefix/$service")" = "$GITHUB_SHA"
+          git push "--force-with-lease=refs/heads/$service:$GITHUB_SHA" origin ":refs/heads/$service"
+          test -z "$(remote_sha "refs/heads/$service")"
+          echo 'All 10 exact temporary tips archived; service branch removed; prior portable baseline archived.'
