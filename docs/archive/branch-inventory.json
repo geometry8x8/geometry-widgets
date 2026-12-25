@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "2026-12-25",
+  "branchCount": 44,
+  "branches": [
+    {
+      "name": "ci/publication-gate-candidate",
+      "head": "e0776204b8f296915ea3bb9294d06202dded8d98",
+      "entries": 203,
+      "blobs": 143,
+      "role": "gate-evidence"
+    },
+    {
+      "name": "ci/publication-gate-test",
+      "head": "7cc79ff2a017b4060dbc03061a5c75d017ae9f5c",
+      "entries": 201,
+      "blobs": 142,
+      "role": "gate-evidence"
+    },
+    {
+      "name": "development",
+      "head": "6a5c1e2d9a8535341333f32d58a79ddf94beed40",
+      "entries": 149,
+      "blobs": 114,
+      "role": "engineering"
+    },
+    {
+      "name": "feat/atmosphere-480x1440",
+      "head": "e2e3c51060cf694e6a9ff8b416e7a2244be55222",
+      "entries": 127,
+      "blobs": 94,
+      "role": "historical-feature-or-fix"
+    },
+    {
+      "name": "feat/runtime-lifecycle",
+      "head": "2804f0d4f8b3faf23e08c3371e0ff5d8fb02db2f",
+      "entries": 138,
+      "blobs": 104,
+      "role": "historical-feature-or-fix"
+    },
+    {
+      "name": "feat/weather-exact-points",
+      "head": "a7454b931f33bdb9ccd36279a9dc1f9b02ddab21",
+      "entries": 129,
+      "blobs": 96,
+      "role": "historical-feature-or-fix"
+    },
+    {
+      "name": "feat/weather-point-consumer",
+      "head": "73e09854a2291d58c7c7a597aab2bcc2f0297d8f",
+      "entries": 127,
+      "blobs": 94,
+      "role": "historical-feature-or-fix"
+    },
+    {
+      "name": "fix/atmosphere-countdown-ru-forms",
+      "head": "730bccc6064eeeb7366c7f1f1dc9efee859a16c4",
+      "entries": 127,
+      "blobs": 94,
+      "role": "historical-feature-or-fix"
+    },
+    {
+      "name": "fix/weather-reliability",
+      "head": "4b412041399eae72712f96def24a17f659d8f7d5",
+      "entries": 127,
+      "blobs": 94,
+      "role": "historical-feature-or-fix"
+    },
+    {
+      "name": "main",
+      "head": "6761374fb70874c16fd28b831331186354719b94",
+      "entries": 129,
+      "blobs": 96,
+      "role": "approved-source"
+    },
+    {
+      "name": "production/v0.8.5",
+      "head": "77c210317ca4eee3efa540abae52df5a8ebae255",
+      "entries": 106,
+      "blobs": 73,
+      "role": "rollback-baseline"
+    },
+    {
+      "name": "release/atmosphere-480-staging",
+      "head": "9459154fc53e0d2645069b78771ddaa9f82bf38c",
+      "entries": 200,
+      "blobs": 142,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-0.14.0-alpha-staging",
+      "head": "22ea0d7f97f1ecbc2c10bab7cc3aebfc580a5e6f",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-0.14.1-alpha-staging",
+      "head": "692233de36e0d9bcb8ef22f622de5fd0415b9a10",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-0.15.0-alpha-staging",
+      "head": "fe10c0bed92130935a660cccda849af145964fc3",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.1-staging",
+      "head": "14030454cc802049d99a22e55c361f878f4e72e5",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.2-staging",
+      "head": "ae564a3236b9fb8beea3479ceeb9bfe2537fe111",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.3-staging",
+      "head": "0dcf5d676c32132effd34eef56527d48ab4ab1ce",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.4-staging",
+      "head": "7ba4fae8bfaecab9c70d438f8502e4359fe7c07f",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.5-staging",
+      "head": "43eeb0b2c295684b5f61e7ec5de026238af0f4d3",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.6-staging",
+      "head": "e028910372b2c591341151e2a7cc766d0d64163f",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/console-1.0.0-rc.7-staging",
+      "head": "cbac7e3082dcd2bb5121cec06d8c3cd2c7093313",
+      "entries": 330,
+      "blobs": 233,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/director-console-1.0.0",
+      "head": "3321629095c9ac39982e36dc5bd0ed47d4a950a4",
+      "entries": 435,
+      "blobs": 307,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/production-0.9.2-alpha",
+      "head": "217949abde23fdee6ed54d36a0f4f599f00fbe9f",
+      "entries": 216,
+      "blobs": 152,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/retire-obsolete-formats",
+      "head": "3830dbb29fb26f0da9a42d3e80da92df2520bf1c",
+      "entries": 195,
+      "blobs": 139,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-0.9.2-alpha",
+      "head": "3e7808cbe8df202a79f8affd88b72dea13efdf5a",
+      "entries": 216,
+      "blobs": 152,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.10.0-alpha",
+      "head": "3568b8e728bec97df19ca6e2650939f933d7f6cc",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.10.0-alpha-r2",
+      "head": "747c5dde48a188fc38d831689b24a6b3667ddb58",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.10.1-alpha",
+      "head": "78719060ed6493b741eb87726e110a5ecf38fd9e",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.11.0-alpha",
+      "head": "33c05454e2632894e8958b4c1e6268ea0ed2f276",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.11.1-alpha",
+      "head": "f108810837a4d804d707571b239a79ce803925dc",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.12.0-alpha",
+      "head": "85de3327f40668de8fbf922e1252e46ec5f0c77f",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-dce-console-0.13.0-alpha",
+      "head": "b05508217f4d5b1d5120f10ebcc5f5fd72497ac5",
+      "entries": 226,
+      "blobs": 160,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release/staging-weather-points",
+      "head": "3151b6ddc1671544b41cd7a4208fe3b390d03c01",
+      "entries": 216,
+      "blobs": 152,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-0.9.0-alpha",
+      "head": "a9bde7b5a60fd720465447dd7905c3ca4292eaca",
+      "entries": 206,
+      "blobs": 146,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-0.9.0-alpha-source",
+      "head": "54c9c602dfe8e14086517be96851a198a3e7926d",
+      "entries": 122,
+      "blobs": 91,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-480x1440-production",
+      "head": "3e0d54d537f17ee4c664a0c8a9c943ab63321e24",
+      "entries": 216,
+      "blobs": 152,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-480x1440-source",
+      "head": "5f362832ba8b6d6abe5a03f067ac177ef9172b7b",
+      "entries": 127,
+      "blobs": 94,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-480x1440-staging",
+      "head": "3537f28555ebd704f30df424e827408369fef8af",
+      "entries": 211,
+      "blobs": 149,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-v0.9.1-alpha-production",
+      "head": "c53daa4c3376c8d2006021f2a12d09470a039804",
+      "entries": 216,
+      "blobs": 152,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-v0.9.1-alpha-source",
+      "head": "fcd546e5c855c70537d0656227ca8e379894cfff",
+      "entries": 127,
+      "blobs": 94,
+      "role": "release-evidence"
+    },
+    {
+      "name": "release-candidate/atmosphere-v0.9.1-alpha-staging",
+      "head": "8aae70eec46b6529423ac0fa51459ba9a88852b6",
+      "entries": 216,
+      "blobs": 152,
+      "role": "release-evidence"
+    },
+    {
+      "name": "weather-data",
+      "head": "2a13027d094eb4f02dda57a8ecf70df16ecaaad0",
+      "entries": 3,
+      "blobs": 3,
+      "role": "generated-data"
+    },
+    {
+      "name": "widgets",
+      "head": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+      "entries": 435,
+      "blobs": 307,
+      "role": "publication"
+    }
+  ]
+}

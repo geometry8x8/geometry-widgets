@@ -1,31 +1,22 @@
-# GEOMETRY DCE — инструкции для ИИ и разработчиков
+# GEOMETRY DCE — agent entry point (L0)
 
-Это общий обязательный маршрут работы с репозиторием. Язык взаимодействия и документации — русский; идентификаторы кода и Git — английские. Не копировать историю чата в код.
+Language: Russian for operator-facing text; English for code/Git identifiers. This repository is a delivered product under maintenance, not an invitation to implement new features.
 
-## 1. Быстрый вход (до чтения кода)
-1. Прочитать этот файл и [docs/PROJECT-STATE.md](docs/PROJECT-STATE.md): активная версия, окружения, ограничения, следующий шаг.
-2. Выбрать нужный виджет в [docs/widget-registry.json](docs/widget-registry.json). Для его устройства и зависимостей открыть только соответствующий раздел [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-3. Перед правкой прочитать относящиеся к задаче правила [docs/ENGINEERING.md](docs/ENGINEERING.md), проверить текущие HEAD веток и diff. При изменении публикации — также [docs/release-protocol.md](docs/release-protocol.md).
-4. Читать целевые файлы и их непосредственных потребителей; не выгружать все дерево, историю коммитов, изображения, весь weather.json, base64 из icons.js или архивные журналы без необходимости. Для больших файлов сначала размер, список функций, поиск по символам, диапазоны строк. Не повторять уже прочитанное.
-5. При противоречии состояние подтверждать кодом, конфигурацией, Git ref и результатами тестов. Запись о прежнем релизе не подтверждает текущий. Не выдумывать проверки, разрешения и показатели.
+## Context budget and reading order
+1. Read this file (L0), then [AI-CONTEXT.md](AI-CONTEXT.md) and [docs/PROJECT-STATE.md](docs/PROJECT-STATE.md) (L1). For structured queries use [PROJECT-MANIFEST.json](PROJECT-MANIFEST.json) instead of repeating the prose. Target L0+L1 ≤ 4,000 tokens, model-dependent.
+2. Choose one task row in AI-CONTEXT; open only listed L2 section(s). At L3 inspect relevant code symbols, imports, callers, configuration, nearby tests. Use ranges/search; avoid loading all HTML/JS, image data, icon payloads, ciphertext or weather records.
+3. L4: Git history, branch inventory, old reports and CI logs only when diagnosing drift, comparing releases or recovering a baseline. Do not read the historical project-state in normal onboarding.
+4. Check branch HEAD and relevant version files before writing. If documented snapshot differs, verify specific live manifest/ref/CI. Do not re-audit unchanged facts each turn. Prefer code/config and published release manifests to summaries; label evidence, inference and open items.
 
-## 2. Границы изменения
-- Проект — статический DCE на GitHub Pages, не корпоративный сайт и не HUIDU CMS. Без отдельного сервера, платного API, обязательных внешних библиотек или усложнения сборки без согласования.
-- Разработка: `development`; утверждённый исходник: `main`; публикация: `widgets` (корень — эфир, `staging/` — проверка); `weather-data` меняет только коллектор. Не путать ветку widgets и каталог widgets/.
-- Постоянные эфирные URL, разрешение, рабочий контракт параметров, источник времени, погодная периодичность, оригинальная ёлка Адилета и утверждённый дизайн защищены. Изменения эфирного поведения — после явного разрешения оператора и тестов. Документацию можно менять без выкладки runtime.
-- Обязательные release gates G0–G6: development → testing → staging → acceptance → замороженный RC с явным согласованием → production → проверка/откат. Ни один непроверенный/несогласованный runtime или конфигурация не попадает в эфир, даже при небольшом изменении. Не считать запуск теста/preview подтверждением физической приёмки. Подробности в [release-protocol.md](docs/release-protocol.md).
-- Целевой контракт: одна точка входа на разрешение, `widget=<id>` (строго один конкретный виджет) или `widget=random` (один случайно выбранный допустимый виджет на новый показ). Hold/Refresh определяет только HUIDU Cloud; DCE не устанавливает длительность и не сменяет тип внутри слота. Сохранять рабочие прямые URL. [COMPOSITION.md](docs/COMPOSITION.md); не обещать ротацию на каждый эфирный показ без доказанного жизненного цикла HUIDU.
-- Импорт фотографий только через ручной сценарий в development, без автоматического push в исходник или эфир. Устаревший workflow прямой публикации удалён из исходных веток; ручной импорт и review лицензий сохранены.
-- Сохранять рабочий виджет и лабораторию Atmosphere 448×1344. Новые форматы разрабатывать на базе общих компонентов в отдельных каталогах. Не заменять staging копией эфира и наоборот. Не удалять файлы/ветки, не делать force-push, массовую переорганизацию или миграцию без проверки и согласования.
-- Публичный репозиторий: не добавлять внутренние ID поверхностей, точные координаты объектов из инвентаря, токены, персональные данные, ключи, коммерческие данные. Координаты для примеров — синтетические или укрупнённые погодные клетки; реальные ссылки остаются в HUIDU/внутреннем реестре.
+## Non-negotiable boundaries
+- Work in development or task branch targeting development; product/portable-1.0.0 is a distributable snapshot, not a deployment branch. main is approved production source; widgets is Pages publication (root = broadcast, staging/ = staging, console/ = protected console). weather-data is collector-owned. Do not merge entire trees between them.
+- No change to broadcast URI, resolution/layout, query semantics, time/weather contracts, brand assets, deployed Stage/Console, encryption or data branch without explicit scoped authorization. Publication to widgets must use existing exact-source CI and PR gate; never bypass it. Never force-push, delete branches or move baselines as cleanup.
+- No plaintext real registry, personal/private surface identifiers, real operational links, key, full access URL, tokens or secrets in Git, logs, screenshots or CI. Use synthetic records, aggregate statistics. Do not decrypt the real registry merely to orient yourself.
+- Console is browser preview, not physical LED telemetry. No invented signals; N/A for unavailable. Keep native previews, viewport lifecycle, shared cache, no iframe for current console, no new heavy dependency. User-visible technical language in Russian where natural.
+- Distinguish actual runtime from target concepts and tests from real HUIDU operation. No 24h/SLA claim without evidence.
 
-## 3. Рабочий цикл
-- Зафиксировать цель, границы, затронутые модули, критерии приёмки и риск для эфира. Разделять рефакторинг, поведение, данные и документацию.
-- Минимальный проверяемый diff: модульная реализация, совместимость с HUIDU, конфигурация отдельно от логики, без копирования одинакового кода; новая абстракция после появления обоснованной потребности.
-- Использовать [CI-CD.md](docs/CI-CD.md): зелёный DCE CI, точный source SHA, подготовить staging artifact, verify-staging / verify-production до обновления Pages; PR в widgets с зелёным Publication candidate integrity, squash и сравнением landed tree. Аварийный rollback только к точному предыдущему утверждённому baseline. Read-only gate проверен и установлен, не осуществляет deploy и пока не enforced ruleset; обход запрещён.
-- Перед коммитом: проверить синтаксис изменённых JS/JSON/Python, ссылки/ресурсы, выполнить применимые тесты, в том числе `node scripts/test-startup.cjs .` при влиянии на Atmosphere. Сравнить с предыдущим baseline; не запускать сборщик MET на каждый тест. Отдельно фиксировать симуляцию, браузер и реальный контроллер.
-- При изменении runtime/кэшируемой конфигурации обновить согласованную версию, query-токены, метки лаборатории, manifest staging и запись состояния. Документационный коммит не повышает версию виджета.
-- Проверить diff и HEAD перед записью; атомарный тематический коммит (docs:, feat:, fix:, perf:, test:, refactor:, chore:, release:). Не публиковать development напрямую в корень Pages.
-- Завершение: обновить PROJECT-STATE только если изменилось состояние, registry при изменении состава/статуса, профильную документацию и ссылку на доказательство; отметить сделанное, остаток, тесты/ограничения и следующий конкретный шаг. Не оставлять долгий журнал в AGENTS.md.
-
-Подробности: [стандарт разработки](docs/ENGINEERING.md), [публикация и откат](docs/release-protocol.md), [аудит и очистка](docs/repository-audit-20261218.md).
+## Change protocol and closure
+- Make minimal scoped change. Read engineering rules and release protocol on source branch only if relevant. Preserve existing links, version/cache pins and fallbacks; new features require request.
+- Test the changed scope (docs: links/JSON/ref integrity; code: applicable regression, CI, browser; broadcast changes: documented actual-device acceptance). Do not call MET for ordinary tests. Report what was and was not run.
+- Update the canonical owner of a changed fact: state for status/acceptance, manifest for version/ref/path inventory, architecture for contracts, decisions for rationale. Update only affected docs; archive superseded evidence, never append a daily log to state. No version bump for documentation.
+- End with branch/commit, scope, evidence, residual risks and next action. Do not publish a new release simply because documentation was changed.

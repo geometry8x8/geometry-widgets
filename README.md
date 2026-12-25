@@ -1,28 +1,30 @@
 # GEOMETRY DCE — Dynamic Content Engine
 
-Платформа динамических HTML-виджетов для цифровых рекламных поверхностей «Геометрии» (DOOH / HUIDU). Виджеты размещаются отдельно от корпоративного сайта, работают через GitHub Pages; отдельный сервер и платные источники данных не требуются.
+Static DOOH widget platform for HUIDU and DCE Operations Console. The console is delivered and in maintenance; the broadcast runtime has its own approval/version lifecycle.
 
-## Начать работу
-- [Текущее состояние и следующий шаг](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/PROJECT-STATE.md) — актуальный контекст разработки.
-- [AGENTS.md](https://github.com/geometry8x8/geometry-widgets/blob/main/AGENTS.md) — обязательный рабочий маршрут ИИ и разработчика.
-- [Реестр виджетов (JSON)](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/widget-registry.json) — состав, разрешения, статус, входные файлы, лаборатории.
-- [Архитектура и карта кода](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/ARCHITECTURE.md) — что менять для конкретной задачи.
-- [Стандарт инженерной работы](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/ENGINEERING.md) — код, проверки, производительность, документация.
-- [Аудит репозитория](https://github.com/geometry8x8/geometry-widgets/blob/main/docs/repository-audit-20261218.md) — кандидаты на очистку, технический долг.
+## Start here
+- AI or developer: [AGENTS.md](AGENTS.md) → [AI-CONTEXT.md](AI-CONTEXT.md) → [current state](docs/PROJECT-STATE.md).
+- Machine-readable baseline, branches and release inputs: [PROJECT-MANIFEST.json](PROJECT-MANIFEST.json).
+- Operator: [operations](docs/OPERATIONS.md) · [security](docs/SECURITY.md).
+- Product transfer: [portability](docs/PORTABILITY.md) · [repository map](docs/REPOSITORY-MAP.md).
+- Architecture: [architecture](docs/ARCHITECTURE.md) · [decisions](docs/DECISIONS.md) · [history](CHANGELOG.md).
+- Asset attribution: licenses/ in the respective runtime root.
 
-## Виджеты и инженерные инструменты
-| Назначение | Разрешение | Статус | Ссылка |
-|---|---|---|---|
-| Logo+ Atmosphere | 448×1344 | Основной виджет, контролируемая эксплуатация (alpha) | [Документация](widgets/448x1344/atmosphere/README.md) · [Test Lab](https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/test-lab.html) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/448x1344/atmosphere/test-lab.html) |
-| Logo+ Atmosphere | 480×1200 | Контролируемая эксплуатация (alpha) | [Документация](widgets/480x1200/atmosphere/README.md) · [Виджет](https://geometry8x8.github.io/geometry-widgets/widgets/480x1200/atmosphere/) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/480x1200/atmosphere/test-lab.html) |
-| Logo+ Atmosphere | 480×1440 | Контролируемая эксплуатация (alpha) | [Документация](widgets/480x1440/atmosphere/README.md) · [Виджет](https://geometry8x8.github.io/geometry-widgets/widgets/480x1440/atmosphere/) · [Staging Lab](https://geometry8x8.github.io/geometry-widgets/staging/widgets/480x1440/atmosphere/test-lab.html) |
+## Where to work
+| Ref | Role |
+|---|---|
+| development | Canonical AI context, engineering source, CI/regression and historical evidence |
+| product/portable-1.0.0 | Static distribution of published product, without engineering CI/test scripts |
+| widgets | Published Pages tree; DO NOT merge development or product wholesale |
+| main | Approved broadcast source (default GitHub branch; its older docs are historical relative to development) |
+| weather-data | Independent generated weather snapshots |
 
-[Публичная галерея](https://geometry8x8.github.io/geometry-widgets/) содержит ссылки на виджет и лаборатории; использовать **рабочий URL** виджета без тестовых параметров. Локальный часовой пояс, геоданные и бренд задаются по реальной поверхности; точные данные внутренних объектов здесь не публикуются.
+Current versions, provenance and scope are in PROJECT-MANIFEST.json; no release version is assigned by this README. The product branch has no new Pages deployment; download/clone that branch for transfer. Existing links are unchanged.
 
-## Эксплуатация
-- [HUIDU Logo+ — настройка эфира](docs/logo-plus-deployment.md) (первичный пилот, применить текущие уточнения из PROJECT-STATE).
-- [Приёмка на контроллерах](docs/huidu-acceptance.md).
-- [Публикация staging, production и откат](docs/release-protocol.md).
-- [Погодные данные](licenses/weather-data.md) · [визуальные ресурсы](licenses/atmosphere-assets.md) · [библиотека фотографий](licenses/visual-library.md).
+## Live entry points (no access key)
+- Production: https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/ (other formats: 480x1200, 480x1440).
+- Staging Console: https://geometry8x8.github.io/geometry-widgets/staging/console/dashboard/
+- Director console: https://geometry8x8.github.io/geometry-widgets/console/dashboard/ (requires complete private link from operator; never store it here).
+- For local copy, serve via HTTP on localhost or HTTPS, not file://. Keep directory layout; see portability. Do not assume external services or HUIDU will work offline.
 
-Ветки: `main` — утверждённый исходник; `development` — разработка; `widgets` — GitHub Pages (production + staging); `weather-data` — автоматически обновляемый JSON. Архивный baseline указан в PROJECT-STATE. Текущая эксплуатационная версия не означает завершённую аппаратную приёмку.
+No registry secret, private access link or plaintext inventory is distributed. A preview does not establish physical LED health.
