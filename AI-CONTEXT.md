@@ -22,6 +22,7 @@ Read after AGENTS.md. This is a routing summary, not a second status ledger. Ver
 | New surface / inventory | docs/OPERATIONS.md, docs/SECURITY.md | encrypted envelope/schema; never public plaintext |
 | Release / rollback | docs/OPERATIONS.md; engineering release-protocol + CI-CD | scripts/release-gate.py, workflows (development/widgets) |
 | Transfer | docs/PORTABILITY.md | portable snapshot, runtime URLs, templates |
+| Branch/archive lifecycle | docs/BRANCH-LIFECYCLE.md | exact refs; L4 audit only when needed |
 | Historical rationale / evidence | docs/DECISIONS.md, CHANGELOG.md; L4 archive index | exact Git refs; targeted CI runs |
 
 ## Context hygiene

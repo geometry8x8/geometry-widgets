@@ -22,8 +22,10 @@ Paths are relative to selected ref. Source and release have distinct layouts. [M
 | scripts/, .github/workflows/ | engineering in development; weather collection in main; publication gate in widgets |
 | docs/widget-registry.json | source-only widget inventory for AI/validator, not runtime |
 | docs/ENGINEERING.md, CI-CD.md, release-protocol.md, COMPOSITION.md | engineering source detail; historical values must yield to current manifests |
+| docs/BRANCH-LIFECYCLE.md | five permanent refs, task branch policy, archive and recovery |
+| docs/archive/branch-cleanup-20261225.json | L4 exact pre-cleanup audit: 46 refs, PRs, pairwise comparisons, 41 archive targets |
 | docs/archive/ | archive index, audited refs; older evidence read only on demand |
 | operations/weather/ | portable-only non-executing collector and workflow/config templates pinned from main |
 
 ## Distribution rule
-Product branch retains published HTML, JS, CSS, JSON, SVG, assets and compatibility endpoints, even if name contains lab/test or prototype. Automated engineering test scripts, CI/release gate, source-candidate files and old reports are not shipped in the static product. Weather automation templates are not active workflows; external dependencies documented in PORTABILITY. No branch is deleted, renamed or activated by packaging.
+Product branch retains published HTML, JS, CSS, JSON, SVG, assets and compatibility endpoints, even if name contains lab/test or prototype. Automated engineering test scripts, CI/release gate, source-candidate files and old reports are not shipped in the static product. Weather automation templates are not active workflows; external dependencies documented in PORTABILITY. Packaging itself does not delete, rename or activate branches; source branch lifecycle is governed separately by BRANCH-LIFECYCLE.

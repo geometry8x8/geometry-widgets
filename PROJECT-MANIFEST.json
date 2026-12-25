@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-25-ai-ready",
+  "contextRevision": "2026-12-25-branch-lifecycle",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
@@ -176,9 +176,23 @@
       "docs/SECURITY.md",
       "docs/PORTABILITY.md",
       "docs/DECISIONS.md",
-      "CHANGELOG.md"
+      "CHANGELOG.md",
+      "docs/BRANCH-LIFECYCLE.md"
     ],
     "L3": "task-selected source",
     "L4": "docs/archive/README.md"
+  },
+  "branchLifecycle": {
+    "permanent": [
+      "development",
+      "main",
+      "product/portable-1.0.0",
+      "weather-data",
+      "widgets"
+    ],
+    "policy": "docs/BRANCH-LIFECYCLE.md",
+    "audit": "docs/archive/branch-cleanup-20261225.json",
+    "archiveTagPrefix": "archive/2026-12-25/",
+    "stateNote": "Audit contains pre-cleanup refs; query live refs/tags for actual completion. No runtime or deployment changes."
   }
 }

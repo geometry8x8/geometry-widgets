@@ -3,7 +3,7 @@ Current production: Atmosphere 0.9.1-alpha for 448×1344, 480×1200 and 480×144
 ## Environments
 - `main`: approved production source and existing MET Norway collector; no unapproved feature changes.
 - `widgets`: GitHub Pages publication; root is production, `staging/` is isolated static test copy. Never replace root with development tree.
-- `production/v0.8.5`: preserved exact baseline ref; do not move it. It is a branch, not enforced immutable/protected.
+- Historical `production/v0.8.5` baseline: exact SHA `77c210317ca4eee3efa540abae52df5a8ebae255`, archive tag `archive/2026-12-25/production/v0.8.5` (verify tag before use); do not move baseline. See [branch lifecycle](BRANCH-LIFECYCLE.md).
 - `development`: work in progress. No Pages deployment directly from this branch.
 - `weather-data`: existing shared read-only snapshot for clients. Collector remains on main, cadence unchanged.
 ## Publish staging
