@@ -24,7 +24,7 @@ Current versions, provenance and scope are in PROJECT-MANIFEST.json; no release 
 ## Surface formats
 - Logo+ — exclusively 448 × 1344: one logical frame, physically separate top cabinet (448 × 192) and lower panel (448 × 1152).
 - LED — 480 × 1200, 480 × 1440 and other formats: continuous physical panel; an on-screen brand zone is not a separate cabinet.
-- Console 1.0.1 previews the Logo+ separation only in UI; the provisional gap is not part of the broadcast frame.
+- Console previews Logo+ separation only in UI (1.0.2 adds two graphite frame bars); the provisional gap is not part of the broadcast frame.
 
 ## Live entry points (no access key)
 - Production: https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/ (other formats: 480x1200, 480x1440).

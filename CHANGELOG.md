@@ -1,4 +1,9 @@
-## 1.0.1 — Surface Geometry Correction (Staging candidate)
+## 1.0.2 — Logo+ Frame Refinement (Staging candidate)
+
+- Two symmetric graphite CSS frame bars connect the Logo+ cabinets visually; same gap and stage, no extra DOM or Runtime, both themes.
+- Staging Console only; director and broadcast unchanged.
+
+## 1.0.1 — Surface Geometry Correction (Staging released)
 
 - Logo+ classification and native preview geometry corrected; 32 px-equivalent provisional visual gap in UI only. One Runtime, unchanged broadcast frame.
 - Director, broadcast and portable release remain pinned pending acceptance.

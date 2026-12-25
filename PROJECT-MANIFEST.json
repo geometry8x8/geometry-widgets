@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-25-surface-geometry",
+  "contextRevision": "2026-12-25-logo-plus-frame",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
@@ -16,7 +16,7 @@
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+    "publicationCommit": "4d2b20b372c37b237cc198d5ee949b3d339d9228",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -32,10 +32,10 @@
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.0.0-rc.7",
+      "version": "1.0.1",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "78a269b6a47c5d512f4e75968e1d00ee865331b2"
+      "sourceCommit": "47fe416212afc12085651656f0c097f17aca29f2"
     },
     "directorConsole": {
       "path": "console/dashboard/",
@@ -66,7 +66,13 @@
         "topHeight": 192,
         "bottomHeight": 1152,
         "previewGapLogicalEquivalent": 32,
-        "gapStatus": "provisional UI only"
+        "gapStatus": "provisional UI only",
+        "previewFrame": {
+          "bars": 2,
+          "widthLogicalEquivalent": 18,
+          "insetLogicalEquivalent": 56,
+          "status": "provisional CSS only"
+        }
       },
       "otherFormats": "continuous LED",
       "source": "core/native-host.js"
@@ -207,7 +213,7 @@
     "stateNote": "Audit contains pre-cleanup refs; query live refs/tags for actual completion. No runtime or deployment changes."
   },
   "candidate": {
-    "consoleVersion": "1.0.1",
+    "consoleVersion": "1.0.2",
     "scope": "Staging Console only; awaiting acceptance",
     "runtimeVersion": "0.13.0-alpha",
     "portableUpdate": "after acceptance"

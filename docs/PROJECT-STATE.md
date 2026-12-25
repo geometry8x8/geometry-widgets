@@ -1,11 +1,11 @@
 # Current project state — authoritative status (L1)
 
-Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Director 1.0.0 remains pinned; current source task is the independently staged 1.0.1 geometry correction. See published release manifest for live deployment.
+Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Director 1.0.0 remains pinned; current source task is the 1.0.2 Logo+ frame refinement. See published release manifest for live deployment.
 
 ## Status
-- DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging RC.7 preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
+- DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging Console 1.0.1 deployed; other Staging/runtime paths preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
 - Registry reconciliation at release: 37 active surfaces (Bishkek 23 / Cholpon-Ata 12 / Balykchy 2); 36 preview cards (two Balykchy surfaces share one), 20 supported surfaces, 17 unsupported resolutions. 2 dismantled IDs and 7 active records without IDs excluded. Aggregate snapshot only; don't infer actual broadcast health.
-- Surface geometry correction 1.0.1 is a Staging-only candidate: Logo+ 448x1344 split preview, other formats continuous LED. Director 1.0.0 and portable baseline remain unchanged pending acceptance. Maintain published branches/URLs; new functionality only under separately approved scope.
+- Surface geometry correction 1.0.1 was deployed via PR #43 (Pages run 51813716900); 1.0.2 is a Staging-only candidate adding two CSS frame bars: Logo+ 448x1344 split preview, other formats continuous LED. Director 1.0.0 and portable baseline remain unchanged pending acceptance. Maintain published branches/URLs; new functionality only under separately approved scope.
 - Product distribution: separate non-publishing branch based on exact Pages tree; static root, Staging compatibility copy, Console, release metadata and operational dependencies. Source CI and historical evidence retained in the engineering repository; no product version bump. See PORTABILITY.
 
 Branch lifecycle: [policy and 25 Dec audit](BRANCH-LIFECYCLE.md). Five permanent refs are the target; the audit is pre-cleanup evidence, with exact archive targets and live-ref verification required. Repository maintenance does not constitute a product release.
@@ -26,4 +26,4 @@ Branch lifecycle: [policy and 25 Dec audit](BRANCH-LIFECYCLE.md). Five permanent
 
 Historical detailed evidence (including superseded plans): [archive index](archive/README.md). Never read old state as current.
 
-1.0.1 scope: published historical copies in main, root Pages, legacy staging/widgets, director console and portable 1.0.0 may retain old Logo+ labels. Do not mutate these pinned copies as part of Staging Console correction. After acceptance, refresh portable and obtain approval for any separately scoped live publication or main documentation correction.
+1.0.1–1.0.2 scope: published historical copies in main, root Pages, legacy staging/widgets, director console and portable 1.0.0 may retain old Logo+ labels. Do not mutate these pinned copies as part of Staging Console correction. After acceptance, refresh portable and obtain approval for any separately scoped live publication. Main README classification was corrected by PR #42. Rollback 1.0.2: restore only staging/console/ from exact 1.0.1 publication 4d2b20b372c37b237cc198d5ee949b3d339d9228 through the publication gate; do not reset widgets.
