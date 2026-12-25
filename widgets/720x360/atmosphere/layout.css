@@ -33,11 +33,11 @@
               linear-gradient(0deg,#07101bb8,transparent 50%,#07101b44);
 }
 .content {
-  padding: 15px 17px 32px;
+  padding: 15px 15px 32px;
   display: grid;
-  grid-template-columns: 324px minmax(0,1fr);
+  grid-template-columns: 308px minmax(0,1fr);
   grid-template-rows: 27px 110px 32px 1fr;
-  column-gap: 14px;
+  column-gap: 12px;
   row-gap: 2px;
 }
 .location {
@@ -63,17 +63,38 @@
   grid-column: 2;
   grid-row: 1 / 4;
   align-self: center;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 90px;
+  grid-template-rows: 88px auto;
+  align-items: center;
+  column-gap: 4px;
+  row-gap: 4px;
   height: auto;
   margin: 0;
   border-top: 0;
   border-left: 1px solid #ffffff40;
-  padding: 7px 0 7px 13px;
+  padding: 3px 0 3px 11px;
   min-width: 0;
 }
-.weather > div { max-width: 148px; min-width: 0; }
-.temp { font-size: 64px; letter-spacing: -3px; white-space: nowrap; }
-.condition { font-size: 18px; line-height: 1.16; max-width: 145px; }
-.weather img { width: 79px; height: 84px; }
+.weather > div { max-width: none; min-width: 0; }
+.temp {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: -4px;
+  white-space: nowrap;
+}
+.condition {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: 20px;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+.weather img { grid-column: 2; grid-row: 1; width: 90px; height: 88px; }
 .count, .forecast {
   position: static;
   align-self: end;
@@ -82,6 +103,7 @@
 .count {
   grid-column: 1;
   grid-row: 4;
+  align-self: center;
   padding: 6px 5px 8px;
   background: linear-gradient(180deg,#0917256b,#091725d9);
 }
@@ -89,22 +111,39 @@
 .counts { margin-top: 5px; }
 .counts b { font-size: 39px; }
 .counts span { font-size: 13px; white-space: nowrap; }
-.forecast { grid-column: 2; grid-row: 4; }
-.forecast .row {
-  height: 44px;
-  gap: 4px;
-  font-size: 15px;
+.forecast {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: center;
 }
-.forecast .row span:first-child { font-size: 15px; min-width: 0; }
-.forecast .row img { width: 37px; height: 37px; flex-shrink: 0; }
-.forecast .row span:last-child { font-size: 20px; letter-spacing: -.4px; }
+.forecast .row {
+  height: 58px;
+  gap: 6px;
+  font-size: 18px;
+}
+.forecast .row span:first-child { font-size: 18px; min-width: 0; white-space: nowrap; }
+.forecast .row img { width: 46px; height: 46px; flex-shrink: 0; }
+.forecast .row span:last-child { font-size: 23px; letter-spacing: -.5px; }
 #main[data-countdown="no"] .forecast {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 0;
+  border-top: 1px solid #ffffff50;
 }
-#main[data-countdown="no"] .forecast .row { height: 48px; }
-#source { right: 17px; bottom: 9px; font-size: 10px; }
-.asset-credit { left: 17px; bottom: 9px; max-width: 255px; font-size: 10px; }
-.diagnostics { left: 100px; right: 8px; bottom: 8px; max-height: 344px; overflow: auto; }
+#main[data-countdown="no"] .forecast .row {
+  height: 80px;
+  border-top: 0;
+  gap: 8px;
+  padding: 0 10px 0 2px;
+}
+#main[data-countdown="no"] .forecast .row + .row {
+  border-left: 1px solid #ffffff50;
+  padding: 0 2px 0 12px;
+}
+#main[data-countdown="no"] .forecast .row span:first-child { font-size: 21px; }
+#main[data-countdown="no"] .forecast .row img { width: 52px; height: 52px; }
+#main[data-countdown="no"] .forecast .row span:last-child { font-size: 25px; }
+#source { right: 15px; bottom: 9px; font-size: 12px; }
+.asset-credit { left: 15px; bottom: 9px; max-width: 255px; font-size: 10px; }
+.diagnostics { left: 116px; right: 8px; bottom: 8px; max-height: 344px; overflow: auto; }
