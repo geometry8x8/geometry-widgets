@@ -16,7 +16,7 @@ Paths are relative to selected ref. Source and release have distinct layouts. [M
 | dashboard/index.html, dashboard/lab-native.js | source Console; published root dashboard is legacy, current Console is console/dashboard/ |
 | dashboard/director-registry.enc.json | source encrypted envelope only; published console/dashboard/director-registry.enc.json |
 | dashboard/*release.json | source version metadata (not published manifests) |
-| console/, staging/console/ | publication and product refs: stable and RC.7 isolated runtime trees |
+| console/, staging/console/ | publication and product refs: stable and accepted Staging isolated runtime trees |
 | staging/ | publication/product: previous staged runtime, retained compatibility |
 | release/approval.json, staging/release.json, staging/console/release.json, console/release.json | publication/product authoritative release records |
 | scripts/, .github/workflows/ | engineering in development; weather collection in main; publication gate in widgets |

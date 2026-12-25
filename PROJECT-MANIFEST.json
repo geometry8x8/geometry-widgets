@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-25-logo-plus-frame",
+  "contextRevision": "2026-12-25-stable-1.0.2",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
@@ -16,7 +16,7 @@
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "4d2b20b372c37b237cc198d5ee949b3d339d9228",
+    "publicationCommit": "7c235fa607bb9332a8f3785b734d801816ea3acd",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -32,17 +32,17 @@
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "47fe416212afc12085651656f0c097f17aca29f2"
+      "sourceCommit": "7f4f400f55e1534d2806876afa1f446265e5f41b"
     },
     "directorConsole": {
       "path": "console/dashboard/",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "console/release.json",
-      "sourceCommit": "b2cc18b4ab6b6d7bbaf09d250eec4cd0ec489d3c",
+      "sourceCommit": "2705ef24cd41edd345a198f79aa4b12a04428ea4",
       "registryEnvelope": "console/dashboard/director-registry.enc.json",
       "approval": "not approved for broadcast"
     }
@@ -126,7 +126,7 @@
   ],
   "portable": {
     "publishedBlobCount": 296,
-    "sourcePublicationTree": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+    "sourcePublicationTree": "7c235fa607bb9332a8f3785b734d801816ea3acd",
     "retainedDirectories": [
       "assets",
       "brands",
@@ -175,7 +175,9 @@
       }
     ],
     "publishedFileIndex": "docs/archive/portable-files.json",
-    "statusOwner": "docs/PROJECT-STATE.md"
+    "statusOwner": "docs/PROJECT-STATE.md",
+    "previousSnapshot": "7f6422e3ce494c9aecc0554bbccffec1aab1ddbc",
+    "version": "1.0.2"
   },
   "context": {
     "L0": [
@@ -210,12 +212,6 @@
     "policy": "docs/BRANCH-LIFECYCLE.md",
     "audit": "docs/archive/branch-cleanup-20261225.json",
     "archiveTagPrefix": "archive/2026-12-25/",
-    "stateNote": "Audit contains pre-cleanup refs; query live refs/tags for actual completion. No runtime or deployment changes."
-  },
-  "candidate": {
-    "consoleVersion": "1.0.2",
-    "scope": "Staging Console only; awaiting acceptance",
-    "runtimeVersion": "0.13.0-alpha",
-    "portableUpdate": "after acceptance"
+    "stateNote": "Original audit is pre-cleanup evidence; query actual refs and archive tags. Permanent portable branch name remains stable while approved snapshots advance."
   }
 }

@@ -7,7 +7,7 @@
 | development | canonical engineering source and AI context | PR and exact-head CI |
 | widgets | GitHub Pages: broadcast, Staging, director console | scoped publication PR + existing gate only |
 | weather-data | collector-generated JSON | collector only |
-| product/portable-1.0.0 | immutable delivery baseline / portable product | no deployment; new product snapshot only by explicit approval |
+| product/portable-1.0.0 | versioned delivery snapshot / portable product (name retained for continuity) | no deployment; new product snapshot only by explicit approval; archive prior exact tip |
 
 Branch names are routing, not proof of deployed version. See PROJECT-MANIFEST.json for version records. No new permanent branch without explicit approval. GitHub branch-protection/auto-delete settings are not modified by this policy.
 

@@ -7,7 +7,7 @@ Read after AGENTS.md. This is a routing summary, not a second status ledger. Ver
 - One Atmosphere widget family (clock, weather, forecast, seasonal scene, precipitation, countdown/fireworks) in three native formats. Each has a stable direct URL; HUIDU schedules Hold/Refresh. No build/bundler/backend for playback.
 - Surface geometry: only 448x1344 is Logo+ (192 + 1152 logical pixels, one frame/runtime); other formats are continuous LED. Console preview-only gap is centralized in core/native-host.js; do not alter broadcast dimensions.
 - Console has 8 sections: Обзор, Виджеты, Погода, Диагностика, Конфигуратор, Лаборатория, Автоматизация, Версии. Search, filters, scale, two-level grouping/collapse, visible previews, shared resources. Laboratory and configurator are operational tools, not disposable test artifacts.
-- Independent contexts: delivery root = approved older broadcast runtime; Staging = newer trial and RC console; director console = stable console and its pinned runtime. Do not infer broadcast version from console version.
+- Independent contexts: delivery root = approved older broadcast runtime; Staging = newer trial and accepted Staging Console; director console = independently published stable console and its pinned runtime. Do not infer broadcast version from console version.
 - Weather: MET Norway -> scheduled GitHub Action -> weather-data JSON -> browser snapshot/cache; HTTPS UTC sources -> trusted time/holdover. Weather is model data, not on-site measurements. No fake fallback.
 - Real inventory comes from an approved private registry; published envelope is encrypted, browser decrypts with URL fragment key; no auth form. Staging uses demo/local import. No open real registry or access key enters Git. See security for limits.
 
