@@ -1,5 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict"),crypto=require("node:crypto"),{chromium}=require("playwright");
+const expectedVersion=require("../dashboard/director-console-release.json").version;
 const marker="PRIVATE-SYNTHETIC-ONLY",key=crypto.randomBytes(32),iv=crypto.randomBytes(12),token=key.toString("base64url");
 const records=Array.from({length:37},(_,i)=>({id:marker+"-"+i,city:i<23?"Бишкек":i<35?"Чолпон-Ата":"Балыкчы",name:marker+" "+i,address:marker,type:"Тест",point:"fixture-"+i,lat:40+i/1000,lon:70,az:null,w:448,h:1344}));
 const cipher=crypto.createCipheriv("aes-256-gcm",key,iv);cipher.setAAD(Buffer.from("DCE Director Registry v1"));
@@ -33,8 +34,9 @@ const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url
   assert.equal(await page.getByRole("button",{name:"Загрузить реестр JSON"}).count(),0);
   assert.equal(await page.getByRole("button",{name:"Сбросить реестр"}).count(),0);
   assert.equal(await page.locator("iframe").count(),0);
-  assert.equal(await page.evaluate(()=>CONSOLE_VERSION),"1.0.0");
+  assert.equal(await page.evaluate(()=>CONSOLE_VERSION),expectedVersion);
   assert.equal(await page.evaluate(()=>demoMode),false);
+  assert.ok(await page.evaluate(()=>[...document.querySelectorAll(".view")].some(v=>{const s=v.shadowRoot?.querySelector("#stage");return s&&v.dataset.surfaceGeometry==="logo-plus"&&getComputedStyle(s).backgroundSize==="18px 32px, 18px 32px"})));
   for(const section of ["overview","weather","diagnostics","configurator","laboratory","automation","releases","widgets"]){
    await page.evaluate(h=>location.hash=h,section);
    await page.waitForFunction(h=>document.querySelector("#menu a[aria-current=page]")?.hash==="#"+h,section);
@@ -47,7 +49,7 @@ const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url
     assert.equal(await page.evaluate(()=>diagModel().registry.mode),"protected");
     assert.ok(!(await page.evaluate(()=>JSON.stringify(diagModel()))).includes(marker));
    }
-   if(section==="releases")await page.waitForFunction(()=>document.querySelector("#releaseInfo")?.textContent.includes("1.0.0"));
+   if(section==="releases")await page.waitForFunction(v=>document.querySelector("#releaseInfo")?.textContent.includes(v),expectedVersion);
   }
   await page.reload();await page.waitForFunction(()=>document.querySelectorAll(".card").length===37);
   const saved=await page.evaluate(()=>JSON.stringify({local:{...localStorage},session:{...sessionStorage}}));
