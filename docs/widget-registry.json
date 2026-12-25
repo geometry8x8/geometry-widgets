@@ -43,7 +43,7 @@
     },
     {
       "id": "atmosphere",
-      "name": "Logo+ Atmosphere",
+      "name": "LED Atmosphere",
       "category": "content",
       "status": "controlled-production-trial",
       "resolution": {
@@ -89,7 +89,7 @@
     },
     {
       "id": "atmosphere",
-      "name": "Logo+ Atmosphere",
+      "name": "LED Atmosphere",
       "category": "content",
       "status": "controlled-production-trial",
       "resolution": {

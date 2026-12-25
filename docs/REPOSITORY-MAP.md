@@ -8,7 +8,7 @@ Paths are relative to selected ref. Source and release have distinct layouts. [M
 | docs/PROJECT-STATE.md | current operational state and acceptance |
 | docs/ARCHITECTURE.md, DECISIONS.md, OPERATIONS.md, SECURITY.md, PORTABILITY.md | contracts, rationale, runbook, security, transfer |
 | core/atmosphere-player.js, atmosphere-rules.js | player orchestration, date/sun/event rules |
-| core/native-host.js, visibility-manager.js, shared-resources.js, shared-services.js | source/newer native console lifecycle (not all exist in legacy broadcast root) |
+| core/native-host.js, visibility-manager.js, shared-resources.js, shared-services.js | source/newer native console lifecycle and preview-only surface geometry in native-host.js (not all exist in legacy broadcast root) |
 | components/atmosphere/, components/clock/ | Canvas effects, CSS, segments |
 | services/time/, weather/, visual/, diagnostics/ | trusted time, snapshot selection/cache/icons, scene/light/depth, scenarios |
 | config/, events/, assets/, brands/, licenses/ | data-driven behavior and assets/rights; prototype/ names include runtime dependencies; never delete by name |

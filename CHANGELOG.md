@@ -1,3 +1,8 @@
+## 1.0.1 — Surface Geometry Correction (Staging candidate)
+
+- Logo+ classification and native preview geometry corrected; 32 px-equivalent provisional visual gap in UI only. One Runtime, unchanged broadcast frame.
+- Director, broadcast and portable release remain pinned pending acceptance.
+
 # Product evolution (L2, compact history)
 
 - 0.8.x → 0.9.0/0.9.1: Atmosphere clock/weather, season/event visuals, Russian declension, layout and third format; approved baseline and controlled HUIDU trials.

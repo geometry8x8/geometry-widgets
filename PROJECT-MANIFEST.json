@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-25-branch-lifecycle",
+  "contextRevision": "2026-12-25-surface-geometry",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
@@ -59,7 +59,18 @@
       "widgets/448x1344/atmosphere/index.html",
       "widgets/480x1200/atmosphere/index.html",
       "widgets/480x1440/atmosphere/index.html"
-    ]
+    ],
+    "surfaceGeometry": {
+      "logoPlus": {
+        "format": "448x1344",
+        "topHeight": 192,
+        "bottomHeight": 1152,
+        "previewGapLogicalEquivalent": 32,
+        "gapStatus": "provisional UI only"
+      },
+      "otherFormats": "continuous LED",
+      "source": "core/native-host.js"
+    }
   },
   "source": {
     "console": "dashboard/index.html",
@@ -194,5 +205,11 @@
     "audit": "docs/archive/branch-cleanup-20261225.json",
     "archiveTagPrefix": "archive/2026-12-25/",
     "stateNote": "Audit contains pre-cleanup refs; query live refs/tags for actual completion. No runtime or deployment changes."
+  },
+  "candidate": {
+    "consoleVersion": "1.0.1",
+    "scope": "Staging Console only; awaiting acceptance",
+    "runtimeVersion": "0.13.0-alpha",
+    "portableUpdate": "after acceptance"
   }
 }
