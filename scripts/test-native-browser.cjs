@@ -82,7 +82,7 @@ assert.ok((await page.locator("#cfgResult textarea").first().inputValue()).inclu
 await page.getByRole("button",{name:"Сбросить реестр"}).click();
 await page.waitForFunction(()=>document.querySelector("header").innerText.includes("Демонстрационный реестр"));
 await page.evaluate(()=>location.hash="releases");
-await page.waitForFunction(()=>document.querySelector("#releaseInfo")?.textContent.includes("1.0.1"));
+await page.waitForFunction(()=>document.querySelector("#releaseInfo")?.textContent.includes("1.0.2"));
 assert.equal(await page.locator("#releaseInfo .release-record").count(),3);
 assert.ok((await page.locator("#releaseInfo").innerText()).includes("движок 0.13.0-alpha"));
 assert.deepEqual(errors,[]);console.log("Native browser smoke and isolated staging URL/import checks passed");await require("./test-surface-geometry.cjs")(browser,site);await require("./test-overview.cjs")(browser,site);await require("./test-diagnostics.cjs")(browser,site);await require("./test-widget-matrix.cjs")(browser,site);await require("./test-native-performance.cjs")(browser);await require("./test-console-stability.cjs")(browser,site);}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
