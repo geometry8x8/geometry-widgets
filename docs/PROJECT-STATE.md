@@ -1,0 +1,25 @@
+# Current project state — authoritative status (L1)
+
+Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Last product change is director 1.0.0; this finalization is documentation/distribution only.
+
+## Status
+- DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging RC.7 preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
+- Registry reconciliation at release: 37 active surfaces (Bishkek 23 / Cholpon-Ata 12 / Balykchy 2); 36 preview cards (two Balykchy surfaces share one), 20 supported surfaces, 17 unsupported resolutions. 2 dismantled IDs and 7 active records without IDs excluded. Aggregate snapshot only; don't infer actual broadcast health.
+- Development complete for agreed console scope. No pending feature release. Maintain published branches/URLs; new functionality only under separately approved scope.
+- Product distribution: separate non-publishing branch based on exact Pages tree; static root, Staging compatibility copy, Console, release metadata and operational dependencies. Source CI and historical branches retained in development; no product version bump. See PORTABILITY.
+
+## Evidence (original release, not newly rerun)
+- [PR #38](https://github.com/geometry8x8/geometry-widgets/pull/38) merged; [exact-source CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51647673013), [publication gate](https://github.com/geometry8x8/geometry-widgets/actions/runs/51648457217), [Pages deploy](https://github.com/geometry8x8/geometry-widgets/actions/runs/51648539389) PASS. RC.7 [CI](https://github.com/geometry8x8/geometry-widgets/actions/runs/51642071088) and [Pages](https://github.com/geometry8x8/geometry-widgets/actions/runs/51642998560) PASS.
+- Original CI: 35 release-gate tests, synthetic 1000 surfaces/20 cities, 16/16 visible mounted; 180120 ms soak, 188 cycles, heap 3.30→4.46 MB, DOM 2144→2144, listeners 122→122; pending/subscriptions/errors=0 idle. These are synthetic, not SLA or physical acceptance.
+- Live Chrome 25 Dec: without key refused, 0 cards; correct key 37 surfaces/36 cards/17 unsupported, 8 sections, iframe=0, overflow=false, errors=0, no manual import. Earlier live acceptance covered both themes and viewport exact mount. Current report does not repeat private key or registry.
+- 24h real workstation observation NOT performed. Hardware HUIDU acceptance coverage is separate from console and not proven for all physical panels; operator reports existing deployment works. No claim of full 24h or universal device coverage.
+- First director rollback: disable console/ only via approved PR and disable manifest; synthetic gate exercised, no live rollback. Prior production/Stage baselines retained.
+
+## Remaining operation, not release blockers
+1. Operator shares private link only with intended recipient; observe on actual workstation for at least 24h, record resource trends/failure/recovery.
+2. Periodically reconcile approved source 03, encrypt updated inventory; do not invent IDs or create dummy surfaces. 7 active rows without IDs need reconciliation.
+3. Expand format support only on request, separately from stable console. 17 unsupported surfaces are catalog limits, not failures of physical devices.
+4. Optional administrative branch rulesets: PR/verifier exists; mandatory protection not configured at baseline. Do not enable or alter without authorization.
+5. Independent hosting migration requires endpoint rebinding and acceptance; not performed here.
+
+Historical detailed evidence (including superseded plans): [archive index](archive/README.md). Never read old state as current.

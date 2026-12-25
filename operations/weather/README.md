@@ -1,0 +1,3 @@
+# Weather automation migration inputs (not executed)
+
+These files are exact blobs from the approved main ref recorded in PROJECT-MANIFEST.json. For a separate, authorized new repository setup, restore `collect-weather.py` to `scripts/collect-weather.py`, `weather-points.config.json` to `config/weather-points.json`, `weather-zones.config.json` to `config/weather-zones.json`, and review/copy `weather-snapshot.template.yml` to `.github/workflows/weather-snapshot.yml` on the destination default source branch. Do not activate on this product branch. Review destination data branch, User-Agent/provider policy, source inputs, permissions and old weather snapshot compatibility. See [migration runbook](../../docs/PORTABILITY.md).
