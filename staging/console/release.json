@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "runtimeVersion": "0.13.0-alpha",
   "environment": "staging-console",
-  "sourceCommit": "47fe416212afc12085651656f0c097f17aca29f2",
-  "publicationBaseline": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+  "sourceCommit": "7f4f400f55e1534d2806876afa1f446265e5f41b",
+  "publicationBaseline": "4d2b20b372c37b237cc198d5ee949b3d339d9228",
   "productionRootDigest": "6273e09008e101d4db74e38d327eca7a6810a6cd9932700fe31d8871228a89f9",
   "approval": "not approved for broadcast",
   "files": {
@@ -196,7 +196,7 @@
     "core/native-host.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "782ba9c9a63c6709cdf9345c8ce7df7cd3e24deb"
+      "sha": "2c64ec43be10b75565ab161cf161a88d37eacb94"
     },
     "core/shared-resources.js": {
       "mode": "100644",
@@ -216,7 +216,7 @@
     "dashboard/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "dc5ddddb7e82645736cafae4b05491039cc551c3"
+      "sha": "77db95a3f4cdcbf299125b5a3fdec0a458d47ac7"
     },
     "dashboard/lab-native.js": {
       "mode": "100644",
