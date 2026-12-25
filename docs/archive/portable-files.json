@@ -1,0 +1,1839 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "size": 0
+    },
+    {
+      "path": "assets/backgrounds/kgz/candidates.json",
+      "sha": "9d47932840aa1b74fa456194e14fd83b0fbe8c35",
+      "mode": "100644",
+      "size": 4138
+    },
+    {
+      "path": "assets/backgrounds/kgz/depth-profiles.json",
+      "sha": "92ef1fefa8059d55c3bc06fd3bb82a9795651e46",
+      "mode": "100644",
+      "size": 29360
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/autumn-01.webp",
+      "sha": "ce887dd973b1cc7ccb4fe9a67cf19a9171ab7d77",
+      "mode": "100644",
+      "size": 145704
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/autumn-02.webp",
+      "sha": "82455bf56530429a53228044f1f1edc2acc3e291",
+      "mode": "100644",
+      "size": 66146
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/catalog.json",
+      "sha": "e206118124822481abdbf03f4b495ab2c2eccf4c",
+      "mode": "100644",
+      "size": 12005
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/spring-01.webp",
+      "sha": "4e55919cc4db5bda60310c2ff09c6809ec26173a",
+      "mode": "100644",
+      "size": 95790
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/spring-02.webp",
+      "sha": "7b78ad739b6467558e534e55c2504d0c1eac4eb5",
+      "mode": "100644",
+      "size": 19726
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/summer-01.webp",
+      "sha": "bdbbb372ffe1ded362e868d8b2530c2da009abe7",
+      "mode": "100644",
+      "size": 93690
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/summer-02.webp",
+      "sha": "ea57f4cf8a09e30332bc21d0f8dea1c19ca4892a",
+      "mode": "100644",
+      "size": 117094
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/winter-01.webp",
+      "sha": "dc695a4a689165e560d94f1c9e7e418bf56a9d24",
+      "mode": "100644",
+      "size": 145122
+    },
+    {
+      "path": "assets/backgrounds/kgz/imported/winter-02.webp",
+      "sha": "cfb93e9e014d3e071713a8c04b42b520c6256c48",
+      "mode": "100644",
+      "size": 83384
+    },
+    {
+      "path": "assets/backgrounds/kgz/prototype/autumn.webp",
+      "sha": "8041a0abf75d98ebd15f3c1dd8fb211c217dc081",
+      "mode": "100644",
+      "size": 149548
+    },
+    {
+      "path": "assets/backgrounds/kgz/prototype/holiday-bishkek.webp",
+      "sha": "6dd150ff1780394198d1931bcd7b21b3701cebfd",
+      "mode": "100644",
+      "size": 207488
+    },
+    {
+      "path": "assets/backgrounds/kgz/prototype/spring.webp",
+      "sha": "9a1af4a1d0dec5a069c4694754c825080708c79a",
+      "mode": "100644",
+      "size": 143560
+    },
+    {
+      "path": "assets/backgrounds/kgz/prototype/summer.webp",
+      "sha": "736edbac2484281355bc82da247290e9d39308cf",
+      "mode": "100644",
+      "size": 137426
+    },
+    {
+      "path": "assets/effects/cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "assets/weather-icons/icon-cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "assets/weather-icons/icon-fog.webp",
+      "sha": "07695b008e15067efcd56877fff610b21c7940c1",
+      "mode": "100644",
+      "size": 12984
+    },
+    {
+      "path": "assets/weather-icons/icon-moon.webp",
+      "sha": "96c865b04ab48905b47f4d989085d297d958d4fe",
+      "mode": "100644",
+      "size": 19746
+    },
+    {
+      "path": "assets/weather-icons/icon-rain.webp",
+      "sha": "4afe6931ca4e9e27d718dac75ccd1680678ad89e",
+      "mode": "100644",
+      "size": 19754
+    },
+    {
+      "path": "assets/weather-icons/icon-snow.webp",
+      "sha": "b14701f162b9d7a15f1cf74a71a98a692c3b89b9",
+      "mode": "100644",
+      "size": 27646
+    },
+    {
+      "path": "assets/weather-icons/icon-sun.webp",
+      "sha": "8402c9088834edd7042d2fff56702c6d3a3819a2",
+      "mode": "100644",
+      "size": 27772
+    },
+    {
+      "path": "brands/geometriya/brand.json",
+      "sha": "260ae9964a2c378216a188117589e743e836243d",
+      "mode": "100644",
+      "size": 137
+    },
+    {
+      "path": "brands/geometriya/logo-white.svg",
+      "sha": "d1a14f82c9076a9dfbb87e949bc5575237c4a724",
+      "mode": "100644",
+      "size": 11070
+    },
+    {
+      "path": "brands/geometriya/logo.svg",
+      "sha": "2050b87bf92e09ae3bdf40e6cf07b56a29f03579",
+      "mode": "100644",
+      "size": 11073
+    },
+    {
+      "path": "components/atmosphere/effects.js",
+      "sha": "3344c7b01d36fbb4aeeaa879f9006c156ebd591a",
+      "mode": "100644",
+      "size": 10672
+    },
+    {
+      "path": "components/atmosphere/fireworks.js",
+      "sha": "86ad110a37842b6d136e52babc9c44027ebd82b3",
+      "mode": "100644",
+      "size": 9374
+    },
+    {
+      "path": "components/atmosphere/player.css",
+      "sha": "508c508c7e8c99f2cf7264e209ffb526e93f3525",
+      "mode": "100644",
+      "size": 6546
+    },
+    {
+      "path": "components/clock/segment.js",
+      "sha": "6a09943714da7191f4c01d83f527f1cb74c36ac1",
+      "mode": "100644",
+      "size": 2437
+    },
+    {
+      "path": "config/atmosphere.json",
+      "sha": "55f23723123ee23a4928a80631cab34a981d87c9",
+      "mode": "100644",
+      "size": 4738
+    },
+    {
+      "path": "config/locales/ru.json",
+      "sha": "be6bd0590dd9e251b376fac8c6d7db3e3348288e",
+      "mode": "100644",
+      "size": 3033
+    },
+    {
+      "path": "config/test-scenarios.json",
+      "sha": "6494b0bfe0e7de39775c674ce23a102ab87837b7",
+      "mode": "100644",
+      "size": 8279
+    },
+    {
+      "path": "config/weather-effects.json",
+      "sha": "6bcf15dafc4859580591df792f21e7dd456d8241",
+      "mode": "100644",
+      "size": 2780
+    },
+    {
+      "path": "config/weather-zones.json",
+      "sha": "bb6eef4f6c123052e075a0cab26e514b104cea52",
+      "mode": "100644",
+      "size": 723
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/candidates.json",
+      "sha": "9d47932840aa1b74fa456194e14fd83b0fbe8c35",
+      "mode": "100644",
+      "size": 4138
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/depth-profiles.json",
+      "sha": "92ef1fefa8059d55c3bc06fd3bb82a9795651e46",
+      "mode": "100644",
+      "size": 29360
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/autumn-01.webp",
+      "sha": "ce887dd973b1cc7ccb4fe9a67cf19a9171ab7d77",
+      "mode": "100644",
+      "size": 145704
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/autumn-02.webp",
+      "sha": "82455bf56530429a53228044f1f1edc2acc3e291",
+      "mode": "100644",
+      "size": 66146
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/catalog.json",
+      "sha": "e206118124822481abdbf03f4b495ab2c2eccf4c",
+      "mode": "100644",
+      "size": 12005
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/spring-01.webp",
+      "sha": "4e55919cc4db5bda60310c2ff09c6809ec26173a",
+      "mode": "100644",
+      "size": 95790
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/spring-02.webp",
+      "sha": "7b78ad739b6467558e534e55c2504d0c1eac4eb5",
+      "mode": "100644",
+      "size": 19726
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/summer-01.webp",
+      "sha": "bdbbb372ffe1ded362e868d8b2530c2da009abe7",
+      "mode": "100644",
+      "size": 93690
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/summer-02.webp",
+      "sha": "ea57f4cf8a09e30332bc21d0f8dea1c19ca4892a",
+      "mode": "100644",
+      "size": 117094
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/winter-01.webp",
+      "sha": "dc695a4a689165e560d94f1c9e7e418bf56a9d24",
+      "mode": "100644",
+      "size": 145122
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/imported/winter-02.webp",
+      "sha": "cfb93e9e014d3e071713a8c04b42b520c6256c48",
+      "mode": "100644",
+      "size": 83384
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/prototype/autumn.webp",
+      "sha": "8041a0abf75d98ebd15f3c1dd8fb211c217dc081",
+      "mode": "100644",
+      "size": 149548
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/prototype/holiday-bishkek.webp",
+      "sha": "6dd150ff1780394198d1931bcd7b21b3701cebfd",
+      "mode": "100644",
+      "size": 207488
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/prototype/spring.webp",
+      "sha": "9a1af4a1d0dec5a069c4694754c825080708c79a",
+      "mode": "100644",
+      "size": 143560
+    },
+    {
+      "path": "console/assets/backgrounds/kgz/prototype/summer.webp",
+      "sha": "736edbac2484281355bc82da247290e9d39308cf",
+      "mode": "100644",
+      "size": 137426
+    },
+    {
+      "path": "console/assets/effects/cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "console/assets/weather-icons/icon-cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "console/assets/weather-icons/icon-fog.webp",
+      "sha": "07695b008e15067efcd56877fff610b21c7940c1",
+      "mode": "100644",
+      "size": 12984
+    },
+    {
+      "path": "console/assets/weather-icons/icon-moon.webp",
+      "sha": "96c865b04ab48905b47f4d989085d297d958d4fe",
+      "mode": "100644",
+      "size": 19746
+    },
+    {
+      "path": "console/assets/weather-icons/icon-rain.webp",
+      "sha": "4afe6931ca4e9e27d718dac75ccd1680678ad89e",
+      "mode": "100644",
+      "size": 19754
+    },
+    {
+      "path": "console/assets/weather-icons/icon-snow.webp",
+      "sha": "b14701f162b9d7a15f1cf74a71a98a692c3b89b9",
+      "mode": "100644",
+      "size": 27646
+    },
+    {
+      "path": "console/assets/weather-icons/icon-sun.webp",
+      "sha": "8402c9088834edd7042d2fff56702c6d3a3819a2",
+      "mode": "100644",
+      "size": 27772
+    },
+    {
+      "path": "console/brands/geometriya/brand.json",
+      "sha": "260ae9964a2c378216a188117589e743e836243d",
+      "mode": "100644",
+      "size": 137
+    },
+    {
+      "path": "console/brands/geometriya/logo-white.svg",
+      "sha": "d1a14f82c9076a9dfbb87e949bc5575237c4a724",
+      "mode": "100644",
+      "size": 11070
+    },
+    {
+      "path": "console/brands/geometriya/logo.svg",
+      "sha": "2050b87bf92e09ae3bdf40e6cf07b56a29f03579",
+      "mode": "100644",
+      "size": 11073
+    },
+    {
+      "path": "console/components/atmosphere/effects.js",
+      "sha": "3c53b04a4b943116ada76f5f8000a4874ae36b6f",
+      "mode": "100644",
+      "size": 11506
+    },
+    {
+      "path": "console/components/atmosphere/fireworks.js",
+      "sha": "86ad110a37842b6d136e52babc9c44027ebd82b3",
+      "mode": "100644",
+      "size": 9374
+    },
+    {
+      "path": "console/components/atmosphere/player.css",
+      "sha": "508c508c7e8c99f2cf7264e209ffb526e93f3525",
+      "mode": "100644",
+      "size": 6546
+    },
+    {
+      "path": "console/components/clock/segment.js",
+      "sha": "6a09943714da7191f4c01d83f527f1cb74c36ac1",
+      "mode": "100644",
+      "size": 2437
+    },
+    {
+      "path": "console/config/atmosphere.json",
+      "sha": "32be76885b23971c8fc6c01779205437be850cb9",
+      "mode": "100644",
+      "size": 4739
+    },
+    {
+      "path": "console/config/locales/ru.json",
+      "sha": "be6bd0590dd9e251b376fac8c6d7db3e3348288e",
+      "mode": "100644",
+      "size": 3033
+    },
+    {
+      "path": "console/config/test-scenarios.json",
+      "sha": "9fba491bd5a9a4830a7906f479668c9b18a7daf7",
+      "mode": "100644",
+      "size": 8280
+    },
+    {
+      "path": "console/config/weather-effects.json",
+      "sha": "6bcf15dafc4859580591df792f21e7dd456d8241",
+      "mode": "100644",
+      "size": 2780
+    },
+    {
+      "path": "console/config/weather-points.json",
+      "sha": "737afe4fa1deb7499cd007d4156991ba01385cf1",
+      "mode": "100644",
+      "size": 5913
+    },
+    {
+      "path": "console/config/weather-zones.json",
+      "sha": "560fb661f5fb4ee2524119440e347ddc88b7e58a",
+      "mode": "100644",
+      "size": 1010
+    },
+    {
+      "path": "console/core/atmosphere-player.js",
+      "sha": "1adc2ffd596e5e89ab25f53178add2b8bc5741da",
+      "mode": "100644",
+      "size": 20383
+    },
+    {
+      "path": "console/core/atmosphere-rules.js",
+      "sha": "e6f8641f11b73840dcaafb64acf0421170055e42",
+      "mode": "100644",
+      "size": 3587
+    },
+    {
+      "path": "console/core/native-host.js",
+      "sha": "1f7bc05116961de64d28b87712b9ff17fd58a68f",
+      "mode": "100644",
+      "size": 4782
+    },
+    {
+      "path": "console/core/shared-resources.js",
+      "sha": "58ff30c080c71d85522f172c3c232ca2c1554780",
+      "mode": "100644",
+      "size": 1687
+    },
+    {
+      "path": "console/core/shared-services.js",
+      "sha": "1940fc3cb08a8bafa65bde434ef22d052b986025",
+      "mode": "100644",
+      "size": 2389
+    },
+    {
+      "path": "console/core/visibility-manager.js",
+      "sha": "0245351c2e58c00450d6e5e6b8c009430c7646ca",
+      "mode": "100644",
+      "size": 2366
+    },
+    {
+      "path": "console/dashboard/director-registry.enc.json",
+      "sha": "a39fb9cfd06b4b4dfcd0681373aea9e4aa6acce5",
+      "mode": "100644",
+      "size": 13933
+    },
+    {
+      "path": "console/dashboard/index.html",
+      "sha": "4e339fe980ccf403c55b7fddd6d8bd2c6548d7ff",
+      "mode": "100644",
+      "size": 142137
+    },
+    {
+      "path": "console/dashboard/lab-native.js",
+      "sha": "7b763fe90a5c44c293925f040414ac35d3d70d56",
+      "mode": "100644",
+      "size": 19143
+    },
+    {
+      "path": "console/events/registry.json",
+      "sha": "1f4f00f25322685b7f9b8dbc58d812aec0011c38",
+      "mode": "100644",
+      "size": 1441
+    },
+    {
+      "path": "console/licenses/atmosphere-assets.md",
+      "sha": "b5adb574f1ba6801bed7277cabd264abe60e72c2",
+      "mode": "100644",
+      "size": 677
+    },
+    {
+      "path": "console/licenses/visual-library.md",
+      "sha": "8390e24726e8c7e2c06dc22def0d22dfea67caaa",
+      "mode": "100644",
+      "size": 1084
+    },
+    {
+      "path": "console/licenses/weather-data.md",
+      "sha": "308769af07f7d58874d073ca8666158e5ecfd58e",
+      "mode": "100644",
+      "size": 839
+    },
+    {
+      "path": "console/release.json",
+      "sha": "4739505b9ce14e74a63131116562d43a427730c5",
+      "mode": "100644",
+      "size": 11583
+    },
+    {
+      "path": "console/services/diagnostics/test-model.js",
+      "sha": "23e06dea3b63d319afa7dafa52a0ffa6e1f96ddd",
+      "mode": "100644",
+      "size": 1860
+    },
+    {
+      "path": "console/services/time/index.js",
+      "sha": "436ce74201fd4971a144a503600e911c2fc32653",
+      "mode": "100644",
+      "size": 2641
+    },
+    {
+      "path": "console/services/visual/depth-field.js",
+      "sha": "285dc58958729d52973343ca76f638784862f960",
+      "mode": "100644",
+      "size": 2347
+    },
+    {
+      "path": "console/services/visual/lighting.js",
+      "sha": "89e80fb7f53c29f1581a14bf5dffb44898b7d2ce",
+      "mode": "100644",
+      "size": 1561
+    },
+    {
+      "path": "console/services/visual/scene-selector.js",
+      "sha": "23b6eef4d7b4f9b4006d777edc4667d93278f8ad",
+      "mode": "100644",
+      "size": 1394
+    },
+    {
+      "path": "console/services/visual/volume.js",
+      "sha": "efb3afeba7c15d9304490396390c3e999da0a049",
+      "mode": "100644",
+      "size": 1283
+    },
+    {
+      "path": "console/services/weather/icons.js",
+      "sha": "0e6df405e00aa106aa80719fbef88489067d0c42",
+      "mode": "100644",
+      "size": 149521
+    },
+    {
+      "path": "console/services/weather/normalize.js",
+      "sha": "f4b636d3133f0785fac72caec5f408cc3b075fe0",
+      "mode": "100644",
+      "size": 3367
+    },
+    {
+      "path": "console/services/weather/snapshot.js",
+      "sha": "719611be95e6d372631c1cab9036310dda6104f0",
+      "mode": "100644",
+      "size": 4172
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/README.md",
+      "sha": "45f3d819050a56dd66924212cff4d100054d2649",
+      "mode": "100644",
+      "size": 14045
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/clock-lab.html",
+      "sha": "c1b5692a029f9b635e14e98977763708a409106b",
+      "mode": "100644",
+      "size": 2849
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/fireworks-lab.html",
+      "sha": "76192e4fe3aaa23ff58022287c412a671c3ccf3e",
+      "mode": "100644",
+      "size": 2440
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/index.html",
+      "sha": "90f6ccad69c1ddf3babcee878facadddb6227f74",
+      "mode": "100644",
+      "size": 2793
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/test-lab.html",
+      "sha": "d9ad571c72d9b872924ee3364ddc56c0fe6c25d4",
+      "mode": "100644",
+      "size": 9989
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/test-lab.js",
+      "sha": "f2514bcbe704c9d615a60e1bb0dfb3c7395cb8f6",
+      "mode": "100644",
+      "size": 9902
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/visual-lab.html",
+      "sha": "08a39f06eaae57627e597805c5b87b2c00dfaa1c",
+      "mode": "100644",
+      "size": 4428
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/weather-icon-lab.html",
+      "sha": "f6ef01859a985f858d20ee5efacbeb1346ad3a88",
+      "mode": "100644",
+      "size": 3446
+    },
+    {
+      "path": "console/widgets/448x1344/atmosphere/weather-lab.html",
+      "sha": "6cfcefe4b48e0f2f8df21c1c984eb07b19cb6ce4",
+      "mode": "100644",
+      "size": 4285
+    },
+    {
+      "path": "console/widgets/480x1200/atmosphere/README.md",
+      "sha": "a118edfba336b141139204c92643d536edf19ac0",
+      "mode": "100644",
+      "size": 2538
+    },
+    {
+      "path": "console/widgets/480x1200/atmosphere/index.html",
+      "sha": "b5e43ec8a10790dc75c6767f43cd9506123a7829",
+      "mode": "100644",
+      "size": 2951
+    },
+    {
+      "path": "console/widgets/480x1200/atmosphere/layout.css",
+      "sha": "a7cb156fd34b488cc205bada3ec11cd27dcdde48",
+      "mode": "100644",
+      "size": 1034
+    },
+    {
+      "path": "console/widgets/480x1200/atmosphere/test-lab.html",
+      "sha": "d0c808cd3b7612fb40dc1987a2ba0c9c99c9471a",
+      "mode": "100644",
+      "size": 10173
+    },
+    {
+      "path": "console/widgets/480x1440/atmosphere/README.md",
+      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b",
+      "mode": "100644",
+      "size": 1332
+    },
+    {
+      "path": "console/widgets/480x1440/atmosphere/index.html",
+      "sha": "642161037a845c0c84b05f2301b83da367080aa6",
+      "mode": "100644",
+      "size": 2979
+    },
+    {
+      "path": "console/widgets/480x1440/atmosphere/test-lab.html",
+      "sha": "e051f2dc50ca3e720150501e93221a894976f66c",
+      "mode": "100644",
+      "size": 10173
+    },
+    {
+      "path": "core/atmosphere-player.js",
+      "sha": "f6170f2fdf30d8f8a002a7138d91ca4d12438752",
+      "mode": "100644",
+      "size": 18384
+    },
+    {
+      "path": "core/atmosphere-rules.js",
+      "sha": "e6f8641f11b73840dcaafb64acf0421170055e42",
+      "mode": "100644",
+      "size": 3587
+    },
+    {
+      "path": "dashboard/index.html",
+      "sha": "c9ad94781ed83b7d8f38960b1b349315984127c0",
+      "mode": "100644",
+      "size": 48102
+    },
+    {
+      "path": "events/registry.json",
+      "sha": "1f4f00f25322685b7f9b8dbc58d812aec0011c38",
+      "mode": "100644",
+      "size": 1441
+    },
+    {
+      "path": "index.html",
+      "sha": "22f4ea6019f5b093d06987211897abf6facf81a9",
+      "mode": "100644",
+      "size": 926
+    },
+    {
+      "path": "licenses/atmosphere-assets.md",
+      "sha": "b5adb574f1ba6801bed7277cabd264abe60e72c2",
+      "mode": "100644",
+      "size": 677
+    },
+    {
+      "path": "licenses/visual-library.md",
+      "sha": "8390e24726e8c7e2c06dc22def0d22dfea67caaa",
+      "mode": "100644",
+      "size": 1084
+    },
+    {
+      "path": "licenses/weather-data.md",
+      "sha": "308769af07f7d58874d073ca8666158e5ecfd58e",
+      "mode": "100644",
+      "size": 839
+    },
+    {
+      "path": "release/approval.json",
+      "sha": "5ba9647604058a67bf95c828496d3f8e488ef72e",
+      "mode": "100644",
+      "size": 945
+    },
+    {
+      "path": "release/retired-formats.json",
+      "sha": "ac856ca38b360d10bc2f7a39ebf01da3c222a618",
+      "mode": "100644",
+      "size": 65
+    },
+    {
+      "path": "services/diagnostics/test-model.js",
+      "sha": "a6399f27ee185c700e443cad8c31487149029b6d",
+      "mode": "100644",
+      "size": 1859
+    },
+    {
+      "path": "services/time/index.js",
+      "sha": "136011b7972246c5504935e66c16ec3263bbd5ed",
+      "mode": "100644",
+      "size": 2215
+    },
+    {
+      "path": "services/visual/depth-field.js",
+      "sha": "285dc58958729d52973343ca76f638784862f960",
+      "mode": "100644",
+      "size": 2347
+    },
+    {
+      "path": "services/visual/lighting.js",
+      "sha": "89e80fb7f53c29f1581a14bf5dffb44898b7d2ce",
+      "mode": "100644",
+      "size": 1561
+    },
+    {
+      "path": "services/visual/scene-selector.js",
+      "sha": "23b6eef4d7b4f9b4006d777edc4667d93278f8ad",
+      "mode": "100644",
+      "size": 1394
+    },
+    {
+      "path": "services/visual/volume.js",
+      "sha": "efb3afeba7c15d9304490396390c3e999da0a049",
+      "mode": "100644",
+      "size": 1283
+    },
+    {
+      "path": "services/weather/icons.js",
+      "sha": "0e6df405e00aa106aa80719fbef88489067d0c42",
+      "mode": "100644",
+      "size": 149521
+    },
+    {
+      "path": "services/weather/normalize.js",
+      "sha": "f4b636d3133f0785fac72caec5f408cc3b075fe0",
+      "mode": "100644",
+      "size": 3367
+    },
+    {
+      "path": "services/weather/snapshot.js",
+      "sha": "16b4900fd622fee08c51f0344281ca2be148bd81",
+      "mode": "100644",
+      "size": 3662
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/candidates.json",
+      "sha": "9d47932840aa1b74fa456194e14fd83b0fbe8c35",
+      "mode": "100644",
+      "size": 4138
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/depth-profiles.json",
+      "sha": "92ef1fefa8059d55c3bc06fd3bb82a9795651e46",
+      "mode": "100644",
+      "size": 29360
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/autumn-01.webp",
+      "sha": "ce887dd973b1cc7ccb4fe9a67cf19a9171ab7d77",
+      "mode": "100644",
+      "size": 145704
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/autumn-02.webp",
+      "sha": "82455bf56530429a53228044f1f1edc2acc3e291",
+      "mode": "100644",
+      "size": 66146
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/catalog.json",
+      "sha": "e206118124822481abdbf03f4b495ab2c2eccf4c",
+      "mode": "100644",
+      "size": 12005
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/spring-01.webp",
+      "sha": "4e55919cc4db5bda60310c2ff09c6809ec26173a",
+      "mode": "100644",
+      "size": 95790
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/spring-02.webp",
+      "sha": "7b78ad739b6467558e534e55c2504d0c1eac4eb5",
+      "mode": "100644",
+      "size": 19726
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/summer-01.webp",
+      "sha": "bdbbb372ffe1ded362e868d8b2530c2da009abe7",
+      "mode": "100644",
+      "size": 93690
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/summer-02.webp",
+      "sha": "ea57f4cf8a09e30332bc21d0f8dea1c19ca4892a",
+      "mode": "100644",
+      "size": 117094
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/winter-01.webp",
+      "sha": "dc695a4a689165e560d94f1c9e7e418bf56a9d24",
+      "mode": "100644",
+      "size": 145122
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/imported/winter-02.webp",
+      "sha": "cfb93e9e014d3e071713a8c04b42b520c6256c48",
+      "mode": "100644",
+      "size": 83384
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/prototype/autumn.webp",
+      "sha": "8041a0abf75d98ebd15f3c1dd8fb211c217dc081",
+      "mode": "100644",
+      "size": 149548
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/prototype/holiday-bishkek.webp",
+      "sha": "6dd150ff1780394198d1931bcd7b21b3701cebfd",
+      "mode": "100644",
+      "size": 207488
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/prototype/spring.webp",
+      "sha": "9a1af4a1d0dec5a069c4694754c825080708c79a",
+      "mode": "100644",
+      "size": 143560
+    },
+    {
+      "path": "staging/assets/backgrounds/kgz/prototype/summer.webp",
+      "sha": "736edbac2484281355bc82da247290e9d39308cf",
+      "mode": "100644",
+      "size": 137426
+    },
+    {
+      "path": "staging/assets/effects/cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "staging/assets/weather-icons/icon-cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "staging/assets/weather-icons/icon-fog.webp",
+      "sha": "07695b008e15067efcd56877fff610b21c7940c1",
+      "mode": "100644",
+      "size": 12984
+    },
+    {
+      "path": "staging/assets/weather-icons/icon-moon.webp",
+      "sha": "96c865b04ab48905b47f4d989085d297d958d4fe",
+      "mode": "100644",
+      "size": 19746
+    },
+    {
+      "path": "staging/assets/weather-icons/icon-rain.webp",
+      "sha": "4afe6931ca4e9e27d718dac75ccd1680678ad89e",
+      "mode": "100644",
+      "size": 19754
+    },
+    {
+      "path": "staging/assets/weather-icons/icon-snow.webp",
+      "sha": "b14701f162b9d7a15f1cf74a71a98a692c3b89b9",
+      "mode": "100644",
+      "size": 27646
+    },
+    {
+      "path": "staging/assets/weather-icons/icon-sun.webp",
+      "sha": "8402c9088834edd7042d2fff56702c6d3a3819a2",
+      "mode": "100644",
+      "size": 27772
+    },
+    {
+      "path": "staging/brands/geometriya/brand.json",
+      "sha": "260ae9964a2c378216a188117589e743e836243d",
+      "mode": "100644",
+      "size": 137
+    },
+    {
+      "path": "staging/brands/geometriya/logo-white.svg",
+      "sha": "d1a14f82c9076a9dfbb87e949bc5575237c4a724",
+      "mode": "100644",
+      "size": 11070
+    },
+    {
+      "path": "staging/brands/geometriya/logo.svg",
+      "sha": "2050b87bf92e09ae3bdf40e6cf07b56a29f03579",
+      "mode": "100644",
+      "size": 11073
+    },
+    {
+      "path": "staging/components/atmosphere/effects.js",
+      "sha": "3c53b04a4b943116ada76f5f8000a4874ae36b6f",
+      "mode": "100644",
+      "size": 11506
+    },
+    {
+      "path": "staging/components/atmosphere/fireworks.js",
+      "sha": "86ad110a37842b6d136e52babc9c44027ebd82b3",
+      "mode": "100644",
+      "size": 9374
+    },
+    {
+      "path": "staging/components/atmosphere/player.css",
+      "sha": "508c508c7e8c99f2cf7264e209ffb526e93f3525",
+      "mode": "100644",
+      "size": 6546
+    },
+    {
+      "path": "staging/components/clock/segment.js",
+      "sha": "6a09943714da7191f4c01d83f527f1cb74c36ac1",
+      "mode": "100644",
+      "size": 2437
+    },
+    {
+      "path": "staging/config/atmosphere.json",
+      "sha": "32be76885b23971c8fc6c01779205437be850cb9",
+      "mode": "100644",
+      "size": 4739
+    },
+    {
+      "path": "staging/config/locales/ru.json",
+      "sha": "be6bd0590dd9e251b376fac8c6d7db3e3348288e",
+      "mode": "100644",
+      "size": 3033
+    },
+    {
+      "path": "staging/config/test-scenarios.json",
+      "sha": "9fba491bd5a9a4830a7906f479668c9b18a7daf7",
+      "mode": "100644",
+      "size": 8280
+    },
+    {
+      "path": "staging/config/weather-effects.json",
+      "sha": "6bcf15dafc4859580591df792f21e7dd456d8241",
+      "mode": "100644",
+      "size": 2780
+    },
+    {
+      "path": "staging/config/weather-points.json",
+      "sha": "737afe4fa1deb7499cd007d4156991ba01385cf1",
+      "mode": "100644",
+      "size": 5913
+    },
+    {
+      "path": "staging/config/weather-zones.json",
+      "sha": "560fb661f5fb4ee2524119440e347ddc88b7e58a",
+      "mode": "100644",
+      "size": 1010
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/candidates.json",
+      "sha": "9d47932840aa1b74fa456194e14fd83b0fbe8c35",
+      "mode": "100644",
+      "size": 4138
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/depth-profiles.json",
+      "sha": "92ef1fefa8059d55c3bc06fd3bb82a9795651e46",
+      "mode": "100644",
+      "size": 29360
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/autumn-01.webp",
+      "sha": "ce887dd973b1cc7ccb4fe9a67cf19a9171ab7d77",
+      "mode": "100644",
+      "size": 145704
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/autumn-02.webp",
+      "sha": "82455bf56530429a53228044f1f1edc2acc3e291",
+      "mode": "100644",
+      "size": 66146
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/catalog.json",
+      "sha": "e206118124822481abdbf03f4b495ab2c2eccf4c",
+      "mode": "100644",
+      "size": 12005
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/spring-01.webp",
+      "sha": "4e55919cc4db5bda60310c2ff09c6809ec26173a",
+      "mode": "100644",
+      "size": 95790
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/spring-02.webp",
+      "sha": "7b78ad739b6467558e534e55c2504d0c1eac4eb5",
+      "mode": "100644",
+      "size": 19726
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/summer-01.webp",
+      "sha": "bdbbb372ffe1ded362e868d8b2530c2da009abe7",
+      "mode": "100644",
+      "size": 93690
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/summer-02.webp",
+      "sha": "ea57f4cf8a09e30332bc21d0f8dea1c19ca4892a",
+      "mode": "100644",
+      "size": 117094
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/winter-01.webp",
+      "sha": "dc695a4a689165e560d94f1c9e7e418bf56a9d24",
+      "mode": "100644",
+      "size": 145122
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/imported/winter-02.webp",
+      "sha": "cfb93e9e014d3e071713a8c04b42b520c6256c48",
+      "mode": "100644",
+      "size": 83384
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/prototype/autumn.webp",
+      "sha": "8041a0abf75d98ebd15f3c1dd8fb211c217dc081",
+      "mode": "100644",
+      "size": 149548
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/prototype/holiday-bishkek.webp",
+      "sha": "6dd150ff1780394198d1931bcd7b21b3701cebfd",
+      "mode": "100644",
+      "size": 207488
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/prototype/spring.webp",
+      "sha": "9a1af4a1d0dec5a069c4694754c825080708c79a",
+      "mode": "100644",
+      "size": 143560
+    },
+    {
+      "path": "staging/console/assets/backgrounds/kgz/prototype/summer.webp",
+      "sha": "736edbac2484281355bc82da247290e9d39308cf",
+      "mode": "100644",
+      "size": 137426
+    },
+    {
+      "path": "staging/console/assets/effects/cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "staging/console/assets/weather-icons/icon-cloud.webp",
+      "sha": "4f09aca89782796618223cbfe9520d27a3e01b06",
+      "mode": "100644",
+      "size": 12932
+    },
+    {
+      "path": "staging/console/assets/weather-icons/icon-fog.webp",
+      "sha": "07695b008e15067efcd56877fff610b21c7940c1",
+      "mode": "100644",
+      "size": 12984
+    },
+    {
+      "path": "staging/console/assets/weather-icons/icon-moon.webp",
+      "sha": "96c865b04ab48905b47f4d989085d297d958d4fe",
+      "mode": "100644",
+      "size": 19746
+    },
+    {
+      "path": "staging/console/assets/weather-icons/icon-rain.webp",
+      "sha": "4afe6931ca4e9e27d718dac75ccd1680678ad89e",
+      "mode": "100644",
+      "size": 19754
+    },
+    {
+      "path": "staging/console/assets/weather-icons/icon-snow.webp",
+      "sha": "b14701f162b9d7a15f1cf74a71a98a692c3b89b9",
+      "mode": "100644",
+      "size": 27646
+    },
+    {
+      "path": "staging/console/assets/weather-icons/icon-sun.webp",
+      "sha": "8402c9088834edd7042d2fff56702c6d3a3819a2",
+      "mode": "100644",
+      "size": 27772
+    },
+    {
+      "path": "staging/console/brands/geometriya/brand.json",
+      "sha": "260ae9964a2c378216a188117589e743e836243d",
+      "mode": "100644",
+      "size": 137
+    },
+    {
+      "path": "staging/console/brands/geometriya/logo-white.svg",
+      "sha": "d1a14f82c9076a9dfbb87e949bc5575237c4a724",
+      "mode": "100644",
+      "size": 11070
+    },
+    {
+      "path": "staging/console/brands/geometriya/logo.svg",
+      "sha": "2050b87bf92e09ae3bdf40e6cf07b56a29f03579",
+      "mode": "100644",
+      "size": 11073
+    },
+    {
+      "path": "staging/console/components/atmosphere/effects.js",
+      "sha": "3c53b04a4b943116ada76f5f8000a4874ae36b6f",
+      "mode": "100644",
+      "size": 11506
+    },
+    {
+      "path": "staging/console/components/atmosphere/fireworks.js",
+      "sha": "86ad110a37842b6d136e52babc9c44027ebd82b3",
+      "mode": "100644",
+      "size": 9374
+    },
+    {
+      "path": "staging/console/components/atmosphere/player.css",
+      "sha": "508c508c7e8c99f2cf7264e209ffb526e93f3525",
+      "mode": "100644",
+      "size": 6546
+    },
+    {
+      "path": "staging/console/components/clock/segment.js",
+      "sha": "6a09943714da7191f4c01d83f527f1cb74c36ac1",
+      "mode": "100644",
+      "size": 2437
+    },
+    {
+      "path": "staging/console/config/atmosphere.json",
+      "sha": "32be76885b23971c8fc6c01779205437be850cb9",
+      "mode": "100644",
+      "size": 4739
+    },
+    {
+      "path": "staging/console/config/locales/ru.json",
+      "sha": "be6bd0590dd9e251b376fac8c6d7db3e3348288e",
+      "mode": "100644",
+      "size": 3033
+    },
+    {
+      "path": "staging/console/config/test-scenarios.json",
+      "sha": "9fba491bd5a9a4830a7906f479668c9b18a7daf7",
+      "mode": "100644",
+      "size": 8280
+    },
+    {
+      "path": "staging/console/config/weather-effects.json",
+      "sha": "6bcf15dafc4859580591df792f21e7dd456d8241",
+      "mode": "100644",
+      "size": 2780
+    },
+    {
+      "path": "staging/console/config/weather-points.json",
+      "sha": "737afe4fa1deb7499cd007d4156991ba01385cf1",
+      "mode": "100644",
+      "size": 5913
+    },
+    {
+      "path": "staging/console/config/weather-zones.json",
+      "sha": "560fb661f5fb4ee2524119440e347ddc88b7e58a",
+      "mode": "100644",
+      "size": 1010
+    },
+    {
+      "path": "staging/console/core/atmosphere-player.js",
+      "sha": "1adc2ffd596e5e89ab25f53178add2b8bc5741da",
+      "mode": "100644",
+      "size": 20383
+    },
+    {
+      "path": "staging/console/core/atmosphere-rules.js",
+      "sha": "e6f8641f11b73840dcaafb64acf0421170055e42",
+      "mode": "100644",
+      "size": 3587
+    },
+    {
+      "path": "staging/console/core/native-host.js",
+      "sha": "1f7bc05116961de64d28b87712b9ff17fd58a68f",
+      "mode": "100644",
+      "size": 4782
+    },
+    {
+      "path": "staging/console/core/shared-resources.js",
+      "sha": "58ff30c080c71d85522f172c3c232ca2c1554780",
+      "mode": "100644",
+      "size": 1687
+    },
+    {
+      "path": "staging/console/core/shared-services.js",
+      "sha": "1940fc3cb08a8bafa65bde434ef22d052b986025",
+      "mode": "100644",
+      "size": 2389
+    },
+    {
+      "path": "staging/console/core/visibility-manager.js",
+      "sha": "0245351c2e58c00450d6e5e6b8c009430c7646ca",
+      "mode": "100644",
+      "size": 2366
+    },
+    {
+      "path": "staging/console/dashboard/index.html",
+      "sha": "e65831e1ee57b52be689f30b34bace877aa2010b",
+      "mode": "100644",
+      "size": 137954
+    },
+    {
+      "path": "staging/console/dashboard/lab-native.js",
+      "sha": "7b763fe90a5c44c293925f040414ac35d3d70d56",
+      "mode": "100644",
+      "size": 19143
+    },
+    {
+      "path": "staging/console/events/registry.json",
+      "sha": "1f4f00f25322685b7f9b8dbc58d812aec0011c38",
+      "mode": "100644",
+      "size": 1441
+    },
+    {
+      "path": "staging/console/licenses/atmosphere-assets.md",
+      "sha": "b5adb574f1ba6801bed7277cabd264abe60e72c2",
+      "mode": "100644",
+      "size": 677
+    },
+    {
+      "path": "staging/console/licenses/visual-library.md",
+      "sha": "8390e24726e8c7e2c06dc22def0d22dfea67caaa",
+      "mode": "100644",
+      "size": 1084
+    },
+    {
+      "path": "staging/console/licenses/weather-data.md",
+      "sha": "308769af07f7d58874d073ca8666158e5ecfd58e",
+      "mode": "100644",
+      "size": 839
+    },
+    {
+      "path": "staging/console/release.json",
+      "sha": "0d724fc66ddb6cfbc2e9f01f84753e84a1b43aaf",
+      "mode": "100644",
+      "size": 11433
+    },
+    {
+      "path": "staging/console/services/diagnostics/test-model.js",
+      "sha": "23e06dea3b63d319afa7dafa52a0ffa6e1f96ddd",
+      "mode": "100644",
+      "size": 1860
+    },
+    {
+      "path": "staging/console/services/time/index.js",
+      "sha": "436ce74201fd4971a144a503600e911c2fc32653",
+      "mode": "100644",
+      "size": 2641
+    },
+    {
+      "path": "staging/console/services/visual/depth-field.js",
+      "sha": "285dc58958729d52973343ca76f638784862f960",
+      "mode": "100644",
+      "size": 2347
+    },
+    {
+      "path": "staging/console/services/visual/lighting.js",
+      "sha": "89e80fb7f53c29f1581a14bf5dffb44898b7d2ce",
+      "mode": "100644",
+      "size": 1561
+    },
+    {
+      "path": "staging/console/services/visual/scene-selector.js",
+      "sha": "23b6eef4d7b4f9b4006d777edc4667d93278f8ad",
+      "mode": "100644",
+      "size": 1394
+    },
+    {
+      "path": "staging/console/services/visual/volume.js",
+      "sha": "efb3afeba7c15d9304490396390c3e999da0a049",
+      "mode": "100644",
+      "size": 1283
+    },
+    {
+      "path": "staging/console/services/weather/icons.js",
+      "sha": "0e6df405e00aa106aa80719fbef88489067d0c42",
+      "mode": "100644",
+      "size": 149521
+    },
+    {
+      "path": "staging/console/services/weather/normalize.js",
+      "sha": "f4b636d3133f0785fac72caec5f408cc3b075fe0",
+      "mode": "100644",
+      "size": 3367
+    },
+    {
+      "path": "staging/console/services/weather/snapshot.js",
+      "sha": "719611be95e6d372631c1cab9036310dda6104f0",
+      "mode": "100644",
+      "size": 4172
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/README.md",
+      "sha": "45f3d819050a56dd66924212cff4d100054d2649",
+      "mode": "100644",
+      "size": 14045
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/clock-lab.html",
+      "sha": "c1b5692a029f9b635e14e98977763708a409106b",
+      "mode": "100644",
+      "size": 2849
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/fireworks-lab.html",
+      "sha": "76192e4fe3aaa23ff58022287c412a671c3ccf3e",
+      "mode": "100644",
+      "size": 2440
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/index.html",
+      "sha": "90f6ccad69c1ddf3babcee878facadddb6227f74",
+      "mode": "100644",
+      "size": 2793
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/test-lab.html",
+      "sha": "d9ad571c72d9b872924ee3364ddc56c0fe6c25d4",
+      "mode": "100644",
+      "size": 9989
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/test-lab.js",
+      "sha": "f2514bcbe704c9d615a60e1bb0dfb3c7395cb8f6",
+      "mode": "100644",
+      "size": 9902
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/visual-lab.html",
+      "sha": "08a39f06eaae57627e597805c5b87b2c00dfaa1c",
+      "mode": "100644",
+      "size": 4428
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/weather-icon-lab.html",
+      "sha": "f6ef01859a985f858d20ee5efacbeb1346ad3a88",
+      "mode": "100644",
+      "size": 3446
+    },
+    {
+      "path": "staging/console/widgets/448x1344/atmosphere/weather-lab.html",
+      "sha": "6cfcefe4b48e0f2f8df21c1c984eb07b19cb6ce4",
+      "mode": "100644",
+      "size": 4285
+    },
+    {
+      "path": "staging/console/widgets/480x1200/atmosphere/README.md",
+      "sha": "a118edfba336b141139204c92643d536edf19ac0",
+      "mode": "100644",
+      "size": 2538
+    },
+    {
+      "path": "staging/console/widgets/480x1200/atmosphere/index.html",
+      "sha": "b5e43ec8a10790dc75c6767f43cd9506123a7829",
+      "mode": "100644",
+      "size": 2951
+    },
+    {
+      "path": "staging/console/widgets/480x1200/atmosphere/layout.css",
+      "sha": "a7cb156fd34b488cc205bada3ec11cd27dcdde48",
+      "mode": "100644",
+      "size": 1034
+    },
+    {
+      "path": "staging/console/widgets/480x1200/atmosphere/test-lab.html",
+      "sha": "d0c808cd3b7612fb40dc1987a2ba0c9c99c9471a",
+      "mode": "100644",
+      "size": 10173
+    },
+    {
+      "path": "staging/console/widgets/480x1440/atmosphere/README.md",
+      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b",
+      "mode": "100644",
+      "size": 1332
+    },
+    {
+      "path": "staging/console/widgets/480x1440/atmosphere/index.html",
+      "sha": "642161037a845c0c84b05f2301b83da367080aa6",
+      "mode": "100644",
+      "size": 2979
+    },
+    {
+      "path": "staging/console/widgets/480x1440/atmosphere/test-lab.html",
+      "sha": "e051f2dc50ca3e720150501e93221a894976f66c",
+      "mode": "100644",
+      "size": 10173
+    },
+    {
+      "path": "staging/core/atmosphere-player.js",
+      "sha": "1adc2ffd596e5e89ab25f53178add2b8bc5741da",
+      "mode": "100644",
+      "size": 20383
+    },
+    {
+      "path": "staging/core/atmosphere-rules.js",
+      "sha": "e6f8641f11b73840dcaafb64acf0421170055e42",
+      "mode": "100644",
+      "size": 3587
+    },
+    {
+      "path": "staging/core/native-host.js",
+      "sha": "1f7bc05116961de64d28b87712b9ff17fd58a68f",
+      "mode": "100644",
+      "size": 4782
+    },
+    {
+      "path": "staging/core/shared-resources.js",
+      "sha": "58ff30c080c71d85522f172c3c232ca2c1554780",
+      "mode": "100644",
+      "size": 1687
+    },
+    {
+      "path": "staging/core/shared-services.js",
+      "sha": "1940fc3cb08a8bafa65bde434ef22d052b986025",
+      "mode": "100644",
+      "size": 2389
+    },
+    {
+      "path": "staging/core/visibility-manager.js",
+      "sha": "0245351c2e58c00450d6e5e6b8c009430c7646ca",
+      "mode": "100644",
+      "size": 2366
+    },
+    {
+      "path": "staging/dashboard/index.html",
+      "sha": "a70b255330a4e3ea9b225c064ca0353fd1f0f48a",
+      "mode": "100644",
+      "size": 71575
+    },
+    {
+      "path": "staging/dashboard/lab-native.js",
+      "sha": "6f5302211821bb1c7f8d075e70f4f6eb401632a2",
+      "mode": "100644",
+      "size": 17183
+    },
+    {
+      "path": "staging/events/registry.json",
+      "sha": "1f4f00f25322685b7f9b8dbc58d812aec0011c38",
+      "mode": "100644",
+      "size": 1441
+    },
+    {
+      "path": "staging/index.html",
+      "sha": "e7397f40bbddc3379a9e6b77091a02609077fce3",
+      "mode": "100644",
+      "size": 1558
+    },
+    {
+      "path": "staging/licenses/atmosphere-assets.md",
+      "sha": "b5adb574f1ba6801bed7277cabd264abe60e72c2",
+      "mode": "100644",
+      "size": 677
+    },
+    {
+      "path": "staging/licenses/visual-library.md",
+      "sha": "8390e24726e8c7e2c06dc22def0d22dfea67caaa",
+      "mode": "100644",
+      "size": 1084
+    },
+    {
+      "path": "staging/licenses/weather-data.md",
+      "sha": "308769af07f7d58874d073ca8666158e5ecfd58e",
+      "mode": "100644",
+      "size": 839
+    },
+    {
+      "path": "staging/release.json",
+      "sha": "ec880327334a4037129160fc263ea395f6115a22",
+      "mode": "100644",
+      "size": 11390
+    },
+    {
+      "path": "staging/services/diagnostics/test-model.js",
+      "sha": "23e06dea3b63d319afa7dafa52a0ffa6e1f96ddd",
+      "mode": "100644",
+      "size": 1860
+    },
+    {
+      "path": "staging/services/time/index.js",
+      "sha": "436ce74201fd4971a144a503600e911c2fc32653",
+      "mode": "100644",
+      "size": 2641
+    },
+    {
+      "path": "staging/services/visual/depth-field.js",
+      "sha": "285dc58958729d52973343ca76f638784862f960",
+      "mode": "100644",
+      "size": 2347
+    },
+    {
+      "path": "staging/services/visual/lighting.js",
+      "sha": "89e80fb7f53c29f1581a14bf5dffb44898b7d2ce",
+      "mode": "100644",
+      "size": 1561
+    },
+    {
+      "path": "staging/services/visual/scene-selector.js",
+      "sha": "23b6eef4d7b4f9b4006d777edc4667d93278f8ad",
+      "mode": "100644",
+      "size": 1394
+    },
+    {
+      "path": "staging/services/visual/volume.js",
+      "sha": "efb3afeba7c15d9304490396390c3e999da0a049",
+      "mode": "100644",
+      "size": 1283
+    },
+    {
+      "path": "staging/services/weather/icons.js",
+      "sha": "0e6df405e00aa106aa80719fbef88489067d0c42",
+      "mode": "100644",
+      "size": 149521
+    },
+    {
+      "path": "staging/services/weather/normalize.js",
+      "sha": "f4b636d3133f0785fac72caec5f408cc3b075fe0",
+      "mode": "100644",
+      "size": 3367
+    },
+    {
+      "path": "staging/services/weather/snapshot.js",
+      "sha": "719611be95e6d372631c1cab9036310dda6104f0",
+      "mode": "100644",
+      "size": 4172
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/README.md",
+      "sha": "45f3d819050a56dd66924212cff4d100054d2649",
+      "mode": "100644",
+      "size": 14045
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/clock-lab.html",
+      "sha": "c1b5692a029f9b635e14e98977763708a409106b",
+      "mode": "100644",
+      "size": 2849
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/fireworks-lab.html",
+      "sha": "76192e4fe3aaa23ff58022287c412a671c3ccf3e",
+      "mode": "100644",
+      "size": 2440
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/index.html",
+      "sha": "90f6ccad69c1ddf3babcee878facadddb6227f74",
+      "mode": "100644",
+      "size": 2793
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/test-lab.html",
+      "sha": "d9ad571c72d9b872924ee3364ddc56c0fe6c25d4",
+      "mode": "100644",
+      "size": 9989
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/test-lab.js",
+      "sha": "f2514bcbe704c9d615a60e1bb0dfb3c7395cb8f6",
+      "mode": "100644",
+      "size": 9902
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/visual-lab.html",
+      "sha": "08a39f06eaae57627e597805c5b87b2c00dfaa1c",
+      "mode": "100644",
+      "size": 4428
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/weather-icon-lab.html",
+      "sha": "f6ef01859a985f858d20ee5efacbeb1346ad3a88",
+      "mode": "100644",
+      "size": 3446
+    },
+    {
+      "path": "staging/widgets/448x1344/atmosphere/weather-lab.html",
+      "sha": "6cfcefe4b48e0f2f8df21c1c984eb07b19cb6ce4",
+      "mode": "100644",
+      "size": 4285
+    },
+    {
+      "path": "staging/widgets/480x1200/atmosphere/README.md",
+      "sha": "a118edfba336b141139204c92643d536edf19ac0",
+      "mode": "100644",
+      "size": 2538
+    },
+    {
+      "path": "staging/widgets/480x1200/atmosphere/index.html",
+      "sha": "b5e43ec8a10790dc75c6767f43cd9506123a7829",
+      "mode": "100644",
+      "size": 2951
+    },
+    {
+      "path": "staging/widgets/480x1200/atmosphere/layout.css",
+      "sha": "a7cb156fd34b488cc205bada3ec11cd27dcdde48",
+      "mode": "100644",
+      "size": 1034
+    },
+    {
+      "path": "staging/widgets/480x1200/atmosphere/test-lab.html",
+      "sha": "d0c808cd3b7612fb40dc1987a2ba0c9c99c9471a",
+      "mode": "100644",
+      "size": 10173
+    },
+    {
+      "path": "staging/widgets/480x1440/atmosphere/README.md",
+      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b",
+      "mode": "100644",
+      "size": 1332
+    },
+    {
+      "path": "staging/widgets/480x1440/atmosphere/index.html",
+      "sha": "642161037a845c0c84b05f2301b83da367080aa6",
+      "mode": "100644",
+      "size": 2979
+    },
+    {
+      "path": "staging/widgets/480x1440/atmosphere/test-lab.html",
+      "sha": "e051f2dc50ca3e720150501e93221a894976f66c",
+      "mode": "100644",
+      "size": 10173
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/README.md",
+      "sha": "45f3d819050a56dd66924212cff4d100054d2649",
+      "mode": "100644",
+      "size": 14045
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/clock-lab.html",
+      "sha": "f9df76a3d2049761f959c385f021f7f1e70338bc",
+      "mode": "100644",
+      "size": 2847
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/fireworks-lab.html",
+      "sha": "09ee7989fabad30beca8b33848880d5714a706da",
+      "mode": "100644",
+      "size": 2438
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/index.html",
+      "sha": "1b9e97adfa98640ebd264bb5700af336dc54bcca",
+      "mode": "100644",
+      "size": 2778
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/test-lab.html",
+      "sha": "793a6a8a76dcfbb5ba374c45618f270a6a662ce0",
+      "mode": "100644",
+      "size": 9986
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/test-lab.js",
+      "sha": "5fcc514f7001931d4f0ca02f49a7fcb5870fc798",
+      "mode": "100644",
+      "size": 9896
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/visual-lab.html",
+      "sha": "74276e246154a2ba1d329281607d9f6aad372388",
+      "mode": "100644",
+      "size": 4422
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/weather-icon-lab.html",
+      "sha": "8dbf5ac7859a1478796b4f85df3e33e50b4bdfd0",
+      "mode": "100644",
+      "size": 3443
+    },
+    {
+      "path": "widgets/448x1344/atmosphere/weather-lab.html",
+      "sha": "e043fa29d80f77758c308aaaef2caae3354637b4",
+      "mode": "100644",
+      "size": 4284
+    },
+    {
+      "path": "widgets/480x1200/atmosphere/README.md",
+      "sha": "a118edfba336b141139204c92643d536edf19ac0",
+      "mode": "100644",
+      "size": 2538
+    },
+    {
+      "path": "widgets/480x1200/atmosphere/index.html",
+      "sha": "16e157b6b9808f020eb388702ad43275ea6b6bdb",
+      "mode": "100644",
+      "size": 2935
+    },
+    {
+      "path": "widgets/480x1200/atmosphere/layout.css",
+      "sha": "a7cb156fd34b488cc205bada3ec11cd27dcdde48",
+      "mode": "100644",
+      "size": 1034
+    },
+    {
+      "path": "widgets/480x1200/atmosphere/test-lab.html",
+      "sha": "111deabc14296c2f34ef21b11198346f2fcb9fb7",
+      "mode": "100644",
+      "size": 10170
+    },
+    {
+      "path": "widgets/480x1440/atmosphere/README.md",
+      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b",
+      "mode": "100644",
+      "size": 1332
+    },
+    {
+      "path": "widgets/480x1440/atmosphere/index.html",
+      "sha": "d8156a838384c666216f339614dacf577d63010c",
+      "mode": "100644",
+      "size": 2963
+    },
+    {
+      "path": "widgets/480x1440/atmosphere/test-lab.html",
+      "sha": "8ba033c31e2373389c2861d38ca5936b184a1fa3",
+      "mode": "100644",
+      "size": 10170
+    },
+    {
+      "path": "docs/huidu-acceptance.md",
+      "sha": "a46cd1f8fcf85ce1edfdbec3536a6518b3425e31",
+      "mode": "100644",
+      "size": 2592
+    },
+    {
+      "path": "docs/logo-plus-deployment.md",
+      "sha": "d3bf9338f36035749bf3a561f7ed39ef736ed97f",
+      "mode": "100644",
+      "size": 4889
+    },
+    {
+      "path": "docs/visual-depth.md",
+      "sha": "fbf8a70ca15264116c1ceab76816e5466f5d560f",
+      "mode": "100644",
+      "size": 961
+    },
+    {
+      "path": "staging/release-protocol.md",
+      "sha": "4d5f8173f1ad5ab5034a7a7f7764ab101d067257",
+      "mode": "100644",
+      "size": 2953
+    },
+    {
+      "path": "staging/startup-optimization.md",
+      "sha": "42d9d32da63cd4615e6c2720a173f05deeef3136",
+      "mode": "100644",
+      "size": 2648
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".github/workflows/dce-publication-pr.yml",
+      "sha": "61e5b37eec80a58c75d471f1baa4a0a34853db70",
+      "reason": "engineering or weather workflow template"
+    },
+    {
+      "path": ".github/workflows/weather-snapshot.yml",
+      "sha": "9ceacda8f7cf4d281820f3b6e11501e507f868c7",
+      "reason": "engineering or weather workflow template"
+    },
+    {
+      "path": "README.md",
+      "sha": "6c053b996700d5b514cc1c6175af85379c3fbc70",
+      "reason": "superseded context"
+    },
+    {
+      "path": "docs/production-v0.8.6-alpha-trial-20261217.md",
+      "sha": "cea48fdd16ae97f4f27422ab86de488fe3e98382",
+      "reason": "historical engineering report"
+    },
+    {
+      "path": "docs/release-protocol.md",
+      "sha": "4d5f8173f1ad5ab5034a7a7f7764ab101d067257",
+      "reason": "historical engineering report"
+    },
+    {
+      "path": "docs/startup-browser-check-20261217.md",
+      "sha": "06881b2df87f12f7f2b3a6b49ccbd056e09cba8a",
+      "reason": "historical engineering report"
+    },
+    {
+      "path": "docs/startup-optimization.md",
+      "sha": "42d9d32da63cd4615e6c2720a173f05deeef3136",
+      "reason": "historical engineering report"
+    },
+    {
+      "path": "scripts/collect-weather.py",
+      "sha": "088d40181be7425fcd53079e0711ef952cab43b1",
+      "reason": "engineering or existing weather template"
+    },
+    {
+      "path": "scripts/import-visual-assets.py",
+      "sha": "93daa1698bcf02792dc3774c73f88673b12da13a",
+      "reason": "engineering or existing weather template"
+    },
+    {
+      "path": "scripts/release-gate.py",
+      "sha": "01e2e7a174724b9f39e000986692a220d0a28fc1",
+      "reason": "engineering or existing weather template"
+    },
+    {
+      "path": "scripts/test-startup.cjs",
+      "sha": "b799e9f5f78a1db5a31c80bf4363762de08a427f",
+      "reason": "engineering or existing weather template"
+    }
+  ]
+}

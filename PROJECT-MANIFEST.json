@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "contextRevision": "2026-12-25-ai-ready",
+  "project": "GEOMETRY DCE",
+  "lifecycle": "delivered-maintenance",
+  "canonicalContextRef": "development",
+  "portableRef": "product/portable-1.0.0",
+  "defaultBranchAtAudit": "main",
+  "snapshotRefs": {
+    "development": "6a5c1e2d9a8535341333f32d58a79ddf94beed40",
+    "main": "6761374fb70874c16fd28b831331186354719b94",
+    "weather-data": "2a13027d094eb4f02dda57a8ecf70df16ecaaad0",
+    "widgets": "58ed61fae7243261e7e9c39787d49ddda364cc26"
+  },
+  "refNote": "Audit baseline before AI documentation commit; weather-data advances independently. Do not interpret these SHAs as live HEAD.",
+  "publication": {
+    "branch": "widgets",
+    "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
+    "publicationCommit": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+    "production": {
+      "path": "",
+      "version": "0.9.2-alpha",
+      "versionRecord": "release/approval.json",
+      "sourceCommit": "8b1ffa76338b0e2d82fb2f64e002b77911549595",
+      "approvedForBroadcast": true
+    },
+    "stagingRuntime": {
+      "path": "staging/",
+      "version": "0.13.0-alpha",
+      "versionRecord": "staging/release.json",
+      "sourceCommit": "3ef7b3f6baecc7847669cee969c381b64cb06301"
+    },
+    "stagingConsole": {
+      "path": "staging/console/dashboard/",
+      "version": "1.0.0-rc.7",
+      "runtimeVersion": "0.13.0-alpha",
+      "versionRecord": "staging/console/release.json",
+      "sourceCommit": "78a269b6a47c5d512f4e75968e1d00ee865331b2"
+    },
+    "directorConsole": {
+      "path": "console/dashboard/",
+      "version": "1.0.0",
+      "runtimeVersion": "0.13.0-alpha",
+      "versionRecord": "console/release.json",
+      "sourceCommit": "b2cc18b4ab6b6d7bbaf09d250eec4cd0ec489d3c",
+      "registryEnvelope": "console/dashboard/director-registry.enc.json",
+      "approval": "not approved for broadcast"
+    }
+  },
+  "widget": {
+    "id": "atmosphere",
+    "formats": [
+      "448x1344",
+      "480x1200",
+      "480x1440"
+    ],
+    "sourceInventory": "docs/widget-registry.json (development)",
+    "entries": [
+      "widgets/448x1344/atmosphere/index.html",
+      "widgets/480x1200/atmosphere/index.html",
+      "widgets/480x1440/atmosphere/index.html"
+    ]
+  },
+  "source": {
+    "console": "dashboard/index.html",
+    "lab": "dashboard/lab-native.js",
+    "envelope": "dashboard/director-registry.enc.json",
+    "runtimeConfig": "config/atmosphere.json",
+    "publicationGate": "scripts/release-gate.py",
+    "ci": ".github/workflows/dce-ci.yml",
+    "publicationPR": ".github/workflows/dce-publication-pr.yml",
+    "weatherWorkflow": ".github/workflows/weather-snapshot.yml (main)"
+  },
+  "externalDependencies": [
+    {
+      "id": "weather-snapshot",
+      "url": "https://raw.githubusercontent.com/geometry8x8/geometry-widgets/weather-data/weather-points.json",
+      "requiredFor": "live weather; all current runtime configs",
+      "schemaVersion": 2
+    },
+    {
+      "id": "legacy-weather",
+      "url": "https://raw.githubusercontent.com/geometry8x8/geometry-widgets/weather-data/weather.json",
+      "requiredFor": "historic releases only"
+    },
+    {
+      "id": "time-primary",
+      "url": "https://time.exact-time.eu/api/v1/time"
+    },
+    {
+      "id": "time-secondary",
+      "url": "https://utctime.app/api/now"
+    },
+    {
+      "id": "weather-provider",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete",
+      "consumer": "scheduled collector"
+    },
+    {
+      "id": "actions",
+      "url": "https://api.github.com/repos/geometry8x8/geometry-widgets/actions/workflows/weather-snapshot.yml/runs",
+      "consumer": "console automation"
+    },
+    {
+      "id": "original-pages",
+      "url": "https://geometry8x8.github.io/geometry-widgets/",
+      "consumer": "protected console canonical on-air URL and other compatibility links"
+    }
+  ],
+  "portable": {
+    "publishedBlobCount": 296,
+    "sourcePublicationTree": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+    "retainedDirectories": [
+      "assets",
+      "brands",
+      "components",
+      "config",
+      "core",
+      "dashboard",
+      "console",
+      "staging",
+      "events",
+      "licenses",
+      "release",
+      "services",
+      "widgets"
+    ],
+    "excludedClasses": [
+      ".github/workflows/* (no active workflows)",
+      "scripts/* (automated tests, CI gate, source tools)",
+      "historical engineering reports (preserved in original repo)"
+    ],
+    "compatibility": "Standalone labs and prototype-named runtime assets retained; legacy dashboard preserved; Staging compatibility copies included; not an offline service",
+    "weatherTemplates": [
+      {
+        "path": "operations/weather/collect-weather.py",
+        "sourcePath": "scripts/collect-weather.py",
+        "sourceRef": "6761374fb70874c16fd28b831331186354719b94",
+        "blob": "c0144fadb2516693ba285262ab7c5aaf020bf535"
+      },
+      {
+        "path": "operations/weather/weather-points.config.json",
+        "sourcePath": "config/weather-points.json",
+        "sourceRef": "6761374fb70874c16fd28b831331186354719b94",
+        "blob": "737afe4fa1deb7499cd007d4156991ba01385cf1"
+      },
+      {
+        "path": "operations/weather/weather-zones.config.json",
+        "sourcePath": "config/weather-zones.json",
+        "sourceRef": "6761374fb70874c16fd28b831331186354719b94",
+        "blob": "560fb661f5fb4ee2524119440e347ddc88b7e58a"
+      },
+      {
+        "path": "operations/weather/weather-snapshot.template.yml",
+        "sourcePath": ".github/workflows/weather-snapshot.yml",
+        "sourceRef": "6761374fb70874c16fd28b831331186354719b94",
+        "blob": "b6db916cac4d5317dfcb27effa52f0461605e124"
+      }
+    ],
+    "publishedFileIndex": "docs/archive/portable-files.json",
+    "statusOwner": "docs/PROJECT-STATE.md"
+  },
+  "context": {
+    "L0": [
+      "AGENTS.md"
+    ],
+    "L1": [
+      "AI-CONTEXT.md",
+      "docs/PROJECT-STATE.md"
+    ],
+    "structured": "PROJECT-MANIFEST.json",
+    "L2": [
+      "docs/ARCHITECTURE.md",
+      "docs/REPOSITORY-MAP.md",
+      "docs/OPERATIONS.md",
+      "docs/SECURITY.md",
+      "docs/PORTABILITY.md",
+      "docs/DECISIONS.md",
+      "CHANGELOG.md"
+    ],
+    "L3": "task-selected source",
+    "L4": "docs/archive/README.md"
+  }
+}
