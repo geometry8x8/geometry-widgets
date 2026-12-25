@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "58ed61fae7243261e7e9c39787d49ddda364cc26",
+  "sourceCommit": "7c235fa607bb9332a8f3785b734d801816ea3acd",
   "files": [
     {
       "path": ".nojekyll",
@@ -436,9 +436,9 @@
     },
     {
       "path": "console/core/native-host.js",
-      "sha": "1f7bc05116961de64d28b87712b9ff17fd58a68f",
+      "sha": "2c64ec43be10b75565ab161cf161a88d37eacb94",
       "mode": "100644",
-      "size": 4782
+      "size": 6057
     },
     {
       "path": "console/core/shared-resources.js",
@@ -466,9 +466,9 @@
     },
     {
       "path": "console/dashboard/index.html",
-      "sha": "4e339fe980ccf403c55b7fddd6d8bd2c6548d7ff",
+      "sha": "11734f4c240c85611e9c2d1f66bd5c71bd370738",
       "mode": "100644",
-      "size": 142137
+      "size": 142758
     },
     {
       "path": "console/dashboard/lab-native.js",
@@ -502,7 +502,7 @@
     },
     {
       "path": "console/release.json",
-      "sha": "4739505b9ce14e74a63131116562d43a427730c5",
+      "sha": "0db78cbb0b5b1212a0ce650e0be7f0ccdbf5155b",
       "mode": "100644",
       "size": 11583
     },
@@ -616,15 +616,15 @@
     },
     {
       "path": "console/widgets/480x1200/atmosphere/README.md",
-      "sha": "a118edfba336b141139204c92643d536edf19ac0",
+      "sha": "d3fcce1bc63c9787f8ba85b04a0ed5c977746052",
       "mode": "100644",
-      "size": 2538
+      "size": 2674
     },
     {
       "path": "console/widgets/480x1200/atmosphere/index.html",
-      "sha": "b5e43ec8a10790dc75c6767f43cd9506123a7829",
+      "sha": "c7fa35f1b34f37ba3b39970f646a4904e7a97dc2",
       "mode": "100644",
-      "size": 2951
+      "size": 2949
     },
     {
       "path": "console/widgets/480x1200/atmosphere/layout.css",
@@ -634,27 +634,27 @@
     },
     {
       "path": "console/widgets/480x1200/atmosphere/test-lab.html",
-      "sha": "d0c808cd3b7612fb40dc1987a2ba0c9c99c9471a",
+      "sha": "cc54b685474353c0e6d416a29f8ef47988044e5e",
       "mode": "100644",
-      "size": 10173
+      "size": 10167
     },
     {
       "path": "console/widgets/480x1440/atmosphere/README.md",
-      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b",
+      "sha": "fc4053bce19453207647d8d3feb8e2ba36760d41",
       "mode": "100644",
-      "size": 1332
+      "size": 1309
     },
     {
       "path": "console/widgets/480x1440/atmosphere/index.html",
-      "sha": "642161037a845c0c84b05f2301b83da367080aa6",
+      "sha": "ebcd2b8a07dbca18ecf1d92ee966d58dfd7a73e6",
       "mode": "100644",
-      "size": 2979
+      "size": 2977
     },
     {
       "path": "console/widgets/480x1440/atmosphere/test-lab.html",
-      "sha": "e051f2dc50ca3e720150501e93221a894976f66c",
+      "sha": "29e9d5c4a0eec2fb8f783d3277d27603c2f9da89",
       "mode": "100644",
-      "size": 10173
+      "size": 10167
     },
     {
       "path": "core/atmosphere-player.js",
@@ -1204,9 +1204,9 @@
     },
     {
       "path": "staging/console/core/native-host.js",
-      "sha": "1f7bc05116961de64d28b87712b9ff17fd58a68f",
+      "sha": "2c64ec43be10b75565ab161cf161a88d37eacb94",
       "mode": "100644",
-      "size": 4782
+      "size": 6057
     },
     {
       "path": "staging/console/core/shared-resources.js",
@@ -1228,9 +1228,9 @@
     },
     {
       "path": "staging/console/dashboard/index.html",
-      "sha": "e65831e1ee57b52be689f30b34bace877aa2010b",
+      "sha": "77db95a3f4cdcbf299125b5a3fdec0a458d47ac7",
       "mode": "100644",
-      "size": 137954
+      "size": 142837
     },
     {
       "path": "staging/console/dashboard/lab-native.js",
@@ -1264,9 +1264,9 @@
     },
     {
       "path": "staging/console/release.json",
-      "sha": "0d724fc66ddb6cfbc2e9f01f84753e84a1b43aaf",
+      "sha": "b8993f6df5bd9bc6b3b522ad035e48bfd5056151",
       "mode": "100644",
-      "size": 11433
+      "size": 11428
     },
     {
       "path": "staging/console/services/diagnostics/test-model.js",
@@ -1378,15 +1378,15 @@
     },
     {
       "path": "staging/console/widgets/480x1200/atmosphere/README.md",
-      "sha": "a118edfba336b141139204c92643d536edf19ac0",
+      "sha": "d3fcce1bc63c9787f8ba85b04a0ed5c977746052",
       "mode": "100644",
-      "size": 2538
+      "size": 2674
     },
     {
       "path": "staging/console/widgets/480x1200/atmosphere/index.html",
-      "sha": "b5e43ec8a10790dc75c6767f43cd9506123a7829",
+      "sha": "c7fa35f1b34f37ba3b39970f646a4904e7a97dc2",
       "mode": "100644",
-      "size": 2951
+      "size": 2949
     },
     {
       "path": "staging/console/widgets/480x1200/atmosphere/layout.css",
@@ -1396,27 +1396,27 @@
     },
     {
       "path": "staging/console/widgets/480x1200/atmosphere/test-lab.html",
-      "sha": "d0c808cd3b7612fb40dc1987a2ba0c9c99c9471a",
+      "sha": "cc54b685474353c0e6d416a29f8ef47988044e5e",
       "mode": "100644",
-      "size": 10173
+      "size": 10167
     },
     {
       "path": "staging/console/widgets/480x1440/atmosphere/README.md",
-      "sha": "f5d80f5545c45c5a5b80cfcf14a7be0c444ffb5b",
+      "sha": "fc4053bce19453207647d8d3feb8e2ba36760d41",
       "mode": "100644",
-      "size": 1332
+      "size": 1309
     },
     {
       "path": "staging/console/widgets/480x1440/atmosphere/index.html",
-      "sha": "642161037a845c0c84b05f2301b83da367080aa6",
+      "sha": "ebcd2b8a07dbca18ecf1d92ee966d58dfd7a73e6",
       "mode": "100644",
-      "size": 2979
+      "size": 2977
     },
     {
       "path": "staging/console/widgets/480x1440/atmosphere/test-lab.html",
-      "sha": "e051f2dc50ca3e720150501e93221a894976f66c",
+      "sha": "29e9d5c4a0eec2fb8f783d3277d27603c2f9da89",
       "mode": "100644",
-      "size": 10173
+      "size": 10167
     },
     {
       "path": "staging/core/atmosphere-player.js",
