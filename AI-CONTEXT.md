@@ -12,18 +12,18 @@ Read after AGENTS.md. This is a routing summary, not a second status ledger. Ver
 - Real inventory comes from an approved private registry; published envelope is encrypted, browser decrypts with URL fragment key; no auth form. Staging uses demo/local import. No open real registry or access key enters Git. See security for limits.
 
 ## Task routing (L2 then L3)
+This is a deployment snapshot. Local current Console paths start with `console/` or `staging/console/`; source/engineering paths refer to canonical `development`, not this branch. Do not deploy back from portable into the original repo.
 | Task | Read first | Code or data entry |
 |---|---|---|
 | Current state / release | docs/PROJECT-STATE.md, PROJECT-MANIFEST.json | actual release JSON/ref |
-| Console UI, filters, groups, previews | docs/ARCHITECTURE.md § Console, docs/REPOSITORY-MAP.md | dashboard/index.html, core/native-host.js, visibility-manager.js |
-| Lab / configurator | architecture § Console | dashboard/lab-native.js, config/test-scenarios.json; configurator functions in dashboard/index.html |
+| Console UI, filters, groups, previews | docs/ARCHITECTURE.md § Console, docs/REPOSITORY-MAP.md | console/dashboard/index.html, console/core/native-host.js, console/core/visibility-manager.js |
+| Lab / configurator | architecture § Console | console/dashboard/lab-native.js, console/config/test-scenarios.json; configurator functions in console/dashboard/index.html |
 | Clock/date/holidays | architecture § Runtime | core/atmosphere-rules.js, components/clock/segment.js, services/time/index.js, events/registry.json |
-| Weather freshness / missing forecast | architecture § Data, docs/OPERATIONS.md | config/atmosphere.json, services/weather/snapshot.js, scripts/collect-weather.py (source) |
+| Weather freshness / missing forecast | architecture § Data, docs/OPERATIONS.md | config/atmosphere.json, services/weather/snapshot.js, operations/weather/collect-weather.py (disabled template) |
 | Effects, backgrounds, brand/layout | architecture § Runtime | components/atmosphere, services/visual, assets, brands, widgets/<format>/atmosphere/index.html |
 | New surface / inventory | docs/OPERATIONS.md, docs/SECURITY.md | encrypted envelope/schema; never public plaintext |
-| Release / rollback | docs/OPERATIONS.md; engineering release-protocol + CI-CD | scripts/release-gate.py, workflows (development/widgets) |
+| Release / rollback | docs/OPERATIONS.md; engineering release-protocol + CI-CD | engineering-only: development scripts/release-gate.py, widgets workflow |
 | Transfer | docs/PORTABILITY.md | portable snapshot, runtime URLs, templates |
-| Branch/archive lifecycle | docs/BRANCH-LIFECYCLE.md | exact refs; L4 audit only when needed |
 | Historical rationale / evidence | docs/DECISIONS.md, CHANGELOG.md; L4 archive index | exact Git refs; targeted CI runs |
 
 ## Context hygiene

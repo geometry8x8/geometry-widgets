@@ -86,7 +86,8 @@
     "publicationGate": "scripts/release-gate.py",
     "ci": ".github/workflows/dce-ci.yml",
     "publicationPR": ".github/workflows/dce-publication-pr.yml",
-    "weatherWorkflow": ".github/workflows/weather-snapshot.yml (main)"
+    "weatherWorkflow": ".github/workflows/weather-snapshot.yml (main)",
+    "pathNote": "Canonical development paths; for local deployed Console prepend console/ or staging/console/ to runtime paths. Engineering source/scripts not shipped."
   },
   "externalDependencies": [
     {
