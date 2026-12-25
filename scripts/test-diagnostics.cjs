@@ -32,7 +32,7 @@ module.exports=async function diagnostics(browser,site){
   await page.locator("input[type=file]").setInputFiles({name:"synthetic.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(registry))});await page.waitForFunction(()=>typeof demoMode!=="undefined"&&!demoMode);await idle();
   const model=await page.evaluate(()=>diagModel());assert.equal(model.registry.surfaces,2);assert.equal(model.registry.unsupported,1);assert.equal(model.weather.healthy,1);assert.equal(model.weather.points,1);
   const download=page.waitForEvent("download");await page.locator("#dgExport").click();const d=await download,raw=fs.readFileSync(await d.path(),"utf8"),report=JSON.parse(raw);
-  assert.equal(report.consoleVersion,"1.0.1");assert.equal(report.privacy,"aggregate-only");assert.equal(report.performance.cpu,null);assert.equal(report.telemetry["Активные предпросмотры"],0);assert.ok(!raw.includes("PRIVATE-")&&!raw.includes("40.123456")&&!raw.includes("private-point")&&!raw.includes("https://"));
+  assert.equal(report.consoleVersion,"1.0.2");assert.equal(report.privacy,"aggregate-only");assert.equal(report.performance.cpu,null);assert.equal(report.telemetry["Активные предпросмотры"],0);assert.ok(!raw.includes("PRIVATE-")&&!raw.includes("40.123456")&&!raw.includes("private-point")&&!raw.includes("https://"));
   assert.equal(await page.locator(".view,.native-preview,iframe,canvas").count(),0);
   // The local JSON fixture stays in this browser tab. Exercise all sections, 
   // same-environment native previews, persisted group state and reset without
