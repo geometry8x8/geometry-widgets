@@ -1,0 +1,1970 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-25",
+  "kind": "pre-cleanup evidence; not live state",
+  "initialBranchCount": 46,
+  "permanent": [
+    {
+      "branch": "development",
+      "sha": "fd3a45181c2e65a230f49e039899b96fd16176a8"
+    },
+    {
+      "branch": "main",
+      "sha": "6761374fb70874c16fd28b831331186354719b94"
+    },
+    {
+      "branch": "product/portable-1.0.0",
+      "sha": "7f6422e3ce494c9aecc0554bbccffec1aab1ddbc"
+    },
+    {
+      "branch": "weather-data",
+      "sha": "2a13027d094eb4f02dda57a8ecf70df16ecaaad0"
+    },
+    {
+      "branch": "widgets",
+      "sha": "58ed61fae7243261e7e9c39787d49ddda364cc26"
+    }
+  ],
+  "initialTagCount": 0,
+  "openPullRequests": [
+    {
+      "number": 21,
+      "head": "feat/runtime-lifecycle",
+      "sha": "2804f0d4f8b3faf23e08c3371e0ff5d8fb02db2f",
+      "base": "main",
+      "disposition": "close unmerged only after exact archive tag verified; no production merge"
+    }
+  ],
+  "comparisonMethod": "GitHub compare, exact branch-tip SHA against each of five permanent tips. ahead/behind are pairwise, not counts of distinct commits across branches. Unreachable tips can be squash-merged content.",
+  "historicalTips": [
+    {
+      "branch": "ci/publication-gate-candidate",
+      "sha": "e0776204b8f296915ea3bb9294d06202dded8d98",
+      "archiveTag": "archive/2026-12-25/ci/publication-gate-candidate",
+      "prs": [
+        {
+          "number": 2,
+          "state": "closed",
+          "merged": false,
+          "head": "e0776204b8f296915ea3bb9294d06202dded8d98",
+          "base": "ci/publication-gate-test"
+        },
+        {
+          "number": 1,
+          "state": "closed",
+          "merged": true,
+          "head": "7cc79ff2a017b4060dbc03061a5c75d017ae9f5c",
+          "base": "ci/publication-gate-test"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 7,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 7,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 4,
+          "behind": 48,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 20,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 4,
+          "behind": 46,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "ci/publication-gate-test",
+      "sha": "7cc79ff2a017b4060dbc03061a5c75d017ae9f5c",
+      "archiveTag": "archive/2026-12-25/ci/publication-gate-test",
+      "prs": [],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 5,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 5,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 2,
+          "behind": 48,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 18,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 2,
+          "behind": 46,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "docs/ai-ready-finalization",
+      "sha": "ab51b3bf6a8650625b54895120f1f55afa8fbe79",
+      "archiveTag": "archive/2026-12-25/docs/ai-ready-finalization",
+      "prs": [
+        {
+          "number": 39,
+          "state": "closed",
+          "merged": true,
+          "head": "ab51b3bf6a8650625b54895120f1f55afa8fbe79",
+          "base": "development"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 2,
+          "behind": 1,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 64,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 64,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 77,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 64,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "feat/atmosphere-480x1440",
+      "sha": "e2e3c51060cf694e6a9ff8b416e7a2244be55222",
+      "archiveTag": "archive/2026-12-25/feat/atmosphere-480x1440",
+      "prs": [
+        {
+          "number": 7,
+          "state": "closed",
+          "merged": true,
+          "head": "e2e3c51060cf694e6a9ff8b416e7a2244be55222",
+          "base": "development"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 1,
+          "behind": 50,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 14,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 14,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 27,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 14,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "feat/runtime-lifecycle",
+      "sha": "2804f0d4f8b3faf23e08c3371e0ff5d8fb02db2f",
+      "archiveTag": "archive/2026-12-25/feat/runtime-lifecycle",
+      "prs": [
+        {
+          "number": 21,
+          "state": "open",
+          "merged": false,
+          "head": "2804f0d4f8b3faf23e08c3371e0ff5d8fb02db2f",
+          "base": "main"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 56,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 39,
+          "behind": 0,
+          "status": "ahead"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 56,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 69,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 56,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "feat/weather-exact-points",
+      "sha": "a7454b931f33bdb9ccd36279a9dc1f9b02ddab21",
+      "archiveTag": "archive/2026-12-25/feat/weather-exact-points",
+      "prs": [
+        {
+          "number": 16,
+          "state": "closed",
+          "merged": true,
+          "head": "a7454b931f33bdb9ccd36279a9dc1f9b02ddab21",
+          "base": "main"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 17,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 5,
+          "behind": 5,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 17,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 30,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 17,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "feat/weather-point-consumer",
+      "sha": "73e09854a2291d58c7c7a597aab2bcc2f0297d8f",
+      "archiveTag": "archive/2026-12-25/feat/weather-point-consumer",
+      "prs": [
+        {
+          "number": 17,
+          "state": "closed",
+          "merged": true,
+          "head": "73e09854a2291d58c7c7a597aab2bcc2f0297d8f",
+          "base": "development"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 3,
+          "behind": 48,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 18,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 18,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 31,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 18,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "fix/atmosphere-countdown-ru-forms",
+      "sha": "730bccc6064eeeb7366c7f1f1dc9efee859a16c4",
+      "archiveTag": "archive/2026-12-25/fix/atmosphere-countdown-ru-forms",
+      "prs": [
+        {
+          "number": 11,
+          "state": "closed",
+          "merged": true,
+          "head": "730bccc6064eeeb7366c7f1f1dc9efee859a16c4",
+          "base": "development"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 1,
+          "behind": 49,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 15,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 15,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 28,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 15,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "fix/weather-reliability",
+      "sha": "4b412041399eae72712f96def24a17f659d8f7d5",
+      "archiveTag": "archive/2026-12-25/fix/weather-reliability",
+      "prs": [
+        {
+          "number": 15,
+          "state": "closed",
+          "merged": true,
+          "head": "4b412041399eae72712f96def24a17f659d8f7d5",
+          "base": "main"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 13,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 2,
+          "behind": 6,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 13,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 26,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 13,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "production/v0.8.5",
+      "sha": "77c210317ca4eee3efa540abae52df5a8ebae255",
+      "archiveTag": "archive/2026-12-25/production/v0.8.5",
+      "prs": [],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 0,
+          "behind": 49,
+          "status": "behind"
+        },
+        {
+          "base": "development",
+          "ahead": 0,
+          "behind": 63,
+          "status": "behind"
+        },
+        {
+          "base": "main",
+          "ahead": 0,
+          "behind": 17,
+          "status": "behind"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 0,
+          "behind": 51,
+          "status": "behind"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 13,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": true
+    },
+    {
+      "branch": "release/atmosphere-480-staging",
+      "sha": "9459154fc53e0d2645069b78771ddaa9f82bf38c",
+      "archiveTag": "archive/2026-12-25/release/atmosphere-480-staging",
+      "prs": [
+        {
+          "number": 4,
+          "state": "closed",
+          "merged": true,
+          "head": "9459154fc53e0d2645069b78771ddaa9f82bf38c",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 42,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 8,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 8,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 44,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 21,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-0.14.0-alpha-staging",
+      "sha": "22ea0d7f97f1ecbc2c10bab7cc3aebfc580a5e6f",
+      "archiveTag": "archive/2026-12-25/release/console-0.14.0-alpha-staging",
+      "prs": [
+        {
+          "number": 28,
+          "state": "closed",
+          "merged": true,
+          "head": "22ea0d7f97f1ecbc2c10bab7cc3aebfc580a5e6f",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 12,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 38,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 38,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 14,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 51,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-0.14.1-alpha-staging",
+      "sha": "692233de36e0d9bcb8ef22f622de5fd0415b9a10",
+      "archiveTag": "archive/2026-12-25/release/console-0.14.1-alpha-staging",
+      "prs": [
+        {
+          "number": 29,
+          "state": "closed",
+          "merged": true,
+          "head": "692233de36e0d9bcb8ef22f622de5fd0415b9a10",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 11,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 39,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 39,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 13,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 52,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-0.15.0-alpha-staging",
+      "sha": "fe10c0bed92130935a660cccda849af145964fc3",
+      "archiveTag": "archive/2026-12-25/release/console-0.15.0-alpha-staging",
+      "prs": [
+        {
+          "number": 30,
+          "state": "closed",
+          "merged": true,
+          "head": "fe10c0bed92130935a660cccda849af145964fc3",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 10,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 40,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 40,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 12,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 53,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.1-staging",
+      "sha": "14030454cc802049d99a22e55c361f878f4e72e5",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.1-staging",
+      "prs": [
+        {
+          "number": 31,
+          "state": "closed",
+          "merged": true,
+          "head": "14030454cc802049d99a22e55c361f878f4e72e5",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 9,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 41,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 41,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 11,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 54,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.2-staging",
+      "sha": "ae564a3236b9fb8beea3479ceeb9bfe2537fe111",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.2-staging",
+      "prs": [
+        {
+          "number": 32,
+          "state": "closed",
+          "merged": true,
+          "head": "ae564a3236b9fb8beea3479ceeb9bfe2537fe111",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 8,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 42,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 42,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 10,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 55,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.3-staging",
+      "sha": "0dcf5d676c32132effd34eef56527d48ab4ab1ce",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.3-staging",
+      "prs": [
+        {
+          "number": 33,
+          "state": "closed",
+          "merged": true,
+          "head": "0dcf5d676c32132effd34eef56527d48ab4ab1ce",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 7,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 43,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 43,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 9,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 56,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.4-staging",
+      "sha": "7ba4fae8bfaecab9c70d438f8502e4359fe7c07f",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.4-staging",
+      "prs": [
+        {
+          "number": 34,
+          "state": "closed",
+          "merged": true,
+          "head": "7ba4fae8bfaecab9c70d438f8502e4359fe7c07f",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 6,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 44,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 44,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 8,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 57,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.5-staging",
+      "sha": "43eeb0b2c295684b5f61e7ec5de026238af0f4d3",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.5-staging",
+      "prs": [
+        {
+          "number": 35,
+          "state": "closed",
+          "merged": true,
+          "head": "43eeb0b2c295684b5f61e7ec5de026238af0f4d3",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 5,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 45,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 45,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 7,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 58,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.6-staging",
+      "sha": "e028910372b2c591341151e2a7cc766d0d64163f",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.6-staging",
+      "prs": [
+        {
+          "number": 36,
+          "state": "closed",
+          "merged": true,
+          "head": "e028910372b2c591341151e2a7cc766d0d64163f",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 4,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 46,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 46,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 6,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 59,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/console-1.0.0-rc.7-staging",
+      "sha": "cbac7e3082dcd2bb5121cec06d8c3cd2c7093313",
+      "archiveTag": "archive/2026-12-25/release/console-1.0.0-rc.7-staging",
+      "prs": [
+        {
+          "number": 37,
+          "state": "closed",
+          "merged": true,
+          "head": "cbac7e3082dcd2bb5121cec06d8c3cd2c7093313",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 3,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 47,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 47,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 5,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 60,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/director-console-1.0.0",
+      "sha": "3321629095c9ac39982e36dc5bd0ed47d4a950a4",
+      "archiveTag": "archive/2026-12-25/release/director-console-1.0.0",
+      "prs": [
+        {
+          "number": 38,
+          "state": "closed",
+          "merged": true,
+          "head": "3321629095c9ac39982e36dc5bd0ed47d4a950a4",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 1,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 49,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 49,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 3,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 62,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/production-0.9.2-alpha",
+      "sha": "217949abde23fdee6ed54d36a0f4f599f00fbe9f",
+      "archiveTag": "archive/2026-12-25/release/production-0.9.2-alpha",
+      "prs": [
+        {
+          "number": 20,
+          "state": "closed",
+          "merged": true,
+          "head": "217949abde23fdee6ed54d36a0f4f599f00fbe9f",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 33,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 17,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 17,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 35,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 30,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/retire-obsolete-formats",
+      "sha": "3830dbb29fb26f0da9a42d3e80da92df2520bf1c",
+      "archiveTag": "archive/2026-12-25/release/retire-obsolete-formats",
+      "prs": [
+        {
+          "number": 3,
+          "state": "closed",
+          "merged": true,
+          "head": "3830dbb29fb26f0da9a42d3e80da92df2520bf1c",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 44,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 6,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 6,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 46,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 19,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-0.9.2-alpha",
+      "sha": "3e7808cbe8df202a79f8affd88b72dea13efdf5a",
+      "archiveTag": "archive/2026-12-25/release/staging-0.9.2-alpha",
+      "prs": [
+        {
+          "number": 19,
+          "state": "closed",
+          "merged": true,
+          "head": "3e7808cbe8df202a79f8affd88b72dea13efdf5a",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 34,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 16,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 16,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 36,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 29,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.10.0-alpha",
+      "sha": "3568b8e728bec97df19ca6e2650939f933d7f6cc",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.10.0-alpha",
+      "prs": [],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 19,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 31,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 31,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 21,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 44,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.10.0-alpha-r2",
+      "sha": "747c5dde48a188fc38d831689b24a6b3667ddb58",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.10.0-alpha-r2",
+      "prs": [
+        {
+          "number": 22,
+          "state": "closed",
+          "merged": true,
+          "head": "747c5dde48a188fc38d831689b24a6b3667ddb58",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 19,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 31,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 31,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 21,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 44,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.10.1-alpha",
+      "sha": "78719060ed6493b741eb87726e110a5ecf38fd9e",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.10.1-alpha",
+      "prs": [
+        {
+          "number": 23,
+          "state": "closed",
+          "merged": true,
+          "head": "78719060ed6493b741eb87726e110a5ecf38fd9e",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 18,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 32,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 32,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 20,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 45,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.11.0-alpha",
+      "sha": "33c05454e2632894e8958b4c1e6268ea0ed2f276",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.11.0-alpha",
+      "prs": [
+        {
+          "number": 24,
+          "state": "closed",
+          "merged": true,
+          "head": "33c05454e2632894e8958b4c1e6268ea0ed2f276",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 33,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 33,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 19,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 46,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.11.1-alpha",
+      "sha": "f108810837a4d804d707571b239a79ce803925dc",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.11.1-alpha",
+      "prs": [
+        {
+          "number": 25,
+          "state": "closed",
+          "merged": true,
+          "head": "f108810837a4d804d707571b239a79ce803925dc",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 16,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 34,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 34,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 18,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 47,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.12.0-alpha",
+      "sha": "85de3327f40668de8fbf922e1252e46ec5f0c77f",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.12.0-alpha",
+      "prs": [
+        {
+          "number": 26,
+          "state": "closed",
+          "merged": true,
+          "head": "85de3327f40668de8fbf922e1252e46ec5f0c77f",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 15,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 35,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 35,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 48,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-dce-console-0.13.0-alpha",
+      "sha": "b05508217f4d5b1d5120f10ebcc5f5fd72497ac5",
+      "archiveTag": "archive/2026-12-25/release/staging-dce-console-0.13.0-alpha",
+      "prs": [
+        {
+          "number": 27,
+          "state": "closed",
+          "merged": true,
+          "head": "b05508217f4d5b1d5120f10ebcc5f5fd72497ac5",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 14,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 36,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 36,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 16,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 49,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release/staging-weather-points",
+      "sha": "3151b6ddc1671544b41cd7a4208fe3b390d03c01",
+      "archiveTag": "archive/2026-12-25/release/staging-weather-points",
+      "prs": [
+        {
+          "number": 18,
+          "state": "closed",
+          "merged": true,
+          "head": "3151b6ddc1671544b41cd7a4208fe3b390d03c01",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 35,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 15,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 15,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 37,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 28,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-0.9.0-alpha",
+      "sha": "a9bde7b5a60fd720465447dd7905c3ca4292eaca",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-0.9.0-alpha",
+      "prs": [
+        {
+          "number": 5,
+          "state": "closed",
+          "merged": true,
+          "head": "a9bde7b5a60fd720465447dd7905c3ca4292eaca",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 9,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 9,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 43,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 22,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 41,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-0.9.0-alpha-source",
+      "sha": "54c9c602dfe8e14086517be96851a198a3e7926d",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-0.9.0-alpha-source",
+      "prs": [
+        {
+          "number": 6,
+          "state": "closed",
+          "merged": true,
+          "head": "54c9c602dfe8e14086517be96851a198a3e7926d",
+          "base": "main"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 9,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 1,
+          "behind": 9,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 9,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 22,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 9,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-480x1440-production",
+      "sha": "3e0d54d537f17ee4c664a0c8a9c943ab63321e24",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-480x1440-production",
+      "prs": [
+        {
+          "number": 9,
+          "state": "closed",
+          "merged": true,
+          "head": "3e0d54d537f17ee4c664a0c8a9c943ab63321e24",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 38,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 12,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 12,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 25,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-480x1440-source",
+      "sha": "5f362832ba8b6d6abe5a03f067ac177ef9172b7b",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-480x1440-source",
+      "prs": [
+        {
+          "number": 10,
+          "state": "closed",
+          "merged": true,
+          "head": "5f362832ba8b6d6abe5a03f067ac177ef9172b7b",
+          "base": "main"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 10,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 1,
+          "behind": 8,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 10,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 23,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 10,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-480x1440-staging",
+      "sha": "3537f28555ebd704f30df424e827408369fef8af",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-480x1440-staging",
+      "prs": [
+        {
+          "number": 8,
+          "state": "closed",
+          "merged": true,
+          "head": "3537f28555ebd704f30df424e827408369fef8af",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 39,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 11,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 11,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 41,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 24,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-v0.9.1-alpha-production",
+      "sha": "c53daa4c3376c8d2006021f2a12d09470a039804",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-v0.9.1-alpha-production",
+      "prs": [
+        {
+          "number": 13,
+          "state": "closed",
+          "merged": true,
+          "head": "c53daa4c3376c8d2006021f2a12d09470a039804",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 36,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 14,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 14,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 38,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 27,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-v0.9.1-alpha-source",
+      "sha": "fcd546e5c855c70537d0656227ca8e379894cfff",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-v0.9.1-alpha-source",
+      "prs": [
+        {
+          "number": 14,
+          "state": "closed",
+          "merged": true,
+          "head": "fcd546e5c855c70537d0656227ca8e379894cfff",
+          "base": "main"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "development",
+          "ahead": 11,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 1,
+          "behind": 7,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 11,
+          "behind": 51,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 24,
+          "behind": 40,
+          "status": "diverged"
+        },
+        {
+          "base": "widgets",
+          "ahead": 11,
+          "behind": 49,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    },
+    {
+      "branch": "release-candidate/atmosphere-v0.9.1-alpha-staging",
+      "sha": "8aae70eec46b6529423ac0fa51459ba9a88852b6",
+      "archiveTag": "archive/2026-12-25/release-candidate/atmosphere-v0.9.1-alpha-staging",
+      "prs": [
+        {
+          "number": 12,
+          "state": "closed",
+          "merged": true,
+          "head": "8aae70eec46b6529423ac0fa51459ba9a88852b6",
+          "base": "widgets"
+        }
+      ],
+      "comparisons": [
+        {
+          "base": "widgets",
+          "ahead": 1,
+          "behind": 37,
+          "status": "diverged"
+        },
+        {
+          "base": "development",
+          "ahead": 13,
+          "behind": 63,
+          "status": "diverged"
+        },
+        {
+          "base": "main",
+          "ahead": 13,
+          "behind": 17,
+          "status": "diverged"
+        },
+        {
+          "base": "product/portable-1.0.0",
+          "ahead": 1,
+          "behind": 39,
+          "status": "diverged"
+        },
+        {
+          "base": "weather-data",
+          "ahead": 26,
+          "behind": 40,
+          "status": "diverged"
+        }
+      ],
+      "tipReachableFromPermanent": false
+    }
+  ],
+  "dependencyExceptions": [
+    {
+      "branch": "ci/publication-gate-test",
+      "dependency": "dce-publication-pr.yml exact negative-fixture base; no live schedule or publication; restore exact tag on demand using original name, then remove again"
+    },
+    {
+      "branch": "production/v0.8.5",
+      "dependency": "historical rollback baseline; exact SHA and tag, not moving branch"
+    },
+    {
+      "branch": "release/staging-dce-console-0.10.0-alpha",
+      "dependency": "no PR; historical original candidate superseded by r2; preserve entire tip"
+    },
+    {
+      "branch": "feat/runtime-lifecycle",
+      "dependency": "open PR 21; no merge, preserve exact tip"
+    }
+  ],
+  "rules": "Create and verify all exact remote tags before closing PR or deleting branches. Never force-update permanent refs or archive tags. Verify final live refs; compare snapshots, not branch count alone."
+}
