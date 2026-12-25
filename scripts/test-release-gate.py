@@ -125,6 +125,40 @@ class Gates(unittest.TestCase):
         disabled = self.save("disable")
         self.assertEqual(gate.verify_pr(self.repo, candidate, disabled)["kind"], "director-console")
 
+    def test_director_stable_upgrade_preserves_registry_and_rejects_rc(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "lab")
+        encrypted = {"schemaVersion":1,"algorithm":"AES-256-GCM","iv":"A"*16,"ciphertext":"B"*64}
+        self.write(gate.DIRECTOR_REGISTRY, json.dumps(encrypted))
+        def source(version, runtime="0.8.6-alpha"):
+            self.write(gate.DIRECTOR_METADATA, json.dumps({"schemaVersion":1,"version":version,"runtimeVersion":runtime}))
+            return self.save("director metadata " + version)
+        initial = source("1.0.0")
+        self.git("checkout", "-q", "--detach", self.staging)
+        def publish(src, base):
+            m = gate.director_manifest(self.repo, src, base)
+            for path, item in m["files"].items():
+                self.write(gate.DIRECTOR_PREFIX + path, gate.blob(self.repo, item))
+            self.write(gate.DIRECTOR_MANIFEST, json.dumps(m))
+            candidate = self.save("director release " + m["version"])
+            self.assertEqual(gate.verify_pr(self.repo, base, candidate)["version"], m["version"])
+            return candidate
+        previous = publish(initial, self.staging)
+        self.git("checkout", "-q", "--detach", initial)
+        stable = source("1.0.2")
+        rc = source("1.0.3-rc.1")
+        wrong_runtime = source("1.0.3", "0.0.0")
+        self.write(gate.DIRECTOR_REGISTRY, json.dumps({**encrypted,"ciphertext":"C"*64}))
+        different_registry = source("1.0.4")
+        for invalid in (rc, wrong_runtime, different_registry):
+            with self.assertRaises(ValueError):
+                gate.director_manifest(self.repo, invalid, previous)
+        self.git("checkout", "-q", "--detach", previous)
+        current = publish(stable, previous)
+        self.git("checkout", "-q", "--detach", current)
+        publish(initial, current)  # safe rollback retains registry
+
     def test_isolated_console_exact_source_and_scope(self):
         source, candidate, m = self.console_candidate()
         self.assertEqual(gate.verify_console_staging(self.repo, source, self.staging, candidate), m)

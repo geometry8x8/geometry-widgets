@@ -1,7 +1,7 @@
-## 1.0.2 — Logo+ Frame Refinement (Staging candidate)
+## 1.0.2 — Logo+ Frame Refinement (Staging accepted; director promotion pending)
 
 - Two symmetric graphite CSS frame bars connect the Logo+ cabinets visually; same gap and stage, no extra DOM or Runtime, both themes.
-- Staging Console only; director and broadcast unchanged.
+- Staging acceptance complete; separate stable promotion preserves encrypted registry and broadcast.
 
 ## 1.0.1 — Surface Geometry Correction (Staging released)
 

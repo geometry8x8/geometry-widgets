@@ -1,11 +1,11 @@
 # Current project state — authoritative status (L1)
 
-Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Director 1.0.0 remains pinned; current source task is the 1.0.2 Logo+ frame refinement. See published release manifest for live deployment.
+Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Director 1.0.0 remains deployed until the explicitly accepted 1.0.2 director promotion completes. See published release manifest for live deployment.
 
 ## Status
-- DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging Console 1.0.1 deployed; other Staging/runtime paths preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
+- DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging Console 1.0.2 deployed and operator accepted; other Staging/runtime paths preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
 - Registry reconciliation at release: 37 active surfaces (Bishkek 23 / Cholpon-Ata 12 / Balykchy 2); 36 preview cards (two Balykchy surfaces share one), 20 supported surfaces, 17 unsupported resolutions. 2 dismantled IDs and 7 active records without IDs excluded. Aggregate snapshot only; don't infer actual broadcast health.
-- Surface geometry correction 1.0.1 was deployed via PR #43 (Pages run 51813716900); 1.0.2 is a Staging-only candidate adding two CSS frame bars: Logo+ 448x1344 split preview, other formats continuous LED. Director 1.0.0 and portable baseline remain unchanged pending acceptance. Maintain published branches/URLs; new functionality only under separately approved scope.
+- Surface geometry correction 1.0.1 was deployed via PR #43 (Pages run 51813716900); 1.0.2 was deployed via PR #45 (Pages 51816576006) and accepted by the operator, adding two CSS frame bars: Logo+ 448x1344 split preview, other formats continuous LED. Director 1.0.0 and portable baseline remain unchanged pending scoped stable promotion. Maintain published branches/URLs; new functionality only under separately approved scope.
 - Product distribution: separate non-publishing branch based on exact Pages tree; static root, Staging compatibility copy, Console, release metadata and operational dependencies. Source CI and historical evidence retained in the engineering repository; no product version bump. See PORTABILITY.
 
 Branch lifecycle: [policy and 25 Dec audit](BRANCH-LIFECYCLE.md). Five permanent refs are the target; the audit is pre-cleanup evidence, with exact archive targets and live-ref verification required. Repository maintenance does not constitute a product release.
