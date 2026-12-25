@@ -1765,6 +1765,18 @@
       "sha": "fbf8a70ca15264116c1ceab76816e5466f5d560f",
       "mode": "100644",
       "size": 961
+    },
+    {
+      "path": "staging/release-protocol.md",
+      "sha": "4d5f8173f1ad5ab5034a7a7f7764ab101d067257",
+      "mode": "100644",
+      "size": 2953
+    },
+    {
+      "path": "staging/startup-optimization.md",
+      "sha": "42d9d32da63cd4615e6c2720a173f05deeef3136",
+      "mode": "100644",
+      "size": 2648
     }
   ],
   "excluded": [
@@ -1822,16 +1834,6 @@
       "path": "scripts/test-startup.cjs",
       "sha": "b799e9f5f78a1db5a31c80bf4363762de08a427f",
       "reason": "engineering or existing weather template"
-    },
-    {
-      "path": "staging/release-protocol.md",
-      "sha": "4d5f8173f1ad5ab5034a7a7f7764ab101d067257",
-      "reason": "historical engineering report"
-    },
-    {
-      "path": "staging/startup-optimization.md",
-      "sha": "42d9d32da63cd4615e6c2720a173f05deeef3136",
-      "reason": "historical engineering report"
     }
   ]
 }
