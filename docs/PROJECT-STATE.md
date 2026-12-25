@@ -1,11 +1,11 @@
 # Current project state — authoritative status (L1)
 
-Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Last product change is director 1.0.0; this finalization is documentation/distribution only.
+Snapshot: 2026-12-25 (Asia/Bishkek). Release baseline and exact refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). State is a snapshot, not live telemetry. Director 1.0.0 remains pinned; current source task is the independently staged 1.0.1 geometry correction. See published release manifest for live deployment.
 
 ## Status
 - DCE Operations Console 1.0.0: released, available for directors; working registry encrypted at rest and automatically loaded via private URL. Staging RC.7 preserved. Production Atmosphere independently remains approved alpha 0.9.2-alpha.
 - Registry reconciliation at release: 37 active surfaces (Bishkek 23 / Cholpon-Ata 12 / Balykchy 2); 36 preview cards (two Balykchy surfaces share one), 20 supported surfaces, 17 unsupported resolutions. 2 dismantled IDs and 7 active records without IDs excluded. Aggregate snapshot only; don't infer actual broadcast health.
-- Development complete for agreed console scope. No pending feature release. Maintain published branches/URLs; new functionality only under separately approved scope.
+- Surface geometry correction 1.0.1 is a Staging-only candidate: Logo+ 448x1344 split preview, other formats continuous LED. Director 1.0.0 and portable baseline remain unchanged pending acceptance. Maintain published branches/URLs; new functionality only under separately approved scope.
 - Product distribution: separate non-publishing branch based on exact Pages tree; static root, Staging compatibility copy, Console, release metadata and operational dependencies. Source CI and historical evidence retained in the engineering repository; no product version bump. See PORTABILITY.
 
 Branch lifecycle: [policy and 25 Dec audit](BRANCH-LIFECYCLE.md). Five permanent refs are the target; the audit is pre-cleanup evidence, with exact archive targets and live-ref verification required. Repository maintenance does not constitute a product release.
@@ -25,3 +25,5 @@ Branch lifecycle: [policy and 25 Dec audit](BRANCH-LIFECYCLE.md). Five permanent
 5. Independent hosting migration requires endpoint rebinding and acceptance; not performed here.
 
 Historical detailed evidence (including superseded plans): [archive index](archive/README.md). Never read old state as current.
+
+1.0.1 scope: published historical copies in main, root Pages, legacy staging/widgets, director console and portable 1.0.0 may retain old Logo+ labels. Do not mutate these pinned copies as part of Staging Console correction. After acceptance, refresh portable and obtain approval for any separately scoped live publication or main documentation correction.

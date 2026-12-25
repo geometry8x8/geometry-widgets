@@ -1,6 +1,6 @@
 /* Compare exact previous source with checkout in identical browser/network fixtures. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),http=require("node:http"),{execFileSync}=require("node:child_process");
-const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="e1fe9159e830b475f15181ddddbbc390d5cb1650";
+const BASE="4950738de8c025c6d48e6024059f8bdc4e71f961",PREVIOUS="fbf53f6625c4618391b5f5e5e7eda1b8110c9aa8";
 module.exports=async function compare(browser){
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),"dce-compare-")),baseline=path.join(folder,"base"),previous=path.join(folder,"previous");fs.mkdirSync(baseline);fs.mkdirSync(previous);
  let server;

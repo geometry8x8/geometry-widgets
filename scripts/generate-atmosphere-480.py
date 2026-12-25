@@ -21,7 +21,7 @@ def replace_once(page, old, new):
 
 def entry(version, height, stylesheet):
     page = (SOURCE / "index.html").read_text(encoding="utf-8")
-    page = replace_once(page, "DCE Atmosphere · Logo+", f"DCE Atmosphere · Logo+ {WIDTH} × {height}")
+    page = replace_once(page, "DCE Atmosphere · Logo+", f"DCE Atmosphere · LED {WIDTH} × {height}")
     page = replace_once(page, "</head>", f'<link rel="stylesheet" href="{stylesheet}?v={version}"></head>')
     main_height = height - CABINET_HEIGHT
     geometry = (f"--stage-width:{WIDTH}px;--stage-height:{height}px;"
@@ -45,7 +45,7 @@ def laboratory(version, height):
                         f'src="{SHARED_LAB}test-lab.js?v={version}"')
     for lab in LABS:
         page = replace_once(page, f'href="{lab}-lab.html"', f'href="{SHARED_LAB}{lab}-lab.html"')
-    return page
+    return page.replace("Logo+", "LED")
 
 
 def main():
