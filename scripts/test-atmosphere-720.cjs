@@ -65,15 +65,15 @@ module.exports=async function testHorizontal(browser,site){
   await open({lat:"42.829518",lon:"74.579048",alt:"857",weather:"heavyrainandthunder"},"live fixture with provider",true);
   await page.setViewportSize({width:1440,height:900});
   await page.goto(new URL("dashboard/#widgets",base).href);
-  const fixture=[{id:"HORIZONTAL-TEST",city:"Тест",name:"720x360",address:"Fixture",type:"Тест",az:null,lat:40,lon:70,w:720,h:360,point:"fixture"}];
+  const fixture=[{id:"HORIZONTAL-TEST",city:"Тест",name:"720x360",address:"Fixture",type:"Тест",az:null,lat:42.829518,lon:74.579048,w:720,h:360,point:"fixture"}];
   await page.locator('input[type=file]').setInputFiles({name:"horizontal-fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fixture))});
   await page.waitForSelector(".card");const host=page.locator(".view").first();await host.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>{const r=document.querySelector(".view")?.shadowRoot;return !!r?.querySelector("#logo")?.naturalWidth&&!r.querySelector("#forecast").classList.contains("hidden")});
-  await measure(".view","dark","matrix native");
-  assert.equal(await page.locator("#main .linkbox").count(),0);
-  const testURL=new URL(await page.locator(".card a.btn").getAttribute("href"));assert.equal(testURL.searchParams.get("preview"),"1");assert.ok(testURL.pathname.includes("/staging/console/widgets/720x360/"));
-  await page.locator("#matrixSettings").click();await page.selectOption("#env","");assert.equal(await page.locator(".card a.btn").count(),0);
-  await page.evaluate(()=>location.hash="configurator");assert.equal(await page.locator("#cfgSurface option").count(),0);
+  await measure(".view","dark","matrix native",true);
+  assert.equal(await page.locator("#main .linkbox").count(),1);
+  const testURL=new URL(await page.locator(".card a.btn").getAttribute("href"));assert.equal(testURL.searchParams.get("preview"),null);assert.ok(testURL.pathname.includes("/staging/console/widgets/720x360/"));
+  await page.locator("#matrixSettings").click();await page.selectOption("#env","");const production=new URL(await page.locator(".card a.btn").getAttribute("href"));assert.ok(production.pathname.includes("/production/widgets/720x360/"));assert.equal(production.searchParams.get("preview"),null);
+  await page.evaluate(()=>location.hash="configurator");assert.equal(await page.locator("#cfgSurface option").count(),1);await page.selectOption("#cfgEnv","");assert.equal(await page.locator("#cfgURL").inputValue(),production.href);await page.selectOption("#cfgEnv","staging/");assert.equal(await page.locator("#cfgURL").inputValue(),testURL.href);
   await page.evaluate(()=>location.hash="laboratory");await page.selectOption("#labEnv","staging/");await page.selectOption("#labFormat","720x360");await page.locator("#labLinks a").first().click();
   await page.locator('[data-lab-field="logoTone"]').selectOption("light");
   await page.getByRole("button",{name:"Применить",exact:true}).click();
@@ -81,10 +81,10 @@ module.exports=async function testHorizontal(browser,site){
   await page.waitForFunction(()=>{const r=document.querySelector("#labEmbed .native-preview")?.shadowRoot;return r?.querySelector("#logo")?.currentSrc.endsWith("logo-dark.svg")&&!r.querySelector("#forecast").classList.contains("hidden")});
   await measure("#labEmbed .native-preview","light","native lab");
   await page.locator("#labEmbed summary").filter({hasText:"Тестовый URL и рабочая ссылка"}).click();
-  assert.equal(await page.locator('[data-lab-url="live"]').count(),0);assert.equal(await page.getByRole("button",{name:"Сформировать рабочий URL"}).count(),0);
+  assert.equal(await page.locator('[data-lab-url="live"]').count(),1);await page.getByRole("button",{name:"Сформировать рабочий URL"}).click();const labLive=new URL(await page.locator('[data-lab-url="live"]').inputValue());assert.equal(labLive.searchParams.get("preview"),null);assert.ok(labLive.pathname.includes("/staging/console/widgets/720x360/"));
   assert.ok((await page.locator('[data-lab-url="test"]').inputValue()).includes("/staging/console/widgets/720x360/"));
   assert.deepEqual(errors,[]);
-  console.log("PASS 720x360 layout: "+scenarios.filter(s=>s.mode==="demo").length+" demo scenarios, "+weatherCodes.length+" weather codes, five clocks, two original SVGs, live fixture/provider, matrix/lab and working URL guard.");
+  console.log("PASS 720x360 layout: "+scenarios.filter(s=>s.mode==="demo").length+" demo scenarios, "+weatherCodes.length+" weather codes, five clocks, two original SVGs, live fixture/provider, matrix/lab and exact isolated production/staging URL routing.");
  }finally{await context.close()}
 };
 if(require.main===module)(async()=>{const {chromium}=require("playwright"),browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});try{await module.exports(browser,process.env.DCE_SITE_URL||"http://127.0.0.1:8765/geometry-widgets/")}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

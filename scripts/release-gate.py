@@ -13,8 +13,12 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
-# Candidate 720x360 may be packaged only inside isolated Staging Console.
+# 720x360 has an isolated staged/production scope; legacy root remains immutable.
 PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
+HORIZONTAL_PREFIX = "production/"
+HORIZONTAL_MANIFEST = HORIZONTAL_PREFIX + "release.json"
+HORIZONTAL_SHARED_PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
+                              "events/", "services/", "licenses/")
 MANIFEST = "staging/release.json"
 CONSOLE_PREFIX = "staging/console/"
 CONSOLE_MANIFEST = CONSOLE_PREFIX + "release.json"
@@ -139,6 +143,8 @@ def verify_console_staging(repo, source, baseline, candidate):
     require(parent(repo, candidate) == [baseline], "console candidate must be one commit on exact Pages baseline")
     outside = lambda files: {p: e for p, e in files.items() if not p.startswith(CONSOLE_PREFIX)}
     require(outside(b) == outside(c), "console changed files outside isolated staging scope")
+    if has_stable_horizontal(m, tree(repo, source)):
+        require_horizontal_dependency(repo, tree(repo, source), b)
     actual = {p[len(CONSOLE_PREFIX):]: e for p, e in c.items()
               if p.startswith(CONSOLE_PREFIX) and p != CONSOLE_MANIFEST}
     require(actual == m["files"], "console bundle differs from exact tested source")
@@ -169,7 +175,10 @@ def director_manifest(repo, source, baseline):
     require(len(encrypted["iv"]) == 16 and 22 <= len(encrypted["ciphertext"]) <= 3000000,
             "invalid encrypted registry length")
     require(len(base64.urlsafe_b64decode(encrypted["iv"])) == 12, "invalid IV")
-    files = scope(src, True)
+    horizontal = has_stable_horizontal(meta, src)
+    if horizontal:
+        require_horizontal_dependency(repo, src, b)
+    files = scope(src, True, preview=horizontal)
     files[DIRECTOR_REGISTRY] = src[DIRECTOR_REGISTRY]
     outside = {p: e for p, e in b.items() if not p.startswith(DIRECTOR_PREFIX)}
     return {**meta, "environment": "director-console", "sourceCommit": source,
@@ -201,6 +210,68 @@ def verify_approval(a, m, source, baseline, staging):
     evidence = a.get("evidence")
     require(isinstance(evidence, list) and evidence and all(isinstance(x, str) and x.strip() for x in evidence),
             "evidence references required")
+
+def horizontal_scope(files):
+    """The exact shared assets plus the single accepted horizontal profile."""
+    result = {p: e for p, e in files.items()
+              if p.startswith(HORIZONTAL_SHARED_PREFIXES + (PREVIEW_PREFIX,))}
+    for p, e in result.items():
+        require(e["mode"] in {"100644", "100755"} and e["type"] == "blob", f"unsafe horizontal artifact {p}")
+        require(not any(x in {"", ".", ".."} for x in p.split("/")), "unsafe horizontal path")
+    require(PREVIEW_PREFIX + "index.html" in result and "config/atmosphere.json" in result,
+            "incomplete horizontal artifact")
+    return result
+
+def has_stable_horizontal(meta, files):
+    version = meta.get("version", "")
+    return (re.fullmatch(r"\d+\.\d+\.\d+", version) is not None
+            and tuple(map(int, version.split("."))) >= (1, 1, 0)
+            and PREVIEW_PREFIX + "index.html" in files)
+
+def require_horizontal_dependency(repo, source_files, base_files):
+    """A stable console may emit horizontal working URLs only for deployed bytes."""
+    deployed = json_file(repo, base_files, HORIZONTAL_MANIFEST)
+    require(deployed.get("environment") == "production-horizontal", "horizontal production not approved")
+    expected = horizontal_scope(source_files)
+    actual = {p[len(HORIZONTAL_PREFIX):]: e for p, e in base_files.items()
+              if p.startswith(HORIZONTAL_PREFIX) and p != HORIZONTAL_MANIFEST}
+    require(deployed.get("files") == expected == actual, "horizontal production differs from console runtime")
+    require(isinstance(deployed.get("approval"), dict) and deployed["approval"].get("status") == "approved",
+            "horizontal production approval missing")
+
+def horizontal_manifest(repo, source, baseline, staging):
+    """Pin the *landed*, accepted isolated-console stage and preserve every other path."""
+    b, s = tree(repo, baseline), tree(repo, staging)
+    require(ancestor(repo, staging, baseline), "accepted stage is not in current Pages history")
+    stage_record = json_file(repo, s, CONSOLE_MANIFEST)
+    require(stage_record.get("sourceCommit") == source, "horizontal stage source mismatch")
+    tested = verify_console_staging(repo, source, stage_record["publicationBaseline"], staging)
+    require(re.fullmatch(r"\d+\.\d+\.\d+-rc\.\d+", tested["version"]) is not None,
+            "horizontal production requires an accepted RC")
+    files = horizontal_scope(tested["files"])
+    require(files == horizontal_scope(tree(repo, source)), "horizontal stage differs from exact source")
+    outside = {p: e for p, e in b.items() if not p.startswith(HORIZONTAL_PREFIX)}
+    return {"schemaVersion": 1, "version": tested["version"].split("-")[0],
+            "runtimeVersion": tested["runtimeVersion"], "environment": "production-horizontal",
+            "sourceCommit": source, "stagingCommit": staging, "previousProductionCommit": baseline,
+            "protectedTreeDigest": digest(outside), "acceptedStageDigest": digest(tested), "files": files}
+
+def verify_horizontal_production(repo, base, candidate):
+    b, c = tree(repo, base), tree(repo, candidate)
+    require(parent(repo, candidate) == [base], "horizontal candidate must have exact current Pages parent")
+    record = json_file(repo, c, HORIZONTAL_MANIFEST)
+    source, staging = record["sourceCommit"], record["stagingCommit"]
+    m = horizontal_manifest(repo, source, base, staging)
+    require(set(record) == set(m) | {"approval"} and {k: record[k] for k in m} == m,
+            "horizontal manifest mismatch")
+    outside = lambda files: {p: e for p, e in files.items() if not p.startswith(HORIZONTAL_PREFIX)}
+    require(outside(b) == outside(c), "horizontal production changed protected paths")
+    actual = {p[len(HORIZONTAL_PREFIX):]: e for p, e in c.items()
+              if p.startswith(HORIZONTAL_PREFIX) and p != HORIZONTAL_MANIFEST}
+    require(actual == m["files"], "horizontal production differs from accepted stage")
+    require(c[HORIZONTAL_MANIFEST]["mode"] == "100644", "invalid horizontal manifest mode")
+    verify_approval(record["approval"], m, source, base, staging)
+    return m
 
 def verify_production(repo, source, baseline, staging, candidate):
     m = verify_staging(repo, source, baseline, staging)
@@ -294,7 +365,10 @@ def verify_pr(repo, base, candidate):
         return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
         return verify_rollback(repo, base, candidate)
-    if b.get(DIRECTOR_MANIFEST) != c.get(DIRECTOR_MANIFEST):
+    if b.get(HORIZONTAL_MANIFEST) != c.get(HORIZONTAL_MANIFEST):
+        m = verify_horizontal_production(repo, base, candidate)
+        kind = "production"
+    elif b.get(DIRECTOR_MANIFEST) != c.get(DIRECTOR_MANIFEST):
         record = json_file(repo, c, DIRECTOR_MANIFEST)
         if record.get("environment") == "director-console-disabled":
             previous = json_file(repo, b, DIRECTOR_MANIFEST)

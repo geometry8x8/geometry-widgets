@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-25-stable-1.0.2",
+  "contextRevision": "2026-12-27-horizontal-1.1.0",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
@@ -16,7 +16,7 @@
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "7c235fa607bb9332a8f3785b734d801816ea3acd",
+    "publicationCommit": "16ba6fd18fa1407de941f23f2af865b9064b3d2c",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -32,10 +32,10 @@
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.0.2",
+      "version": "1.1.0-rc.2",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "7f4f400f55e1534d2806876afa1f446265e5f41b"
+      "sourceCommit": "1405e97daeacfd0d8548bf3037504262eb25ccd1"
     },
     "directorConsole": {
       "path": "console/dashboard/",
@@ -45,6 +45,16 @@
       "sourceCommit": "2705ef24cd41edd345a198f79aa4b12a04428ea4",
       "registryEnvelope": "console/dashboard/director-registry.enc.json",
       "approval": "not approved for broadcast"
+    },
+    "horizontalProduction": {
+      "path": "production/",
+      "entry": "production/widgets/720x360/atmosphere/index.html",
+      "version": "1.1.0",
+      "runtimeVersion": "0.13.0-alpha",
+      "versionRecord": "production/release.json",
+      "acceptedStagingCommit": "16ba6fd18fa1407de941f23f2af865b9064b3d2c",
+      "sourceCommit": "1405e97daeacfd0d8548bf3037504262eb25ccd1",
+      "status": "operator-approved; publish through isolated gate; verify live manifest"
     }
   },
   "widget": {
@@ -82,9 +92,9 @@
         "format": "720x360",
         "entry": "widgets/720x360/atmosphere/index.html",
         "layout": "108 + 612 horizontal",
-        "scope": "isolated-staging-console-only",
-        "consoleCandidateVersion": "1.1.0-rc.2",
-        "status": "visual-v3-approved; source acceptance pending"
+        "scope": "isolated-production-and-consoles",
+        "consoleCandidateVersion": "1.1.0",
+        "status": "rc.2 accepted on three physical surfaces; stable release authorized, publication pending"
       }
     ]
   },

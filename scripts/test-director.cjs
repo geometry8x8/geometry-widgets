@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),crypto=require("node:crypto"),{chromium}=require("playwright");
 const expectedVersion=require("../dashboard/director-console-release.json").version;
 const marker="PRIVATE-SYNTHETIC-ONLY",key=crypto.randomBytes(32),iv=crypto.randomBytes(12),token=key.toString("base64url");
-const records=Array.from({length:37},(_,i)=>({id:marker+"-"+i,city:i<23?"Бишкек":i<35?"Чолпон-Ата":"Балыкчы",name:marker+" "+i,address:marker,type:"Тест",point:"fixture-"+i,lat:40+i/1000,lon:70,az:null,w:448,h:1344}));
+const records=Array.from({length:37},(_,i)=>({id:marker+"-"+i,city:i<23?"Бишкек":i<35?"Чолпон-Ата":"Балыкчы",name:marker+" "+i,address:marker,type:"Тест",point:"fixture-"+i,lat:40+i/1000,lon:70,az:null,w:i===0?720:448,h:i===0?360:1344}));
 const cipher=crypto.createCipheriv("aes-256-gcm",key,iv);cipher.setAAD(Buffer.from("DCE Director Registry v1"));
 const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url"),ciphertext:Buffer.concat([cipher.update(JSON.stringify(records)),cipher.final(),cipher.getAuthTag()]).toString("base64url")};
 (async()=>{
@@ -44,6 +44,20 @@ const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url
    if(section==="laboratory"){
     await page.locator("#labLinks a").first().click();
     await page.waitForFunction(()=>!!document.querySelector("#labEmbed .native-preview")?.shadowRoot?.querySelector("#stage"));
+   }
+   if(section==="configurator"){
+    await page.locator("#cfgSearch").fill(marker+"-0");
+    await page.locator("#cfgSurface").selectOption(marker+"-0");
+    await page.selectOption("#cfgEnv","");
+    const production=new URL(await page.locator("#cfgURL").inputValue());
+    assert.ok(production.pathname.endsWith("/production/widgets/720x360/atmosphere/"));
+    assert.equal(production.searchParams.get("preview"),null);
+    assert.ok(!(await page.locator("#cfgProgram").inputValue()).startsWith("STG-"));
+    await page.selectOption("#cfgEnv","staging/");
+    const staging=new URL(await page.locator("#cfgURL").inputValue());
+    assert.ok(staging.pathname.endsWith("/staging/console/widgets/720x360/atmosphere/"));
+    assert.ok((await page.locator("#cfgProgram").inputValue()).startsWith("STG-"));
+    await page.locator("#cfgSearch").fill("");
    }
    if(section==="diagnostics"){
     assert.equal(await page.evaluate(()=>diagModel().registry.mode),"protected");
