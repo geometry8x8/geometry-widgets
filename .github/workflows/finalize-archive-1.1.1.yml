@@ -1,0 +1,50 @@
+name: Finalize completed 1.1.1 archive
+on:
+  push:
+    branches: ['ci/finalize-archive-1.1.1']
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Archive completed docs and one-time workflows only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/ci/finalize-archive-1.1.1"
+          test "$GITHUB_REPOSITORY" = "geometry8x8/geometry-widgets"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52150577072" --jq '.conclusion' | grep -qx success
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52150483049" --jq '.conclusion' | grep -qx success
+          gh api "repos/$GITHUB_REPOSITORY/pulls/66" --jq '.merged and .head.sha == "c5bdde3cb7473c1627963a6c95b5b4536ad0c192" and .head.ref == "docs/finish-console-1.1.1"' | grep -qx true
+          test "$(git ls-remote --heads origin refs/heads/development | awk '{print $1}')" = "3b85a2267f354330545d3dce81ffe3cb2ed6a6a3"
+          test "$(git ls-remote --heads origin refs/heads/widgets | awk '{print $1}')" = "0c0b3ae54243ad964e310e063e24929777b8c71d"
+          test "$(git ls-remote --tags origin refs/tags/v1.1.1 | awk '{print $1}')" = "0c0b3ae54243ad964e310e063e24929777b8c71d"
+          git fetch --no-tags origin
+          archive_exact() {
+            local b="$1" s="$2" t="archive/2026-12-27/$1" current
+            case "$b" in main|development|widgets|weather-data|product/portable-1.0.0) exit 1;; esac
+            test "$(git ls-remote --heads origin "refs/heads/$b" | awk '{print $1}')" = "$s"
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref' > "$RUNNER_TEMP/open-refs"
+            if grep -Fxq "$b" "$RUNNER_TEMP/open-refs"; then exit 1; fi
+            for p in main development widgets weather-data product/portable-1.0.0; do
+              if git merge-base --is-ancestor "$s" "origin/$p"; then echo "reachable $b $p"; else echo "archive needed $b $p"; fi
+            done
+            current="$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')"
+            if [ -z "$current" ]; then git push origin "$s:refs/tags/$t"; fi
+            test "$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')" = "$s"
+            git push --force-with-lease="refs/heads/$b:$s" origin ":refs/heads/$b"
+            test -z "$(git ls-remote --heads origin "refs/heads/$b")"
+            echo "ARCHIVED AND DELETED $b $s"
+          }
+          archive_exact "ci/archive-stable-1.1.1" "554c3345ca11461112597e2125021b54e8587d61"
+          archive_exact "docs/finish-console-1.1.1" "c5bdde3cb7473c1627963a6c95b5b4536ad0c192"
+          # All other checks and tasks finished; archive and remove this one-shot ref last.
+          archive_exact "ci/finalize-archive-1.1.1" "$GITHUB_SHA"
