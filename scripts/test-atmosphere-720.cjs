@@ -34,7 +34,7 @@ module.exports=async function testHorizontal(browser,site){
   fail(g.logoLoaded&&g.logoSrc.endsWith(logoTone==="light"?"/logo-dark.svg":"/logo-white.svg"),"original vertical logo");
   assert.equal(g.logoLight,logoTone==="light");assert.equal(g.credit,"none");assert.equal(g.ifs,0);
   fail(inside(g.logo,g.brand)&&g.logo.x>g.brand.x&&g.logo.right<g.brand.right,"logo margins");
-  const b=g.bounds;for(const [id,box] of Object.entries(b))fail(inside(box,g.main),id+" outside main");
+  const scale=g.stage.w/g.stageW;const b=g.bounds;for(const [id,box] of Object.entries(b))fail(inside(box,g.main),id+" outside main");
   for(const [id,box] of Object.entries(g.text)){
    // Chromium Range includes font ascender/descender beyond line-height;
    // check the horizontal allocation and actual ink envelope vs other content.
@@ -46,11 +46,11 @@ module.exports=async function testHorizontal(browser,site){
    for(const row of g.rows){for(const child of row.children)fail(inside(child,row.box),"forecast overflow");for(let i=1;i<row.children.length;i++)fail(separate(row.children[i-1],row.children[i]),"forecast children overlap")}
    if(g.countdown==="no"){fail(Number.parseFloat(g.separator)===14,"forecast dividers touch");fail(Math.abs(g.rows[0].box.y-g.rows[1].box.y)<1.5,"forecast not horizontal");}
   }
-  fail(!!b.source&&/MET Norway/i.test(g.provider),"provider absent");fail(b.source.right>g.main.right-g.main.w/3&&b.source.bottom>g.main.bottom-22,"provider position");
+  fail(!!b.source&&/MET Norway/i.test(g.provider),"provider absent");fail(b.source.right>g.main.right-g.main.w/3&&b.source.bottom>g.main.bottom-22*scale,"provider position");
   if(live)fail(/Обновлено/.test(g.sourceTime),"live freshness absent");
   else fail(!g.sourceTime&&/Демо/.test(g.sourcePrefix),"demo source must not imply freshness");
-  if(b.forecast)fail(b.forecast.bottom>g.main.bottom-30,"forecast lower gap");
-  if(b.count){fail(b.count.h>=130,"countdown size");fail(separate(b.count,b.source),"countdown overlaps provider");}
+  if(b.forecast)fail(b.forecast.bottom>g.main.bottom-30*scale,"forecast lower gap");
+  if(b.count){fail(b.count.h/scale>=130,"countdown size");fail(separate(b.count,b.source),"countdown overlaps provider");}
  }
  async function open(params,name,live=false){
   const q=new URLSearchParams({tz:"Asia/Bishkek",location:"Бишкек",at:"2027-01-20T06:00:00Z",clock:"segment",logoTone:"dark",...params});
