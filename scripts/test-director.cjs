@@ -8,12 +8,13 @@ const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
  try{
-  const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage(),errors=[],leaks=[];
+  const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage(),errors=[],leaks=[],wideRequests=[];
   const site=process.env.DCE_SITE_URL||"http://127.0.0.1:8765/geometry-widgets/";
   const url=new URL("console/dashboard/",site).href,origin=new URL(site).origin;
   page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/*",r=>{
    const req=r.request(),u=new URL(req.url());
+   if(/1344x448\/atmosphere\/(index\.html|layout\.css)$/.test(u.pathname))wideRequests.push(u);
    if([req.url(),req.postData()||"",JSON.stringify(req.headers())].some(v=>v.includes(marker)||v.includes(token)||/lat=40(?:[.&]|$)|lon=70(?:&|$)/.test(v)))leaks.push("request");
    if(u.pathname.endsWith("/director-registry.enc.json"))return r.fulfill({json:fixture});
    if(u.origin===origin)return r.continue();
@@ -39,7 +40,8 @@ const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll(".view")].some(v=>{const s=v.shadowRoot?.querySelector("#stage");return s&&v.dataset.surfaceGeometry==="logo-plus"&&getComputedStyle(s).backgroundSize==="18px 32px, 18px 32px"})));
   await page.selectOption("#fmt","1344x448");assert.equal(await page.locator("#main .card").count(),2);
   await page.waitForFunction(()=>[...document.querySelectorAll("#main .view")].every(v=>v.shadowRoot?.querySelector("#stage")?.offsetWidth===1344));
-  assert.ok(await page.evaluate(()=>[...document.querySelectorAll("#main .view")].every(v=>v.shadowRoot.querySelector("#stage").offsetHeight===448&&v.dataset.surfaceGeometry==="led")));
+  assert.ok(await page.evaluate(()=>[...document.querySelectorAll("#main .view")].every(v=>v.shadowRoot.querySelector("#stage").offsetHeight===448&&v.shadowRoot.querySelector("#brand").offsetWidth===192&&v.shadowRoot.querySelector("#main").offsetWidth===1152&&v.dataset.surfaceGeometry==="led")));
+  for(const asset of ["index.html","layout.css"]){const matches=wideRequests.filter(u=>u.pathname.endsWith("/"+asset));assert.ok(matches.length&&matches.every(u=>u.searchParams.get("v")===expectedVersion),"stale wide "+asset)}
   await page.selectOption("#fmt","");
   for(const section of ["overview","weather","diagnostics","configurator","laboratory","automation","releases","widgets"]){
    await page.evaluate(h=>location.hash=h,section);
