@@ -13,6 +13,8 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
+# Optional, exact console-only host; never added to legacy or director scope.
+CONSOLE_STAGE_HOST = "dashboard/native-host.js"
 # 720x360 has an isolated staged/production scope; legacy root remains immutable.
 PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
 # 1344x448 is staged directly and promoted only via its separate exact
@@ -84,7 +86,7 @@ def scope(files, console=False, preview=False, wide_preview=False):
         require(WIDE_PREVIEW_FILES <= files.keys(), "incomplete wide preview profile")
     result = {p: e for p, e in files.items() if allowed(p, console)
               or (preview and p.startswith(PREVIEW_PREFIX))
-              or (wide_preview and p in WIDE_PREVIEW_FILES)}
+              or (wide_preview and p in WIDE_PREVIEW_FILES | {CONSOLE_STAGE_HOST})}
     for p, e in result.items():
         require(e["mode"] in {"100644", "100755"} and e["type"] == "blob", f"unsafe artifact {p}")
         require(not any(x in {"", ".", ".."} for x in p.split("/")), f"unsafe path {p}")
@@ -155,8 +157,16 @@ def verify_console_staging(repo, source, baseline, candidate):
     require(parent(repo, candidate) == [baseline], "console candidate must be one commit on exact Pages baseline")
     outside = lambda files: {p: e for p, e in files.items() if not p.startswith(CONSOLE_PREFIX)}
     require(outside(b) == outside(c), "console changed files outside isolated staging scope")
-    if has_stable_horizontal(m, tree(repo, source)):
-        require_horizontal_dependency(repo, tree(repo, source), b)
+    source_files = tree(repo, source)
+    if has_stable_horizontal(m, source_files) or CONSOLE_STAGE_HOST in m["files"]:
+        require_horizontal_dependency(repo, source_files, b)
+    if CONSOLE_STAGE_HOST in m["files"]:
+        require(WIDE_PREVIEW_FILES <= m["files"].keys(), "wide console requires complete profile")
+        require(WIDE_PRODUCTION_MANIFEST in b, "wide console requires approved production")
+        require_wide_dependency(repo, b)
+        deployed = json_file(repo, b, WIDE_PRODUCTION_MANIFEST)
+        require(deployed["files"] == {p: source_files[p] for p in WIDE_PREVIEW_FILES},
+                "wide production differs from console profile")
     actual = {p[len(CONSOLE_PREFIX):]: e for p, e in c.items()
               if p.startswith(CONSOLE_PREFIX) and p != CONSOLE_MANIFEST}
     require(actual == m["files"], "console bundle differs from exact tested source")
