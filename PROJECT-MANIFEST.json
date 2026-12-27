@@ -92,7 +92,15 @@
       },
       "otherFormats": "continuous LED",
       "source": "core/native-host.js"
-    }
+    },
+    "stagingCandidates": [
+      {
+        "format": "1344x448",
+        "entry": "widgets/1344x448/atmosphere/index.html",
+        "stagingPath": "staging/console/widgets/1344x448/atmosphere/",
+        "status": "direct staging candidate only; not approved for broadcast"
+      }
+    ]
   },
   "source": {
     "console": "dashboard/index.html",

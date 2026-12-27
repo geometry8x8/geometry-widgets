@@ -81,6 +81,40 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "preview requires console"):
             gate.scope(files, preview=True)
 
+    def test_wide_profile_staging_only(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "lab")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.1.1","runtimeVersion":"0.8.6-alpha"}')
+        for path in gate.WIDE_PREVIEW_FILES:
+            self.write(path, "wide candidate")
+        self.write(gate.WIDE_PREVIEW_PREFIX + "unrelated.html", "not approved")
+        source = self.save("wide preview source")
+        files = gate.tree(self.repo, source)
+        self.assertTrue(gate.WIDE_PREVIEW_FILES.isdisjoint(gate.scope(files)))
+        self.assertTrue(gate.WIDE_PREVIEW_FILES.isdisjoint(gate.scope(files, True, preview=True)))
+        self.assertTrue(gate.WIDE_PREVIEW_FILES <= gate.console_manifest(self.repo, source, self.staging)["files"].keys())
+        self.assertNotIn(gate.WIDE_PREVIEW_PREFIX + "unrelated.html", gate.scope(files, True, preview=True, wide_preview=True))
+        with self.assertRaisesRegex(ValueError, "isolated staging"):
+            gate.scope(files, True, wide_preview=True)
+        bad = dict(files)
+        bad.pop(gate.WIDE_PREVIEW_PREFIX + "layout.css")
+        with self.assertRaisesRegex(ValueError, "incomplete wide"):
+            gate.scope(bad, True, preview=True, wide_preview=True)
+        self.git("checkout", "-q", "--detach", self.staging)
+        m = gate.console_manifest(self.repo, source, self.staging)
+        for path, item in m["files"].items():
+            self.write(gate.CONSOLE_PREFIX + path, gate.blob(self.repo, item))
+        self.write(gate.CONSOLE_MANIFEST, json.dumps(m))
+        candidate = self.save("wide staging candidate")
+        self.assertEqual(gate.verify_pr(self.repo, self.staging, candidate)["kind"], "staging")
+        self.write(gate.HORIZONTAL_PREFIX + gate.WIDE_PREVIEW_PREFIX + "index.html", "unauthorized")
+        self.git("add", "-A")
+        self.git("commit", "--amend", "-qm", "wide staging plus unauthorized production")
+        candidate = self.git("rev-parse", "HEAD")
+        with self.assertRaisesRegex(ValueError, "outside isolated staging"):
+            gate.verify_pr(self.repo, self.staging, candidate)
+
     def horizontal_candidate(self):
         self.git("checkout", "-q", "--detach", self.source)
         self.write(gate.PREVIEW_PREFIX + "index.html", "accepted horizontal profile")
