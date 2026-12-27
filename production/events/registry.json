@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "new-year",
+      "enabled": true,
+      "region": "GLOBAL",
+      "priority": 70,
+      "recurrence": "annual",
+      "phases": [
+        {
+          "id": "anticipation",
+          "start": "12-01T00:00:00",
+          "end": "01-01T00:00:00",
+          "scene": "new-year",
+          "countdown": {
+            "target": "01-01T00:00:00",
+            "label": "newYear"
+          }
+        },
+        {
+          "id": "midnight",
+          "start": "01-01T00:00:00",
+          "end": "01-01T01:00:00",
+          "scene": "new-year",
+          "effect": "fireworks"
+        },
+        {
+          "id": "celebration",
+          "start": "01-01T01:00:00",
+          "end": "01-16T00:00:00",
+          "scene": "new-year"
+        }
+      ]
+    },
+    {
+      "id": "womens-day",
+      "enabled": false,
+      "region": "GLOBAL",
+      "priority": 50,
+      "recurrence": "annual",
+      "phases": [
+        {
+          "id": "celebration",
+          "start": "03-05T00:00:00",
+          "end": "03-09T00:00:00",
+          "scene": "womens-day"
+        }
+      ]
+    },
+    {
+      "id": "nooruz",
+      "enabled": false,
+      "region": "kgz",
+      "priority": 60,
+      "recurrence": "annual",
+      "phases": [
+        {
+          "id": "celebration",
+          "start": "03-18T00:00:00",
+          "end": "03-24T00:00:00",
+          "scene": "nooruz"
+        }
+      ]
+    }
+  ]
+}

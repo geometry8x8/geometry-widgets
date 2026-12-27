@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.2",
+  "version": "1.1.0",
   "runtimeVersion": "0.13.0-alpha",
   "environment": "staging-console",
-  "sourceCommit": "7f4f400f55e1534d2806876afa1f446265e5f41b",
-  "publicationBaseline": "4d2b20b372c37b237cc198d5ee949b3d339d9228",
-  "productionRootDigest": "6273e09008e101d4db74e38d327eca7a6810a6cd9932700fe31d8871228a89f9",
+  "sourceCommit": "b9d776aa4bde05caf5481f38fb26a31b920c5274",
+  "publicationBaseline": "3eccdc15e6fdf10dbc91f93af0419b85480e5435",
+  "productionRootDigest": "83e84318810aac5047840a6a68cb6d9fcb6300272ae21abea5b66b3f84114381",
   "approval": "not approved for broadcast",
   "files": {
     "assets/backgrounds/kgz/candidates.json": {
@@ -196,7 +196,7 @@
     "core/native-host.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "2c64ec43be10b75565ab161cf161a88d37eacb94"
+      "sha": "bef0a2e5586455d6bb00df9550dc899134712682"
     },
     "core/shared-resources.js": {
       "mode": "100644",
@@ -216,12 +216,12 @@
     "dashboard/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "77db95a3f4cdcbf299125b5a3fdec0a458d47ac7"
+      "sha": "db020300df29749af1e7d22a8bd5f09736d393f5"
     },
     "dashboard/lab-native.js": {
       "mode": "100644",
       "type": "blob",
-      "sha": "7b763fe90a5c44c293925f040414ac35d3d70d56"
+      "sha": "af598efa4247bb3326f223eabddda585546fc035"
     },
     "events/registry.json": {
       "mode": "100644",
@@ -367,6 +367,36 @@
       "mode": "100644",
       "type": "blob",
       "sha": "29e9d5c4a0eec2fb8f783d3277d27603c2f9da89"
+    },
+    "widgets/720x360/atmosphere/README.md": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c112e966c0e61a099f83d32db63ab825ab39b31a"
+    },
+    "widgets/720x360/atmosphere/index.html": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b04e4e49e044796c60cf9ea17d300633aab4faab"
+    },
+    "widgets/720x360/atmosphere/layout.css": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953e715622ff3c65a10801a50f0bb58e3f99eb53"
+    },
+    "widgets/720x360/atmosphere/logo-dark.svg": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "121e13cd9176d87fec1341727e8ee6c29a9cf601"
+    },
+    "widgets/720x360/atmosphere/logo-white.svg": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d31e38d4946d70f758ef05601cdebd49714be1"
+    },
+    "widgets/720x360/atmosphere/profile.js": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdd7ef0deec412d2d7fde0efd9005439337da31e"
     }
   }
 }
