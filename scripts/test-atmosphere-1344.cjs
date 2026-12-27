@@ -29,7 +29,7 @@ module.exports=async function testWideHorizontal(browser,site){
   assert.ok(g,caseName); const fail=(x,msg)=>assert.ok(x,caseName+" "+msg+" "+JSON.stringify(g));
   const inside=(a,b,t=1.8)=>a.x>=b.x-t&&a.y>=b.y-t&&a.right<=b.right+t&&a.bottom<=b.bottom+t;
   const separate=(a,b,t=1.8)=>a.right<=b.x+t||b.right<=a.x+t||a.bottom<=b.y+t||b.bottom<=a.y+t;
-  assert.equal(g.stageW,1344,caseName);assert.equal(g.stageH,448,caseName);assert.equal(g.brandW,144);assert.equal(g.mainW,1200);
+  assert.equal(g.stageW,1344,caseName);assert.equal(g.stageH,448,caseName);assert.equal(g.brandW,192);assert.equal(g.mainW,1152);
   fail(Math.abs(g.brand.right-g.main.x)<1.5&&Math.abs(g.brand.h-g.main.h)<1.5,"side by side");
   fail(g.logoLoaded&&g.logoSrc.endsWith(logoTone==="light"?"/logo-dark.svg":"/logo-white.svg"),"original vertical logo");
   assert.equal(g.logoLight,logoTone==="light");assert.equal(g.credit,"none");assert.equal(g.ifs,0);

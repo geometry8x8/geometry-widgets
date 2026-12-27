@@ -195,8 +195,8 @@
         "scripts/test-atmosphere-1344.cjs"
       ],
       "layout": {
-        "brandWidth": 144,
-        "mainWidth": 1200
+        "brandWidth": 192,
+        "mainWidth": 1152
       },
       "resources": [
         "widgets/1344x448/atmosphere/layout.css",
