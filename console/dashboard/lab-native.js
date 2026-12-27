@@ -34,12 +34,12 @@ function mount(root,kind,format,preview,tools){
  if(kind==="visual"){add("depth","Карта глубины",["0","1"],"0");add("at","Дата UTC","text",dates["new-year"])}
  if(kind==="weather-icon"){add("weather","Состояние погоды",weather,"fair");add("light","Освещение",["day","night"],"day")}
  if(kind==="test"||kind==="clock")add("clock","Стиль часов",clocks,"segment");
- if(format==="720x360"||tools.previewOnly){const tone=add("logoTone","Панель логотипа",["dark","light"],"dark");tone.options[0].textContent="Тёмная";tone.options[1].textContent="Светлая";}
+ if((format==="720x360"||format==="1344x448")||tools.previewOnly){const tone=add("logoTone","Панель логотипа",["dark","light"],"dark");tone.options[0].textContent="Тёмная";tone.options[1].textContent="Светлая";}
  if(kind==="test"){
   scenarioSelect=add("scenario","Сценарий",["manual"],"manual");scenarioSelect.options[0].textContent="Ручной";
   const zone=add("zone","Погодная зона",["manual"],"manual");zone.options[0].textContent="Свои координаты";
   numeric("lat","Широта","42.87",-90,90);numeric("lon","Долгота","74.60",-180,180);numeric("alt","Высота, м","",-500,9000);add("location","Локация","text","Бишкек");add("tz","Часовой пояс","text","Asia/Bishkek");
-  const diag=add("diag","Диагностика на виджете",["1","0"],(format==="720x360"||tools.previewOnly)?"0":"1");diag.options[0].textContent="Включена";diag.options[1].textContent="Выключена";
+  const diag=add("diag","Диагностика на виджете",["1","0"],((format==="720x360"||format==="1344x448")||tools.previewOnly)?"0":"1");diag.options[0].textContent="Включена";diag.options[1].textContent="Выключена";
   json("config/test-scenarios.json").then(j=>{if(disposed)return;const scenarios=new Map(j.scenarios.map(x=>[x.id,x]));for(const x of j.scenarios){const o=el("option",x.label);o.value=x.id;scenarioSelect.append(o)}scenarioSelect.onchange=()=>{scenario=scenarios.get(scenarioSelect.value)||null;run()}}).catch(showError);
   json("config/weather-zones.json").then(j=>{if(disposed)return;const zones=new Map(j.zones.map(x=>[x.id,x]));for(const x of j.zones){const o=el("option",x.id);o.value=x.id;zone.append(o)}zone.onchange=()=>{const z=zones.get(zone.value);if(z){set("lat",z.lat);set("lon",z.lon);set("alt",z.alt)}}}).catch(showError);
  }
@@ -48,7 +48,7 @@ function mount(root,kind,format,preview,tools){
   if(live)return q; if(!scenario||scenario.mode==="demo")q.set("preview","1");if(fields.diag?.value!=="0")q.set("diagnostics","1");
   if(!scenario){for(const k of ["weather","light","wind","winddir","precip","cloud","fog","depth","at"])if(fields[k]?.value)q.set(k,fields[k].value);
    if(fields.phase)q.set("at","2026-12-31T18:"+fields.phase.value+":00Z");if(fields.time?.value){const [h,m]=fields.time.value.split(":").map(Number);q.set("at",new Date(Date.UTC(2026,11,16,h-6,m)).toISOString())}}
-  else for(const [k,v] of Object.entries(scenario.params||{}))q.set(k,v);if(format==="720x360"||tools.previewOnly){q.set("preview","1");q.set("logoTone",fields.logoTone.value)}return q;
+  else for(const [k,v] of Object.entries(scenario.params||{}))q.set(k,v);if((format==="720x360"||format==="1344x448")||tools.previewOnly){q.set("preview","1");q.set("logoTone",fields.logoTone.value)}return q;
  }
  function href(q){return new URL("widgets/"+format+"/atmosphere/?"+q.toString(),linkBase).href}
  function present(q){if(disposed)return;lastQuery=q.toString();testURL.value=href(q);if(scenario?.expected)notice.textContent=scenario.expected.join(" · ");else notice.textContent="Изолированная проверка · не для эфира";preview({format,search:"?"+lastQuery})}
