@@ -7,16 +7,16 @@
   "portableRef": "product/portable-1.0.0",
   "defaultBranchAtAudit": "main",
   "snapshotRefs": {
-    "development": "6a5c1e2d9a8535341333f32d58a79ddf94beed40",
-    "main": "6761374fb70874c16fd28b831331186354719b94",
-    "weather-data": "2a13027d094eb4f02dda57a8ecf70df16ecaaad0",
-    "widgets": "58ed61fae7243261e7e9c39787d49ddda364cc26"
+    "development": "b9d776aa4bde05caf5481f38fb26a31b920c5274",
+    "main": "cd76e5c7825f3537896a64ccf76c6038b329e6e9",
+    "weather-data": "af3a5de8de732bd50dab6ae8f71cd4c151956386",
+    "widgets": "b3777f517b9b57d807f7289610b1cdbff9fdce15"
   },
-  "refNote": "Audit baseline before AI documentation commit; weather-data advances independently. Do not interpret these SHAs as live HEAD.",
+  "refNote": "Release snapshot, not live refs; weather-data advances independently.",
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "16ba6fd18fa1407de941f23f2af865b9064b3d2c",
+    "publicationCommit": "b3777f517b9b57d807f7289610b1cdbff9fdce15",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -32,17 +32,17 @@
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.1.0-rc.2",
+      "version": "1.1.0",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "1405e97daeacfd0d8548bf3037504262eb25ccd1"
+      "sourceCommit": "b9d776aa4bde05caf5481f38fb26a31b920c5274"
     },
     "directorConsole": {
       "path": "console/dashboard/",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "console/release.json",
-      "sourceCommit": "2705ef24cd41edd345a198f79aa4b12a04428ea4",
+      "sourceCommit": "b9d776aa4bde05caf5481f38fb26a31b920c5274",
       "registryEnvelope": "console/dashboard/director-registry.enc.json",
       "approval": "not approved for broadcast"
     },
@@ -54,7 +54,9 @@
       "versionRecord": "production/release.json",
       "acceptedStagingCommit": "16ba6fd18fa1407de941f23f2af865b9064b3d2c",
       "sourceCommit": "1405e97daeacfd0d8548bf3037504262eb25ccd1",
-      "status": "operator-approved; publish through isolated gate; verify live manifest"
+      "status": "approved, published in exact Pages tree",
+      "approvedForBroadcast": true,
+      "publicationCommit": "3eccdc15e6fdf10dbc91f93af0419b85480e5435"
     }
   },
   "widget": {
@@ -62,13 +64,15 @@
     "formats": [
       "448x1344",
       "480x1200",
-      "480x1440"
+      "480x1440",
+      "720x360"
     ],
     "sourceInventory": "docs/widget-registry.json (development)",
     "entries": [
       "widgets/448x1344/atmosphere/index.html",
       "widgets/480x1200/atmosphere/index.html",
-      "widgets/480x1440/atmosphere/index.html"
+      "widgets/480x1440/atmosphere/index.html",
+      "production/widgets/720x360/atmosphere/index.html"
     ],
     "surfaceGeometry": {
       "logoPlus": {
@@ -86,17 +90,7 @@
       },
       "otherFormats": "continuous LED",
       "source": "core/native-host.js"
-    },
-    "candidateFormats": [
-      {
-        "format": "720x360",
-        "entry": "widgets/720x360/atmosphere/index.html",
-        "layout": "108 + 612 horizontal",
-        "scope": "isolated-production-and-consoles",
-        "consoleCandidateVersion": "1.1.0",
-        "status": "rc.2 accepted on three physical surfaces; stable release authorized, publication pending"
-      }
-    ]
+    }
   },
   "source": {
     "console": "dashboard/index.html",
@@ -145,8 +139,8 @@
     }
   ],
   "portable": {
-    "publishedBlobCount": 296,
-    "sourcePublicationTree": "7c235fa607bb9332a8f3785b734d801816ea3acd",
+    "publishedBlobCount": 369,
+    "sourcePublicationTree": "b3777f517b9b57d807f7289610b1cdbff9fdce15",
     "retainedDirectories": [
       "assets",
       "brands",
@@ -160,7 +154,8 @@
       "licenses",
       "release",
       "services",
-      "widgets"
+      "widgets",
+      "production"
     ],
     "excludedClasses": [
       ".github/workflows/* (no active workflows)",
@@ -196,8 +191,9 @@
     ],
     "publishedFileIndex": "docs/archive/portable-files.json",
     "statusOwner": "docs/PROJECT-STATE.md",
-    "previousSnapshot": "7f6422e3ce494c9aecc0554bbccffec1aab1ddbc",
-    "version": "1.0.2"
+    "previousSnapshot": "9c92a0b0cd677be314ade4e4933d0a3dedfaca37",
+    "version": "1.1.0",
+    "snapshotCommit": "83e293e0144d7decafb5bc8cb689b91074d3c506"
   },
   "context": {
     "L0": [
@@ -231,7 +227,7 @@
     ],
     "policy": "docs/BRANCH-LIFECYCLE.md",
     "audit": "docs/archive/branch-cleanup-20261225.json",
-    "archiveTagPrefix": "archive/2026-12-25/",
+    "archiveTagPrefix": "archive/2026-12-27/",
     "stateNote": "Original audit is pre-cleanup evidence; query actual refs and archive tags. Permanent portable branch name remains stable while approved snapshots advance."
   }
 }
