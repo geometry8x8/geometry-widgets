@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "runtimeVersion": "0.13.0-alpha",
   "environment": "director-console",
-  "sourceCommit": "b9d776aa4bde05caf5481f38fb26a31b920c5274",
-  "publicationBaseline": "571f3712a595dd53cd13bb664b324e5a7c1ce244",
-  "protectedTreeDigest": "7634ba3778f1df7b8bf7cc6e114e2f4066d258ad7b0a32cfcc873d09d38d5170",
+  "sourceCommit": "7eda7946b87e0174ca1b043fb90ed8f62a3044a9",
+  "publicationBaseline": "bb997d6e959e964ec55847656ff8cf9755aa9f1b",
+  "protectedTreeDigest": "56d2c0383c273c970c57d0391c2b9d4aaabf0a3b4eed9184f143313d6a655a53",
   "approval": "not approved for broadcast",
   "files": {
     "assets/backgrounds/kgz/candidates.json": {
@@ -213,10 +213,15 @@
       "type": "blob",
       "sha": "0245351c2e58c00450d6e5e6b8c009430c7646ca"
     },
+    "dashboard/director-registry.enc.json": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a39fb9cfd06b4b4dfcd0681373aea9e4aa6acce5"
+    },
     "dashboard/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "db020300df29749af1e7d22a8bd5f09736d393f5"
+      "sha": "c2c4f123e117d380c7e5590dcaf275f4ac8354f4"
     },
     "dashboard/lab-native.js": {
       "mode": "100644",
@@ -288,11 +293,6 @@
       "type": "blob",
       "sha": "719611be95e6d372631c1cab9036310dda6104f0"
     },
-    "widgets/448x1344/atmosphere/README.md": {
-      "mode": "100644",
-      "type": "blob",
-      "sha": "45f3d819050a56dd66924212cff4d100054d2649"
-    },
     "widgets/448x1344/atmosphere/clock-lab.html": {
       "mode": "100644",
       "type": "blob",
@@ -307,6 +307,11 @@
       "mode": "100644",
       "type": "blob",
       "sha": "90f6ccad69c1ddf3babcee878facadddb6227f74"
+    },
+    "widgets/448x1344/atmosphere/README.md": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45f3d819050a56dd66924212cff4d100054d2649"
     },
     "widgets/448x1344/atmosphere/test-lab.html": {
       "mode": "100644",
@@ -333,11 +338,6 @@
       "type": "blob",
       "sha": "6cfcefe4b48e0f2f8df21c1c984eb07b19cb6ce4"
     },
-    "widgets/480x1200/atmosphere/README.md": {
-      "mode": "100644",
-      "type": "blob",
-      "sha": "d3fcce1bc63c9787f8ba85b04a0ed5c977746052"
-    },
     "widgets/480x1200/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
@@ -348,30 +348,30 @@
       "type": "blob",
       "sha": "a7cb156fd34b488cc205bada3ec11cd27dcdde48"
     },
+    "widgets/480x1200/atmosphere/README.md": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3fcce1bc63c9787f8ba85b04a0ed5c977746052"
+    },
     "widgets/480x1200/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
       "sha": "cc54b685474353c0e6d416a29f8ef47988044e5e"
-    },
-    "widgets/480x1440/atmosphere/README.md": {
-      "mode": "100644",
-      "type": "blob",
-      "sha": "fc4053bce19453207647d8d3feb8e2ba36760d41"
     },
     "widgets/480x1440/atmosphere/index.html": {
       "mode": "100644",
       "type": "blob",
       "sha": "ebcd2b8a07dbca18ecf1d92ee966d58dfd7a73e6"
     },
+    "widgets/480x1440/atmosphere/README.md": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc4053bce19453207647d8d3feb8e2ba36760d41"
+    },
     "widgets/480x1440/atmosphere/test-lab.html": {
       "mode": "100644",
       "type": "blob",
       "sha": "29e9d5c4a0eec2fb8f783d3277d27603c2f9da89"
-    },
-    "widgets/720x360/atmosphere/README.md": {
-      "mode": "100644",
-      "type": "blob",
-      "sha": "c112e966c0e61a099f83d32db63ab825ab39b31a"
     },
     "widgets/720x360/atmosphere/index.html": {
       "mode": "100644",
@@ -398,10 +398,10 @@
       "type": "blob",
       "sha": "fdd7ef0deec412d2d7fde0efd9005439337da31e"
     },
-    "dashboard/director-registry.enc.json": {
+    "widgets/720x360/atmosphere/README.md": {
       "mode": "100644",
       "type": "blob",
-      "sha": "a39fb9cfd06b4b4dfcd0681373aea9e4aa6acce5"
+      "sha": "c112e966c0e61a099f83d32db63ab825ab39b31a"
     }
   }
 }
