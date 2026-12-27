@@ -1,0 +1,67 @@
+name: One-time stable 1.1.1 tag and archive
+on:
+  push:
+    branches: ['ci/archive-stable-1.1.1']
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pin stable release and archive exact completed refs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "geometry8x8/geometry-widgets"
+          test "$GITHUB_REF" = "refs/heads/ci/archive-stable-1.1.1"
+          test "$(git ls-remote --heads origin refs/heads/widgets | awk '{print $1}')" = "0c0b3ae54243ad964e310e063e24929777b8c71d"
+          test "$(git ls-remote --heads origin refs/heads/product/portable-1.0.0 | awk '{print $1}')" = "faffdefa804d85c261091d56f63da27b51355752"
+          test "$(git ls-remote --tags origin refs/tags/archive/2026-12-27/portable-1.1.0-baseline | awk '{print $1}')" = "83e293e0144d7decafb5bc8cb689b91074d3c506"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52150124666" --jq '.conclusion' | grep -qx success
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52148925917" --jq '.conclusion' | grep -qx success
+          git fetch --no-tags origin
+          tag_exact() {
+            local t="$1" s="$2" actual
+            git cat-file -e "$s^{commit}"
+            actual="$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')"
+            if [ -z "$actual" ]; then git push origin "$s:refs/tags/$t"; fi
+            test "$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')" = "$s"
+            echo "VERIFIED TAG $t $s"
+          }
+          check_branch() {
+            local b="$1" s="$2" n="$3"
+            case "$b" in main|development|widgets|weather-data|product/portable-1.0.0) exit 1;; esac
+            test "$(git ls-remote --heads origin "refs/heads/$b" | awk '{print $1}')" = "$s"
+            if [ "$n" != 0 ]; then
+              gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.merged and .head.sha == "'"$s"'" and .head.ref == "'"$b"'"' | grep -qx true
+            fi
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref' > "$RUNNER_TEMP/open-refs"
+            if grep -Fxq "$b" "$RUNNER_TEMP/open-refs"; then exit 1; fi
+            for p in main development widgets weather-data product/portable-1.0.0; do
+              if git merge-base --is-ancestor "$s" "origin/$p"; then echo "reachable $b $p"; else echo "archive needed $b $p"; fi
+            done
+          }
+          tag_exact v1.1.1 "0c0b3ae54243ad964e310e063e24929777b8c71d"
+          printf '%s\n' 'feature/adaptive-widget-matrix-1.1.1 db04ec6bc9a7679d67106b6ce831fe1616b109f9 62
+          release-candidate/staging-console-1.1.1 4c2f6c839a5da6b4f71af1e2483917813012da36 63
+          release/console-1.1.1-stable 34dbbc567fd8a0b530703ced9d18a77e2ff5bf9d 64
+          release/director-console-1.1.1 0cbcebd4141d4d54b556355c4806111e275d1bd1 65
+          ci/pin-portable-before-1.1.1 77739f7506a24c38c1d5183407fa777e0b6f9bea 0' > "$RUNNER_TEMP/archive-plan"
+          while read -r b s n; do
+            check_branch "$b" "$s" "$n"
+            tag_exact "archive/2026-12-27/$b" "$s"
+          done < "$RUNNER_TEMP/archive-plan"
+          while read -r b s n; do
+            check_branch "$b" "$s" "$n"
+            test "$(git ls-remote --tags origin "refs/tags/archive/2026-12-27/$b" | awk '{print $1}')" = "$s"
+            git push --force-with-lease="refs/heads/$b:$s" origin ":refs/heads/$b"
+            test -z "$(git ls-remote --heads origin "refs/heads/$b")"
+            echo "ARCHIVED AND DELETED $b $s"
+          done < "$RUNNER_TEMP/archive-plan"
