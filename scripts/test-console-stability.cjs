@@ -10,7 +10,7 @@ module.exports=async function stability(browser,site){
  const actions="**/actions/workflows/weather-snapshot.yml/runs?*";
  const point="fixture", now=Date.now();
  const fresh={schemaVersion:2,locations:{[point]:{status:"ok",checkedAt:now,updated:now,next:now+3600000,rows:[{time:now,temp:12}]}}};
- const registry=[{id:"TEST-LOCAL",city:"Тестовый город",name:"Тестовая поверхность",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:448,h:1344,point},{id:"TEST-UNSUPPORTED",city:"Тестовый город",name:"Другой формат",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:1344,h:448,point:"fixture-other"}];
+ const registry=[{id:"TEST-LOCAL",city:"Тестовый город",name:"Тестовая поверхность",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:448,h:1344,point},{id:"TEST-UNSUPPORTED",city:"Тестовый город",name:"Другой формат",address:"Тестовый адрес",type:"Тест",az:null,lat:40,lon:70,w:1600,h:900,point:"fixture-other"}];
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const go=async hash=>{await page.evaluate(h=>location.hash=h,hash);await page.waitForFunction(h=>location.hash==="#"+h&&document.querySelector("#menu a[aria-current=page]")?.hash==="#"+h,hash)};
  const settled=()=>page.waitForFunction(()=>{const s=Object.fromEntries(telemetrySummary());return ["Активные предпросмотры","Ожидают монтажа","Выполняются запросы монтажа","Подписки времени","Незавершённые загрузки кэша"].every(k=>s[k]===0)},null,{timeout:30000});

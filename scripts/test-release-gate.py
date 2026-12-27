@@ -265,6 +265,29 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete 1344x448"):
             gate.require_horizontal_dependency(self.repo, gate.tree(self.repo, source), changed)
 
+    def test_wide_console_host_requires_approved_production_and_staging_only(self):
+        source, _, before, wide_production, _, _ = self.wide_production_candidate()
+        self.git("checkout", "-q", "--detach", source)
+        self.write(gate.CONSOLE_STAGE_HOST, "wide console-only native host")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.2.0-rc.1","runtimeVersion":"0.8.6-alpha"}')
+        console_source = self.save("wide console source")
+        f = gate.tree(self.repo, console_source)
+        self.assertNotIn(gate.CONSOLE_STAGE_HOST, gate.scope(f, True))
+        self.assertNotIn(gate.CONSOLE_STAGE_HOST, gate.scope(f, True, preview=True))
+        self.assertIn(gate.CONSOLE_STAGE_HOST, gate.scope(f, True, preview=True, wide_preview=True))
+        self.assertNotIn(gate.CONSOLE_STAGE_HOST, gate.director_manifest(self.repo, console_source, wide_production)["files"])
+        for base, approved in ((before, False), (wide_production, True)):
+            self.git("checkout", "-q", "--detach", base)
+            m = gate.console_manifest(self.repo, console_source, base)
+            for path,item in m["files"].items(): self.write(gate.CONSOLE_PREFIX+path,gate.blob(self.repo,item))
+            self.write(gate.CONSOLE_MANIFEST,json.dumps(m))
+            candidate = self.save("wide console candidate")
+            if approved:
+                self.assertEqual(gate.verify_pr(self.repo,base,candidate)["kind"],"staging")
+            else:
+                with self.assertRaisesRegex(ValueError,"requires approved production"):
+                    gate.verify_pr(self.repo,base,candidate)
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]

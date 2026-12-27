@@ -62,7 +62,7 @@ module.exports=async function widgetMatrix(browser,site){
   await page.locator("#expandGroups").click();await page.selectOption("#groupPrimary","none");await page.evaluate(()=>scrollTo(0,0));await exact();
   console.log("ADAPTIVE_MATRIX PASS: mixed formats, even/odd pairing, proportional scale, mobile, links, filters and visible-only lifecycle");
   // 20 cities, 1000 unique records; no real data or external provider requests.
-  const registry=Array.from({length:1000},(_,i)=>({id:"SYNTH-"+i,name:"Synthetic "+i,address:"Fixture",city:"City-"+(i%20),type:i%2?"roof":"wall",point:"point-"+i,lat:40,lon:70,az:null,w:i%100===0?1344:i%2?448:480,h:i%100===0?448:i%2?1344:1200}));
+  const registry=Array.from({length:1000},(_,i)=>({id:"SYNTH-"+i,name:"Synthetic "+i,address:"Fixture",city:"City-"+(i%20),type:i%2?"roof":"wall",point:"point-"+i,lat:40,lon:70,az:null,w:i%100===0?1600:i%2?448:480,h:i%100===0?900:i%2?1344:1200}));
   const t=Date.now();await page.locator("input[type=file]").setInputFiles({name:"scale.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(registry))});
   await page.waitForFunction(()=>typeof demoMode!=="undefined"&&!demoMode&&document.querySelectorAll("#main .card").length===1000);await exact();
   const elapsed=Date.now()-t;
