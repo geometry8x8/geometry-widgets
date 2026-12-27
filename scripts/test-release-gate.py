@@ -317,6 +317,37 @@ class Gates(unittest.TestCase):
         candidate = self.save("wide director candidate")
         self.assertEqual(gate.verify_pr(self.repo,staging,candidate)["kind"],"director-console")
 
+    def test_brand192_staging_trial_keeps_approved_production_and_rejects_other_changes(self):
+        source, _, _, production, record, _ = self.wide_production_candidate()
+        trial = gate.WIDE_PREVIEW_PREFIX + "index.html"
+        self.git("checkout", "-q", "--detach", source)
+        self.write(gate.CONSOLE_STAGE_HOST, "accepted host")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.2.1-rc.1","runtimeVersion":"0.8.6-alpha"}')
+        self.write(trial, "192px brand trial")
+        rc = self.save("brand192 trial source")
+        self.write(gate.WIDE_PREVIEW_PREFIX + "logo-white.svg", "different logo")
+        bad_logo = self.save("unapproved logo change")
+        self.git("checkout", "-q", "--detach", rc)
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.2.0-rc.1","runtimeVersion":"0.8.6-alpha"}')
+        bad_version = self.save("unapproved version")
+        for src, allowed in ((rc,True),(bad_logo,False),(bad_version,False)):
+            self.git("checkout", "-q", "--detach", production)
+            m = gate.console_manifest(self.repo,src,production)
+            for path,item in m["files"].items(): self.write(gate.CONSOLE_PREFIX+path,gate.blob(self.repo,item))
+            self.write(gate.CONSOLE_MANIFEST,json.dumps(m))
+            stage = self.save("brand trial candidate")
+            if allowed:
+                self.assertEqual(gate.verify_pr(self.repo,production,stage)["kind"],"staging")
+                self.assertEqual(record["files"][trial],gate.tree(self.repo,stage)[gate.HORIZONTAL_PREFIX+trial])
+            else:
+                with self.assertRaisesRegex(ValueError,"outside approved brand-panel trial"):
+                    gate.verify_pr(self.repo,production,stage)
+        self.git("checkout", "-q", "--detach", rc)
+        self.write(gate.DIRECTOR_METADATA, '{"schemaVersion":1,"version":"1.2.1","runtimeVersion":"0.8.6-alpha"}')
+        stable = self.save("unapproved director before production")
+        with self.assertRaisesRegex(ValueError,"differs from director profile"):
+            gate.director_manifest(self.repo,stable,production)
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]

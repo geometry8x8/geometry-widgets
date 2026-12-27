@@ -165,8 +165,14 @@ def verify_console_staging(repo, source, baseline, candidate):
         require(WIDE_PRODUCTION_MANIFEST in b, "wide console requires approved production")
         require_wide_dependency(repo, b)
         deployed = json_file(repo, b, WIDE_PRODUCTION_MANIFEST)
-        require(deployed["files"] == {p: source_files[p] for p in WIDE_PREVIEW_FILES},
-                "wide production differs from console profile")
+        preview_profile = {p: source_files[p] for p in WIDE_PREVIEW_FILES}
+        if deployed["files"] != preview_profile:
+            # Explicitly authorized 192 x 448 brand-panel trial only. Keep the
+            # approved on-air profile and shared dependencies unchanged.
+            differences = {p for p in WIDE_PREVIEW_FILES if deployed["files"].get(p) != preview_profile[p]}
+            allowed_trial = {WIDE_PREVIEW_PREFIX + name for name in ("index.html", "layout.css", "README.md")}
+            require(re.fullmatch(r"1\.2\.1-rc\.[1-9]\d*", m["version"]) is not None and differences <= allowed_trial,
+                    "wide production differs from console profile outside approved brand-panel trial")
     actual = {p[len(CONSOLE_PREFIX):]: e for p, e in c.items()
               if p.startswith(CONSOLE_PREFIX) and p != CONSOLE_MANIFEST}
     require(actual == m["files"], "console bundle differs from exact tested source")
