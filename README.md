@@ -28,6 +28,7 @@ Current versions, provenance and scope are in PROJECT-MANIFEST.json; no release 
 
 ## Live entry points (no access key)
 - Production: https://geometry8x8.github.io/geometry-widgets/widgets/448x1344/atmosphere/ (other formats: 480x1200, 480x1440).
+- Isolated Production 720×360: https://geometry8x8.github.io/geometry-widgets/production/widgets/720x360/atmosphere/
 - Staging Console: https://geometry8x8.github.io/geometry-widgets/staging/console/dashboard/
 - Director console: https://geometry8x8.github.io/geometry-widgets/console/dashboard/ (requires complete private link from operator; never store it here).
 - For local copy, serve via HTTP on localhost or HTTPS, not file://. Keep directory layout; see portability. Do not assume external services or HUIDU will work offline.
