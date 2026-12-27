@@ -288,6 +288,35 @@ class Gates(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"requires approved production"):
                     gate.verify_pr(self.repo,base,candidate)
 
+    def test_stable_wide_director_pins_published_staging_and_prod(self):
+        source, _, _, production, _, _ = self.wide_production_candidate()
+        self.git("checkout", "-q", "--detach", source)
+        self.write(gate.CONSOLE_STAGE_HOST, "accepted native host")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.2.0-rc.1","runtimeVersion":"0.8.6-alpha"}')
+        rc = self.save("wide console RC source")
+        self.git("checkout", "-q", "--detach", production)
+        stage_record = gate.console_manifest(self.repo, rc, production)
+        for path,item in stage_record["files"].items(): self.write(gate.CONSOLE_PREFIX+path,gate.blob(self.repo,item))
+        self.write(gate.CONSOLE_MANIFEST,json.dumps(stage_record))
+        staging = self.save("published accepted wide console")
+        self.git("checkout", "-q", "--detach", rc)
+        self.write(gate.DIRECTOR_METADATA, '{"schemaVersion":1,"version":"1.2.0","runtimeVersion":"0.8.6-alpha"}')
+        stable = self.save("wide stable director source")
+        m = gate.director_manifest(self.repo, stable, staging)
+        self.assertTrue(gate.WIDE_PREVIEW_FILES | {gate.CONSOLE_STAGE_HOST} <= m["files"].keys())
+        self.assertEqual(m["files"][gate.DIRECTOR_REGISTRY],gate.tree(self.repo,rc)[gate.DIRECTOR_REGISTRY])
+        with self.assertRaisesRegex(ValueError,"differs from published staging"):
+            gate.director_manifest(self.repo, stable, production)
+        self.write(gate.CONSOLE_STAGE_HOST, "unaccepted host")
+        wrong = self.save("unaccepted director host")
+        with self.assertRaisesRegex(ValueError,"differs from published staging"):
+            gate.director_manifest(self.repo, wrong, staging)
+        self.git("checkout", "-q", "--detach", staging)
+        for path,item in m["files"].items(): self.write(gate.DIRECTOR_PREFIX+path,gate.blob(self.repo,item))
+        self.write(gate.DIRECTOR_MANIFEST,json.dumps(m))
+        candidate = self.save("wide director candidate")
+        self.assertEqual(gate.verify_pr(self.repo,staging,candidate)["kind"],"director-console")
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]

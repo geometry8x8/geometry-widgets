@@ -7,16 +7,16 @@
   "portableRef": "product/portable-1.0.0",
   "defaultBranchAtAudit": "main",
   "snapshotRefs": {
-    "development": "569a2517f2333601e6162900648d206cdce4c1de",
+    "development": "1b2ce4db053fa12110cc7610fbfd26680cf6a6ac",
     "main": "cd76e5c7825f3537896a64ccf76c6038b329e6e9",
     "weather-data": "af3a5de8de732bd50dab6ae8f71cd4c151956386",
-    "widgets": "d19c758f6d84ec93ba315d5f01294bf6e9f29eab"
+    "widgets": "7662500dc39a7130c1bfeb9b31ddcd05a9792d8f"
   },
   "refNote": "Release snapshot, not live refs; weather-data advances independently.",
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "d19c758f6d84ec93ba315d5f01294bf6e9f29eab",
+    "publicationCommit": "7662500dc39a7130c1bfeb9b31ddcd05a9792d8f",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -32,11 +32,12 @@
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.1.1",
+      "version": "1.2.0-rc.1",
       "runtimeVersion": "0.13.0-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "e729fb0d80eb94ae43d5a6882bc7eaf94066f069",
-      "publicationCommit": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d"
+      "sourceCommit": "1b2ce4db053fa12110cc7610fbfd26680cf6a6ac",
+      "publicationCommit": "7662500dc39a7130c1bfeb9b31ddcd05a9792d8f",
+      "status": "accepted by operator; director stable promotion authorized"
     },
     "directorConsole": {
       "path": "console/dashboard/",
