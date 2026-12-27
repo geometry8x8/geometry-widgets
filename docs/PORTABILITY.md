@@ -16,4 +16,4 @@ Runtime assets have no package install or build. HTML/JS/CSS/resources copied in
 5. Configure Pages/host explicitly; choose protected/private key procedure. Key may stay if approved for same data/recipients; new domain requires new full URL. Verify no-key/wrong-key refusal, correct-key counts with private data, all 8 sections, both themes, source status, viewport lifecycle, actual HUIDU acceptance where applicable. Keep current release unaffected until verified. Perform 24h operation and rollback drill separately.
 6. Post-transfer: validate new URLs, release/version display, complete external data flow, backup/restore, CI and release policy in new engineering repo. Do not declare independent migration passed without actually doing it.
 
-1.0.2 packaging checks byte identity and retained paths; it is not a new runtime release or migration. Branch provenance and excluded classes in manifest and archive audit.
+1.1.1 packaging checks byte identity and retained paths; it is not a new runtime release or migration. Branch provenance and excluded classes in manifest and archive audit.
