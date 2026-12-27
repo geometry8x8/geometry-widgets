@@ -15,6 +15,11 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
 # 720x360 has an isolated staged/production scope; legacy root remains immutable.
 PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
+# 1344x448 is a direct isolated Staging candidate only. Do not extend
+# legacy production, isolated horizontal production or director scopes.
+WIDE_PREVIEW_PREFIX = "widgets/1344x448/atmosphere/"
+WIDE_PREVIEW_FILES = {WIDE_PREVIEW_PREFIX + name for name in (
+    "index.html", "layout.css", "profile.js", "logo-white.svg", "logo-dark.svg", "README.md")}
 HORIZONTAL_PREFIX = "production/"
 HORIZONTAL_MANIFEST = HORIZONTAL_PREFIX + "release.json"
 HORIZONTAL_SHARED_PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
@@ -70,9 +75,14 @@ def json_file(repo, files, path):
 def allowed(path, console=False):
     return path.startswith(PREFIXES) or (console and path in CONSOLE_FILES)
 
-def scope(files, console=False, preview=False):
+def scope(files, console=False, preview=False, wide_preview=False):
     require(not preview or console, "preview requires console scope")
-    result = {p: e for p, e in files.items() if allowed(p, console) or (preview and p.startswith(PREVIEW_PREFIX))}
+    require(not wide_preview or (console and preview), "wide preview requires isolated staging scope")
+    if wide_preview and WIDE_PREVIEW_FILES & files.keys():
+        require(WIDE_PREVIEW_FILES <= files.keys(), "incomplete wide preview profile")
+    result = {p: e for p, e in files.items() if allowed(p, console)
+              or (preview and p.startswith(PREVIEW_PREFIX))
+              or (wide_preview and p in WIDE_PREVIEW_FILES)}
     for p, e in result.items():
         require(e["mode"] in {"100644", "100755"} and e["type"] == "blob", f"unsafe artifact {p}")
         require(not any(x in {"", ".", ".."} for x in p.split("/")), f"unsafe path {p}")
@@ -135,7 +145,7 @@ def console_manifest(repo, source, baseline):
     require(meta["runtimeVersion"] == runtime, "console runtime version mismatch")
     return {**meta, "environment": "staging-console", "sourceCommit": source,
             "publicationBaseline": baseline, "productionRootDigest": digest(root(b)),
-            "approval": "not approved for broadcast", "files": scope(src, True, preview=True)}
+            "approval": "not approved for broadcast", "files": scope(src, True, preview=True, wide_preview=True)}
 
 def verify_console_staging(repo, source, baseline, candidate):
     b, c = tree(repo, baseline), tree(repo, candidate)
