@@ -13,6 +13,8 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
+# Candidate 720x360 may be packaged only inside isolated Staging Console.
+PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
 MANIFEST = "staging/release.json"
 CONSOLE_PREFIX = "staging/console/"
 CONSOLE_MANIFEST = CONSOLE_PREFIX + "release.json"
@@ -64,8 +66,9 @@ def json_file(repo, files, path):
 def allowed(path, console=False):
     return path.startswith(PREFIXES) or (console and path in CONSOLE_FILES)
 
-def scope(files, console=False):
-    result = {p: e for p, e in files.items() if allowed(p, console)}
+def scope(files, console=False, preview=False):
+    require(not preview or console, "preview requires console scope")
+    result = {p: e for p, e in files.items() if allowed(p, console) or (preview and p.startswith(PREVIEW_PREFIX))}
     for p, e in result.items():
         require(e["mode"] in {"100644", "100755"} and e["type"] == "blob", f"unsafe artifact {p}")
         require(not any(x in {"", ".", ".."} for x in p.split("/")), f"unsafe path {p}")
@@ -128,7 +131,7 @@ def console_manifest(repo, source, baseline):
     require(meta["runtimeVersion"] == runtime, "console runtime version mismatch")
     return {**meta, "environment": "staging-console", "sourceCommit": source,
             "publicationBaseline": baseline, "productionRootDigest": digest(root(b)),
-            "approval": "not approved for broadcast", "files": scope(src, True)}
+            "approval": "not approved for broadcast", "files": scope(src, True, preview=True)}
 
 def verify_console_staging(repo, source, baseline, candidate):
     b, c = tree(repo, baseline), tree(repo, candidate)
