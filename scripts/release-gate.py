@@ -13,7 +13,7 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
             "events/", "services/", "licenses/", "widgets/448x1344/atmosphere/",
             "widgets/480x1200/atmosphere/", "widgets/480x1440/atmosphere/")
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
-# Optional, exact console-only host; never added to legacy or director scope.
+# Optional exact console-only host; isolated Staging and eligible 1.2+ director only.
 CONSOLE_STAGE_HOST = "dashboard/native-host.js"
 # 720x360 has an isolated staged/production scope; legacy root remains immutable.
 PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
@@ -200,7 +200,21 @@ def director_manifest(repo, source, baseline):
     horizontal = has_stable_horizontal(meta, src)
     if horizontal:
         require_horizontal_dependency(repo, src, b)
-    files = scope(src, True, preview=horizontal)
+    wide = tuple(map(int, meta["version"].split("."))) >= (1, 2, 0)
+    if wide:
+        require(horizontal and CONSOLE_STAGE_HOST in src and WIDE_PREVIEW_FILES <= src.keys(),
+                "wide director requires complete approved console profile")
+        require(WIDE_PRODUCTION_MANIFEST in b, "wide director requires approved production")
+        require_wide_dependency(repo, b)
+        deployed = json_file(repo, b, WIDE_PRODUCTION_MANIFEST)
+        require(deployed["files"] == {p: src[p] for p in WIDE_PREVIEW_FILES},
+                "wide production differs from director profile")
+        staged = json_file(repo, b, CONSOLE_MANIFEST)
+        require(staged.get("environment") == "staging-console" and
+                all(staged.get("files", {}).get(p) == src[p] and b.get(CONSOLE_PREFIX + p) == src[p]
+                    for p in WIDE_PREVIEW_FILES | {CONSOLE_STAGE_HOST, "dashboard/lab-native.js"}),
+                "wide director differs from published staging host or profile")
+    files = scope(src, True, preview=horizontal, wide_preview=wide)
     files[DIRECTOR_REGISTRY] = src[DIRECTOR_REGISTRY]
     outside = {p: e for p, e in b.items() if not p.startswith(DIRECTOR_PREFIX)}
     return {**meta, "environment": "director-console", "sourceCommit": source,
