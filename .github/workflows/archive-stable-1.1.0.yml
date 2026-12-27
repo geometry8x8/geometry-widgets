@@ -1,0 +1,63 @@
+name: One-time stable 1.1.0 archive
+on:
+  push:
+    branches: ['ci/archive-stable-1.1.0']
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pin stable tag and archive exact completed refs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/ci/archive-stable-1.1.0"
+          test "$GITHUB_REPOSITORY" = "geometry8x8/geometry-widgets"
+          git fetch --no-tags origin
+          tag_exact() {
+            local t="$1" s="$2" actual
+            git cat-file -e "$s^{commit}"
+            actual="$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')"
+            if [ -z "$actual" ]; then git push origin "$s:refs/tags/$t"; fi
+            test "$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')" = "$s"
+            echo "VERIFIED TAG $t $s"
+          }
+          test "$(git ls-remote --heads origin refs/heads/widgets | awk '{print $1}')" = "b3777f517b9b57d807f7289610b1cdbff9fdce15"
+          test "$(git ls-remote --heads origin refs/heads/product/portable-1.0.0 | awk '{print $1}')" = "9c92a0b0cd677be314ade4e4933d0a3dedfaca37"
+          tag_exact "v1.1.0" "b3777f517b9b57d807f7289610b1cdbff9fdce15"
+          tag_exact "archive/2026-12-27/product/portable-1.0.0" "9c92a0b0cd677be314ade4e4933d0a3dedfaca37"
+          printf '%s\n' 'feature/atmosphere-720x360-preview afb4fe439259bba3e4a985a3e5290e240c7f6780 51
+          ci/staging-720x360-gate dfed4c79f0d8780b3159e9942f30c1f70cc946f8 52
+          release-candidate/staging-console-1.1.0-rc.1 d90cc988ad1f79c4f74c90df5a4c38a358863cc4 53
+          feature/atmosphere-720x360-rc2 e2a4ccd01ba23006463aec3481e6feabff068642 54
+          release-candidate/staging-console-1.1.0-rc.2 48491ea0eea2de911b639eb30d2391fea1103680 55
+          feature/atmosphere-720x360-stable b0d150e2cd275d4d47bff1a9dd0a0325b75e548b 56
+          ci/horizontal-production-gate 062b69a428bd611cc6be517f5c6e41bb03e972c5 57
+          release-candidate/horizontal-production-1.1.0 db08f256806194672f2755bad752a6695e7af3d0 58
+          release/staging-console-1.1.0 a16bb4279c1f4005c221bdf0e50886da982ea132 59
+          release/director-console-1.1.0 f015c8523722ede549f1fe9626577a7d0af59273 60' > "$RUNNER_TEMP/archive-plan"
+          while read -r b s n; do
+            case "$b" in main|development|widgets|weather-data|product/portable-1.0.0) exit 1;; esac
+            test "$(git ls-remote --heads origin "refs/heads/$b" | awk '{print $1}')" = "$s"
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.merged and .head.sha == "'"$s"'" and .head.ref == "'"$b"'"' | grep -qx true
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref' > "$RUNNER_TEMP/open-refs"
+            if grep -Fxq "$b" "$RUNNER_TEMP/open-refs"; then exit 1; fi
+            for permanent in main development widgets weather-data product/portable-1.0.0; do
+              if git merge-base --is-ancestor "$s" "origin/$permanent"; then echo "reachable $b $permanent"; else echo "archive needed $b $permanent"; fi
+            done
+            tag_exact "archive/2026-12-27/$b" "$s"
+          done < "$RUNNER_TEMP/archive-plan"
+          while read -r b s n; do
+            test "$(git ls-remote --tags origin "refs/tags/archive/2026-12-27/$b" | awk '{print $1}')" = "$s"
+            git push --force-with-lease="refs/heads/$b:$s" origin ":refs/heads/$b"
+            test -z "$(git ls-remote --heads origin "refs/heads/$b")"
+            echo "ARCHIVED AND DELETED $b $s"
+          done < "$RUNNER_TEMP/archive-plan"
+          
