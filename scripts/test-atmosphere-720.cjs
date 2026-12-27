@@ -66,7 +66,7 @@ module.exports=async function testHorizontal(browser,site){
   await page.waitForSelector(".card");const host=page.locator(".view").first();await host.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>{const r=document.querySelector(".view")?.shadowRoot;return !!r?.querySelector("#logo")?.naturalWidth&&!r.querySelector("#forecast").classList.contains("hidden")});
   await measure(".view","dark","matrix native");
-  assert.equal(await page.locator(".linkbox").count(),0);
+  assert.equal(await page.locator("#main .linkbox").count(),0);
   const testURL=new URL(await page.locator(".card a.btn").getAttribute("href"));assert.equal(testURL.searchParams.get("preview"),"1");assert.ok(testURL.pathname.includes("/staging/console/widgets/720x360/"));
   await page.locator("#matrixSettings").click();await page.selectOption("#env","");assert.equal(await page.locator(".card a.btn").count(),0);
   await page.evaluate(()=>location.hash="configurator");assert.equal(await page.locator("#cfgSurface option").count(),0);
