@@ -1,3 +1,8 @@
+## 1.2.1 — Wide Brand Panel (Stable)
+
+- Atmosphere 1344×448: 192×448 left brand panel, 1152×448 information area; same frame and permanent HUIDU URLs for two accepted surfaces.
+- Staging 1.2.1-rc.2 fixed native preview cache versioning without changing shared Runtime. Director 1.2.1 separately promoted after exact source CI and Production approval; encrypted registry and key unchanged.
+
 ## 1.1.1 — Adaptive Widget Matrix (Stable)
 
 - Proportionally enlarged landscape previews; pairs align vertically to a portrait card including controls, odd last slot stays blank. Responsive sizing, aspect ratios, grouping, filtering and visible-only native Runtime preserved.
