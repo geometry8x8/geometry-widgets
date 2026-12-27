@@ -15,13 +15,15 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
 # 720x360 has an isolated staged/production scope; legacy root remains immutable.
 PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
-# 1344x448 is a direct isolated Staging candidate only. Do not extend
-# legacy production, isolated horizontal production or director scopes.
+# 1344x448 is staged directly and promoted only via its separate exact
+# production manifest. Do not extend legacy or director scopes.
 WIDE_PREVIEW_PREFIX = "widgets/1344x448/atmosphere/"
 WIDE_PREVIEW_FILES = {WIDE_PREVIEW_PREFIX + name for name in (
     "index.html", "layout.css", "profile.js", "logo-white.svg", "logo-dark.svg", "README.md")}
 HORIZONTAL_PREFIX = "production/"
 HORIZONTAL_MANIFEST = HORIZONTAL_PREFIX + "release.json"
+WIDE_PRODUCTION_MANIFEST = HORIZONTAL_PREFIX + "1344x448-release.json"
+WIDE_PRODUCTION_PATHS = {HORIZONTAL_PREFIX + p for p in WIDE_PREVIEW_FILES} | {WIDE_PRODUCTION_MANIFEST}
 HORIZONTAL_SHARED_PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
                               "events/", "services/", "licenses/")
 MANIFEST = "staging/release.json"
@@ -243,8 +245,8 @@ def require_horizontal_dependency(repo, source_files, base_files):
     deployed = json_file(repo, base_files, HORIZONTAL_MANIFEST)
     require(deployed.get("environment") == "production-horizontal", "horizontal production not approved")
     expected = horizontal_scope(source_files)
-    actual = {p[len(HORIZONTAL_PREFIX):]: e for p, e in base_files.items()
-              if p.startswith(HORIZONTAL_PREFIX) and p != HORIZONTAL_MANIFEST}
+    require_wide_dependency(repo, base_files)
+    actual = horizontal_actual(base_files)
     require(deployed.get("files") == expected == actual, "horizontal production differs from console runtime")
     require(isinstance(deployed.get("approval"), dict) and deployed["approval"].get("status") == "approved",
             "horizontal production approval missing")
@@ -276,12 +278,84 @@ def verify_horizontal_production(repo, base, candidate):
             "horizontal manifest mismatch")
     outside = lambda files: {p: e for p, e in files.items() if not p.startswith(HORIZONTAL_PREFIX)}
     require(outside(b) == outside(c), "horizontal production changed protected paths")
-    actual = {p[len(HORIZONTAL_PREFIX):]: e for p, e in c.items()
-              if p.startswith(HORIZONTAL_PREFIX) and p != HORIZONTAL_MANIFEST}
+    require({p: b.get(p) for p in WIDE_PRODUCTION_PATHS} == {p: c.get(p) for p in WIDE_PRODUCTION_PATHS},
+            "720x360 promotion changed the separate 1344x448 release")
+    require_wide_dependency(repo, c)
+    actual = horizontal_actual(c)
     require(actual == m["files"], "horizontal production differs from accepted stage")
     require(c[HORIZONTAL_MANIFEST]["mode"] == "100644", "invalid horizontal manifest mode")
     verify_approval(record["approval"], m, source, base, staging)
     return m
+
+def horizontal_actual(files):
+    """Keep the accepted 720x360 manifest exact; only the separately verified seven wide paths are excluded."""
+    return {p[len(HORIZONTAL_PREFIX):]: e for p, e in files.items()
+            if p.startswith(HORIZONTAL_PREFIX) and p != HORIZONTAL_MANIFEST
+            and p not in WIDE_PRODUCTION_PATHS}
+
+
+def shared_horizontal(files):
+    return {p: e for p, e in files.items() if p.startswith(HORIZONTAL_SHARED_PREFIXES)}
+
+
+def require_wide_dependency(repo, files):
+    """A later horizontal or console promotion may not alter the accepted wide bytes or shared dependency."""
+    present = WIDE_PRODUCTION_PATHS & files.keys()
+    if not present:
+        return
+    require(present == WIDE_PRODUCTION_PATHS, "incomplete 1344x448 production release")
+    require(files[WIDE_PRODUCTION_MANIFEST]["mode"] == "100644", "invalid wide manifest mode")
+    record = json_file(repo, files, WIDE_PRODUCTION_MANIFEST)
+    require(record.get("environment") == "production-wide-1344x448", "invalid wide environment")
+    require(record.get("schemaVersion") == 1 and set(record) == {
+        "schemaVersion", "version", "runtimeVersion", "environment", "sourceCommit", "stagingCommit",
+        "previousProductionCommit", "protectedTreeDigest", "acceptedStageDigest", "files", "sharedFiles", "approval"},
+        "invalid wide manifest")
+    actual = {p[len(HORIZONTAL_PREFIX):]: files[p] for p in WIDE_PRODUCTION_PATHS - {WIDE_PRODUCTION_MANIFEST}}
+    require(record["files"] == actual, "wide production differs from approved profile")
+    require(record["sharedFiles"] == shared_horizontal(horizontal_actual(files)),
+            "wide production shared runtime differs from approved dependency")
+    m = {k: v for k, v in record.items() if k != "approval"}
+    verify_approval(record["approval"], m, m["sourceCommit"], m["previousProductionCommit"], m["stagingCommit"])
+
+
+def wide_production_manifest(repo, source, baseline, staging):
+    """Pin the exact accepted 1344x448 stage while reusing byte-identical deployed shared runtime."""
+    b, s = tree(repo, baseline), tree(repo, staging)
+    require(ancestor(repo, staging, baseline), "accepted wide stage is not in current Pages history")
+    stage_record = json_file(repo, s, CONSOLE_MANIFEST)
+    require(stage_record.get("sourceCommit") == source, "wide stage source mismatch")
+    tested = verify_console_staging(repo, source, stage_record["publicationBaseline"], staging)
+    require(re.fullmatch(r"\d+\.\d+\.\d+(?:-rc\.\d+)?", tested["version"]) is not None,
+            "wide production requires an accepted release candidate")
+    require(WIDE_PREVIEW_FILES <= tested["files"].keys(), "incomplete accepted wide profile")
+    src = tree(repo, source)
+    profile = {p: tested["files"][p] for p in WIDE_PREVIEW_FILES}
+    require(all(profile[p] == src.get(p) for p in profile), "wide profile differs from exact source")
+    shared = shared_horizontal(tested["files"])
+    require(shared == shared_horizontal(src), "wide shared dependency differs from exact source")
+    require_horizontal_dependency(repo, src, b)
+    require(shared == shared_horizontal(horizontal_actual(b)), "wide shared dependency differs from deployed runtime")
+    outside = {p: e for p, e in b.items() if p not in WIDE_PRODUCTION_PATHS}
+    return {"schemaVersion": 1, "version": tested["version"].split("-")[0],
+            "runtimeVersion": tested["runtimeVersion"], "environment": "production-wide-1344x448",
+            "sourceCommit": source, "stagingCommit": staging, "previousProductionCommit": baseline,
+            "protectedTreeDigest": digest(outside), "acceptedStageDigest": digest(tested),
+            "files": profile, "sharedFiles": shared}
+
+
+def verify_wide_production(repo, base, candidate):
+    b, c = tree(repo, base), tree(repo, candidate)
+    require(parent(repo, candidate) == [base], "wide candidate must have exact current Pages parent")
+    record = json_file(repo, c, WIDE_PRODUCTION_MANIFEST)
+    source, staging = record["sourceCommit"], record["stagingCommit"]
+    m = wide_production_manifest(repo, source, base, staging)
+    require(set(record) == set(m) | {"approval"} and {k: record[k] for k in m} == m, "wide manifest mismatch")
+    outside = lambda files: {p: e for p, e in files.items() if p not in WIDE_PRODUCTION_PATHS}
+    require(outside(b) == outside(c), "wide production changed protected paths")
+    require_wide_dependency(repo, c)
+    return m
+
 
 def verify_production(repo, source, baseline, staging, candidate):
     m = verify_staging(repo, source, baseline, staging)
@@ -375,7 +449,10 @@ def verify_pr(repo, base, candidate):
         return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
         return verify_rollback(repo, base, candidate)
-    if b.get(HORIZONTAL_MANIFEST) != c.get(HORIZONTAL_MANIFEST):
+    if b.get(WIDE_PRODUCTION_MANIFEST) != c.get(WIDE_PRODUCTION_MANIFEST):
+        m = verify_wide_production(repo, base, candidate)
+        kind = "production"
+    elif b.get(HORIZONTAL_MANIFEST) != c.get(HORIZONTAL_MANIFEST):
         m = verify_horizontal_production(repo, base, candidate)
         kind = "production"
     elif b.get(DIRECTOR_MANIFEST) != c.get(DIRECTOR_MANIFEST):
