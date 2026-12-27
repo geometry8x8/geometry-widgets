@@ -1,14 +1,14 @@
 # Current project state — authoritative status (L1)
 
-Snapshot: 2026-12-25 (Asia/Bishkek). Exact release refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). Live release manifests override this snapshot.
+Snapshot: 2026-12-27 (Asia/Bishkek). Exact release refs: [PROJECT-MANIFEST.json](../PROJECT-MANIFEST.json). Live release manifests override this snapshot.
 
 ## Status
-- DCE Operations Console 1.0.2 accepted by operator and deployed to director console and Staging Console. One native Runtime per visible preview; Logo+ 448x1344 only, two CSS graphite supports between 448x192 and 448x1152; provisional dimensions. Other formats continuous LED.
+- DCE Operations Console 1.0.2 accepted by operator and deployed to director console; Staging Console 1.1.0-rc.1 published independently via PR #53. One native Runtime per visible preview; Logo+ 448x1344 only, two CSS graphite supports between 448x192 and 448x1152; provisional dimensions. Other formats continuous LED.
 - Director private URL and AES-GCM registry envelope unchanged by promotion. Registry reconciliation at original release: 37 active surfaces (23/12/2), 36 preview cards (Balykchy pair shares one), 20 supported surfaces, 17 unsupported resolutions; 2 dismantled IDs and 7 active rows without IDs excluded. Counts are historical reconciliation, not physical telemetry.
 - Broadcast Runtime independently remains approved 0.9.2-alpha. Legacy Staging runtime 0.13.0-alpha remains pinned. Neither broadcast, main, legacy Staging nor weather collector was changed.
 - Portable 1.0.2 snapshot is based on the exact published Pages tree, with static runtime scope and operational compatibility paths; no active workflows or engineering tests. Original 1.0.0 baseline retained in Git history. Branch path remains product/portable-1.0.0 for continuity. See PORTABILITY and published-file index.
 
-- Atmosphere 720x360: визуал V3 согласован. Кандидат поддержки в нативной лаборатории и матрице тестовой консоли 1.1.0-rc.1; профиль 108 + 612 px, Runtime 0.13.0-alpha неизменен. До отдельного допуска не выдаёт HUIDU URL, не включён в производственный/директорский артефакт; CI и приёмка остаются обязательными. Действующие релизы перечислены выше.
+- Atmosphere 720x360: визуал V3 согласован; кандидат RC.2 уточняет нижнюю зону, увеличивает отсчёт и прогноз, показывает имя рабочего провайдера в демо без фиктивной отметки обновления. Профиль 108 + 612 px, Runtime 0.13.0-alpha неизменен. Кандидат только для изолированной Staging Console; формирование эфирных URL закрыто. Физическая приёмка и отдельный допуск к эфиру не выполнены.
 
 ## Evidence
 - Staging PR #45, exact-source CI [51815842929](https://github.com/geometry8x8/geometry-widgets/actions/runs/51815842929), publication gate [51816500345](https://github.com/geometry8x8/geometry-widgets/actions/runs/51816500345), Pages [51816576006](https://github.com/geometry8x8/geometry-widgets/actions/runs/51816576006) PASS; live light/dark browser geometry checked and operator accepted.

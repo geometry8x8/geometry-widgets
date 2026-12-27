@@ -83,7 +83,7 @@
         "entry": "widgets/720x360/atmosphere/index.html",
         "layout": "108 + 612 horizontal",
         "scope": "isolated-staging-console-only",
-        "consoleCandidateVersion": "1.1.0-rc.1",
+        "consoleCandidateVersion": "1.1.0-rc.2",
         "status": "visual-v3-approved; source acceptance pending"
       }
     ]
