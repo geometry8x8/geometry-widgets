@@ -81,6 +81,72 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "preview requires console"):
             gate.scope(files, preview=True)
 
+    def horizontal_candidate(self):
+        self.git("checkout", "-q", "--detach", self.source)
+        self.write(gate.PREVIEW_PREFIX + "index.html", "accepted horizontal profile")
+        self.write("dashboard/index.html", "console")
+        self.write("dashboard/lab-native.js", "lab")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.1.0-rc.2","runtimeVersion":"0.8.6-alpha"}')
+        self.write(gate.DIRECTOR_METADATA, '{"schemaVersion":1,"version":"1.1.0","runtimeVersion":"0.8.6-alpha"}')
+        self.write(gate.DIRECTOR_REGISTRY, json.dumps({"schemaVersion":1,"algorithm":"AES-256-GCM","iv":"A"*16,"ciphertext":"B"*64}))
+        source = self.save("horizontal accepted source")
+        self.git("checkout", "-q", "--detach", self.staging)
+        m = gate.console_manifest(self.repo, source, self.staging)
+        for path, item in m["files"].items():
+            self.write(gate.CONSOLE_PREFIX + path, gate.blob(self.repo, item))
+        self.write(gate.CONSOLE_MANIFEST, json.dumps(m))
+        landed = self.save("accepted isolated staging console")
+        self.write("scripts/engineering.txt", "unchanged protected baseline")
+        baseline = self.save("later exact publication baseline")
+        manifest = gate.horizontal_manifest(self.repo, source, baseline, landed)
+        approval = {"schemaVersion":1,"version":manifest["version"],"sourceCommit":source,
+                    "stagingCommit":landed,"previousProductionCommit":baseline,
+                    "manifestDigest":gate.digest(manifest),"status":"approved",
+                    "approvedBy":"fixture","approvedAt":"2026-12-27T00:00:00Z",
+                    "gates":{g:"pass" for g in ("G1","G2","G3","G4")},"evidence":["synthetic fixture"]}
+        record = {**manifest,"approval":approval}
+        for path,item in manifest["files"].items():
+            self.write(gate.HORIZONTAL_PREFIX+path,gate.blob(self.repo,item))
+        self.write(gate.HORIZONTAL_MANIFEST,json.dumps(record))
+        production = self.save("isolated horizontal production")
+        return source,landed,baseline,production,record
+
+    def test_horizontal_production_exact_rc_and_protected_root(self):
+        source,landed,baseline,production,record=self.horizontal_candidate()
+        result=gate.verify_pr(self.repo,baseline,production)
+        self.assertEqual(result["kind"],"production")
+        self.assertEqual(result["sourceCommit"],source)
+        self.assertEqual(result["version"],"1.1.0")
+        self.assertNotIn("widgets/448x1344/atmosphere/index.html",record["files"])
+        self.assertNotIn(gate.DIRECTOR_REGISTRY,record["files"])
+        self.assertEqual(gate.horizontal_scope(gate.tree(self.repo,source)),record["files"])
+        # Stable console can use the format only once the precise production bundle exists.
+        with self.assertRaises(ValueError): gate.director_manifest(self.repo,source,baseline)
+        self.assertIn(gate.PREVIEW_PREFIX+"index.html",gate.director_manifest(self.repo,source,production)["files"])
+
+    def test_horizontal_production_rejects_tampering_and_mixed_scope(self):
+        source,landed,baseline,production,record=self.horizontal_candidate()
+        for path in (gate.HORIZONTAL_PREFIX+gate.PREVIEW_PREFIX+"index.html",
+                     "widgets/448x1344/atmosphere/index.html","staging/index.html",
+                     "console/dashboard/director-registry.enc.json","scripts/engineering.txt",
+                     gate.HORIZONTAL_PREFIX+"dashboard/private.json"):
+            self.git("checkout","-q","--detach",baseline)
+            self.git("checkout",production,"--",gate.HORIZONTAL_PREFIX)
+            self.write(path,"tampered")
+            bad=self.save("tamper")
+            with self.assertRaises(ValueError): gate.verify_pr(self.repo,baseline,bad)
+
+    def test_horizontal_production_rejects_bad_approval_and_stale_base(self):
+        source,landed,baseline,production,record=self.horizontal_candidate()
+        self.git("checkout","-q","--detach",baseline)
+        self.git("checkout",production,"--",gate.HORIZONTAL_PREFIX)
+        record["approval"]["manifestDigest"]="invalid"
+        self.write(gate.HORIZONTAL_MANIFEST,json.dumps(record))
+        bad=self.save("unauthorized manifest")
+        with self.assertRaisesRegex(ValueError,"manifestDigest mismatch"):
+            gate.verify_pr(self.repo,baseline,bad)
+        with self.assertRaises(ValueError):gate.verify_pr(self.repo,landed,production)
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]
