@@ -68,6 +68,19 @@ class Gates(unittest.TestCase):
                 "evidence": ["synthetic test fixture"]}))
         return self.save("candidate")
 
+    def test_horizontal_candidate_isolated_console_only(self):
+        files = gate.tree(self.repo, self.source)
+        item = files["config/atmosphere.json"]
+        candidate = "widgets/720x360/atmosphere/index.html"
+        unrelated = "widgets/720x360/clock/index.html"
+        files[candidate] = files[unrelated] = item
+        self.assertNotIn(candidate, gate.scope(files))
+        self.assertNotIn(candidate, gate.scope(files, True))
+        self.assertIn(candidate, gate.scope(files, True, preview=True))
+        self.assertNotIn(unrelated, gate.scope(files, True, preview=True))
+        with self.assertRaisesRegex(ValueError, "preview requires console"):
+            gate.scope(files, preview=True)
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]
