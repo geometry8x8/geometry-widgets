@@ -59,6 +59,7 @@ jobs:
             DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-director.cjs
           fi
           DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-native-browser.cjs
+          DCE_SITE_URL=http://127.0.0.1:8765/geometry-widgets/ node scripts/test-atmosphere-1344.cjs
       - name: Release gate negative and positive tests
         run: python3 scripts/test-release-gate.py
   prepare-staging:
