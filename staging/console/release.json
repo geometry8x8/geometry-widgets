@@ -209,7 +209,7 @@
     },
     "dashboard/index.html": {
       "mode": "100644",
-      "sha": "fcc51c9d482c824b86b1e5c75a930a7d2bea2fc5",
+      "sha": "19328e08f826b9073264ce6a9bfd851c915f524a",
       "type": "blob"
     },
     "dashboard/lab-native.js": {
@@ -219,7 +219,7 @@
     },
     "dashboard/native-host.js": {
       "mode": "100644",
-      "sha": "9ca3d940584357fc1c92c4b88b5653bda770fb84",
+      "sha": "de984456252bee64e287fd867b6a0de9eb3efebc",
       "type": "blob"
     },
     "events/registry.json": {
@@ -294,7 +294,7 @@
     },
     "widgets/1344x448/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "4df099645ce119868bed8852036a8125f2217776",
+      "sha": "f5f9cf46791d412855c27f6d842d434eac0322ee",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/layout.css": {
@@ -429,9 +429,9 @@
     }
   },
   "productionRootDigest": "2c15009bd63f375ecda90dd86ef52f29562c85d41a328b9df398834b1fc3371b",
-  "publicationBaseline": "e09007bf0d3bae08360b3a9597ca69ce717117dd",
+  "publicationBaseline": "f2568d61a4c6f8b2af982f255aac93b1994a9b83",
   "runtimeVersion": "0.13.0-alpha",
   "schemaVersion": 1,
-  "sourceCommit": "10fb94925127489a354cc853418759091e576056",
-  "version": "1.2.1-rc.1"
+  "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
+  "version": "1.2.1-rc.2"
 }
