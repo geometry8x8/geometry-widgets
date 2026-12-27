@@ -1,16 +1,15 @@
 {
-  "acceptedStageDigest": "ba798813ed2b8d88f57eea64e085da40f23d789139ce038ef76ed0a8072977e7",
+  "acceptedStageDigest": "8c01f4e9c6be2ba6d55fcf710b4cc207260c526ae31e63c13d7311385d53ef9e",
   "approval": {
-    "approvedAt": "2026-12-28T01:19:27+06:00",
+    "approvedAt": "2026-12-28T03:12:41+06:00",
     "approvedBy": "Geometry operator Aleksei Polovinkin",
     "evidence": [
-      "Operator reported both physical surfaces working (2026-12-28 Asia/Bishkek); controller, firmware and duration not independently supplied.",
-      "Operator explicitly authorized exact isolated 1344x448 Production and verifier expansion; other paths unchanged.",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52155829626",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52156606506",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52156672989",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52159649152",
-      "https://github.com/geometry8x8/geometry-widgets/pull/71"
+      "Operator accepted Staging 1.2.1-rc.2 visually and explicitly authorized isolated 1344x448 Production and DCE 1.2.1 Stable (2026-12-28 03:12 Asia/Bishkek).",
+      "Operator confirmed testing both real LED surfaces with the 192x448 geometry at 2026-12-28 03:14 Asia/Bishkek; firmware, test duration and device details not independently provided.",
+      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52170646306",
+      "https://github.com/geometry8x8/geometry-widgets/pull/85",
+      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52171384606",
+      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52171444836"
     ],
     "gates": {
       "G1": "pass",
@@ -18,29 +17,29 @@
       "G3": "pass",
       "G4": "pass"
     },
-    "manifestDigest": "d4ee4b88e1019bd451d66c7d29dc96d8056f9d581fc3432b329d7dcbfc55b8a5",
-    "previousProductionCommit": "c8f5b146171572fee33b3f546e2c62287be46833",
+    "manifestDigest": "e848c19c2dbae97cdf676f309a77e774766cdde2e09df03412b3e2dfb7910d6c",
+    "previousProductionCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
     "schemaVersion": 1,
-    "sourceCommit": "e729fb0d80eb94ae43d5a6882bc7eaf94066f069",
-    "stagingCommit": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d",
+    "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
+    "stagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
     "status": "approved",
-    "version": "1.1.1"
+    "version": "1.2.1"
   },
   "environment": "production-wide-1344x448",
   "files": {
     "widgets/1344x448/atmosphere/README.md": {
       "mode": "100644",
-      "sha": "fd1e783c9adf575af4611e1a6bacae6cd174735b",
+      "sha": "42ed894d61989c7d4b96f127aa385034889d737a",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "485fc08b5b5032bdc45923637529f8ce007e5dc8",
+      "sha": "f5f9cf46791d412855c27f6d842d434eac0322ee",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/layout.css": {
       "mode": "100644",
-      "sha": "0c566572d6201b976c4677534635ee5f7b103ff9",
+      "sha": "d7e88a76195ba010e320e2289822eacb3f907064",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/logo-dark.svg": {
@@ -59,8 +58,8 @@
       "type": "blob"
     }
   },
-  "previousProductionCommit": "c8f5b146171572fee33b3f546e2c62287be46833",
-  "protectedTreeDigest": "a27e193f0f45c46c0c15cc622ab8d24f527fb4cbab3aee9fe4af68982c969897",
+  "previousProductionCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
+  "protectedTreeDigest": "140143e8542e993c2116a27dab07ca0257500aa1210a68e4258755e1cc1d2c9d",
   "runtimeVersion": "0.13.0-alpha",
   "schemaVersion": 1,
   "sharedFiles": {
@@ -335,7 +334,7 @@
       "type": "blob"
     }
   },
-  "sourceCommit": "e729fb0d80eb94ae43d5a6882bc7eaf94066f069",
-  "stagingCommit": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d",
-  "version": "1.1.1"
+  "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
+  "stagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
+  "version": "1.2.1"
 }

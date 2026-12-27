@@ -1,4 +1,4 @@
-/* 1344 × 448 continuous LED surface, horizontal profile only. */
+/* 1344 × 448 continuous LED surface; brand 192 × 448, main 1152 × 448. */
 #stage {
   width: var(--stage-width);
   height: var(--stage-height);
@@ -164,4 +164,4 @@
 #stage:has(> #preview:not(.hidden)) #sourceTime:empty::before { content: "Демо · источник в рабочем режиме: "; }
 /* Preview frame: hide visual credit; existing catalog metadata is retained. */
 #assetCredit { display: none !important; }
-.diagnostics { left: 152px; right: 8px; bottom: 8px; max-height: 432px; overflow: auto; }
+.diagnostics { left: 200px; right: 8px; bottom: 8px; max-height: 432px; overflow: auto; }
