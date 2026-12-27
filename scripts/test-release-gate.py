@@ -181,6 +181,90 @@ class Gates(unittest.TestCase):
             gate.verify_pr(self.repo,baseline,bad)
         with self.assertRaises(ValueError):gate.verify_pr(self.repo,landed,production)
 
+    def wide_production_candidate(self):
+        narrow_source, _, _, narrow_production, narrow_record = self.horizontal_candidate()
+        self.git("checkout", "-q", "--detach", narrow_source)
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.1.1","runtimeVersion":"0.8.6-alpha"}')
+        for path in gate.WIDE_PREVIEW_FILES:
+            self.write(path, "accepted wide: " + path)
+        source = self.save("wide accepted source")
+        self.git("checkout", "-q", "--detach", narrow_production)
+        m = gate.console_manifest(self.repo, source, narrow_production)
+        for path, item in m["files"].items():
+            self.write(gate.CONSOLE_PREFIX + path, gate.blob(self.repo, item))
+        self.write(gate.CONSOLE_MANIFEST, json.dumps(m))
+        staging = self.save("wide accepted staging")
+        self.write("scripts/engineering.txt", "updated verifier only")
+        base = self.save("wide publication baseline")
+        manifest = gate.wide_production_manifest(self.repo, source, base, staging)
+        approval = {"schemaVersion": 1, "version": manifest["version"], "sourceCommit": source,
+                    "stagingCommit": staging, "previousProductionCommit": base,
+                    "manifestDigest": gate.digest(manifest), "status": "approved",
+                    "approvedBy": "fixture", "approvedAt": "2026-12-28T00:00:00Z",
+                    "gates": {g: "pass" for g in ("G1", "G2", "G3", "G4")}, "evidence": ["synthetic fixture"]}
+        record = {**manifest, "approval": approval}
+        for path, item in manifest["files"].items():
+            self.write(gate.HORIZONTAL_PREFIX + path, gate.blob(self.repo, item))
+        self.write(gate.WIDE_PRODUCTION_MANIFEST, json.dumps(record))
+        candidate = self.save("wide production candidate")
+        return source, staging, base, candidate, record, narrow_record
+
+    def test_wide_production_reuses_exact_shared_and_preserves_720(self):
+        source, staging, base, candidate, record, narrow_record = self.wide_production_candidate()
+        self.assertEqual(gate.verify_pr(self.repo, base, candidate)["kind"], "production")
+        self.assertEqual(set(record["files"]), gate.WIDE_PREVIEW_FILES)
+        self.assertEqual(gate.WIDE_PRODUCTION_PATHS, {p for p in gate.tree(self.repo, candidate)
+            if gate.tree(self.repo, base).get(p) != gate.tree(self.repo, candidate).get(p)})
+        c = gate.tree(self.repo, candidate)
+        self.assertEqual(gate.json_file(self.repo, c, gate.HORIZONTAL_MANIFEST), narrow_record)
+        self.assertEqual(gate.horizontal_actual(c), narrow_record["files"])
+        gate.require_horizontal_dependency(self.repo, gate.tree(self.repo, source), c)
+        self.assertTrue(gate.WIDE_PREVIEW_FILES.isdisjoint(gate.director_manifest(self.repo, source, candidate)["files"]))
+
+    def test_wide_production_rejects_protected_changes_and_tampering(self):
+        source, staging, base, candidate, record, _ = self.wide_production_candidate()
+        for path in (gate.HORIZONTAL_PREFIX + gate.WIDE_PREVIEW_PREFIX + "index.html",
+                     gate.HORIZONTAL_PREFIX + gate.WIDE_PREVIEW_PREFIX + "unexpected.html",
+                     gate.HORIZONTAL_PREFIX + gate.PREVIEW_PREFIX + "index.html",
+                     gate.HORIZONTAL_PREFIX + "config/atmosphere.json", gate.HORIZONTAL_MANIFEST,
+                     "staging/index.html", "console/dashboard/director-registry.enc.json", "scripts/engineering.txt"):
+            self.git("checkout", "-q", "--detach", base)
+            self.git("checkout", candidate, "--", gate.HORIZONTAL_PREFIX)
+            self.write(path, "tampered")
+            bad = self.save("tampered wide promotion")
+            with self.subTest(path=path), self.assertRaises((ValueError, KeyError)):
+                gate.verify_pr(self.repo, base, bad)
+
+    def test_wide_production_rejects_missing_profile_bad_approval_and_stale_base(self):
+        source, staging, base, candidate, record, _ = self.wide_production_candidate()
+        self.git("checkout", "-q", "--detach", base)
+        self.git("checkout", candidate, "--", gate.HORIZONTAL_PREFIX)
+        (self.repo / (gate.HORIZONTAL_PREFIX + gate.WIDE_PREVIEW_PREFIX + "layout.css")).unlink()
+        bad = self.save("incomplete wide profile")
+        with self.assertRaisesRegex(ValueError, "incomplete 1344x448"):
+            gate.verify_pr(self.repo, base, bad)
+        self.git("checkout", "-q", "--detach", base)
+        self.git("checkout", candidate, "--", gate.HORIZONTAL_PREFIX)
+        record["approval"]["manifestDigest"] = "invalid"
+        self.write(gate.WIDE_PRODUCTION_MANIFEST, json.dumps(record))
+        bad = self.save("wide approval mismatch")
+        with self.assertRaisesRegex(ValueError, "manifestDigest mismatch"):
+            gate.verify_pr(self.repo, base, bad)
+        with self.assertRaises(ValueError): gate.verify_pr(self.repo, staging, candidate)
+
+    def test_wide_release_locks_shared_runtime_for_later_promotion(self):
+        source, _, _, candidate, _, _ = self.wide_production_candidate()
+        files = gate.tree(self.repo, candidate)
+        changed = dict(files)
+        path = gate.HORIZONTAL_PREFIX + "config/atmosphere.json"
+        changed[path] = files[gate.HORIZONTAL_PREFIX + gate.WIDE_PREVIEW_PREFIX + "index.html"]
+        with self.assertRaisesRegex(ValueError, "wide production shared runtime"):
+            gate.require_wide_dependency(self.repo, changed)
+        changed = dict(files)
+        changed.pop(gate.HORIZONTAL_PREFIX + gate.WIDE_PREVIEW_PREFIX + "profile.js")
+        with self.assertRaisesRegex(ValueError, "incomplete 1344x448"):
+            gate.require_horizontal_dependency(self.repo, gate.tree(self.repo, source), changed)
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]
