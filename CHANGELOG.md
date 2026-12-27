@@ -1,3 +1,12 @@
+## 1.1.1 — Adaptive Widget Matrix (Stable)
+
+- Proportionally enlarged landscape previews; pairs align vertically to a portrait card including controls, odd last slot stays blank. Responsive sizing, aspect ratios, grouping, filtering and visible-only native Runtime preserved.
+- Accepted Staging promoted to director console through independent PR gate; encrypted registry/key, broadcast and shared Runtime unchanged. Portable snapshot updated.
+
+## 1.1.0 — Isolated 720×360 and stable console
+
+- Approved Atmosphere 720×360 in independent Production prefix and both consoles; existing broadcast unaffected. Physical acceptance of three surfaces confirmed by operator.
+
 ## 1.0.2 — Logo+ Frame Refinement (Stable)
 
 - Two symmetric graphite CSS frame bars connect the Logo+ cabinets visually; same gap and stage, no extra DOM or Runtime, both themes.

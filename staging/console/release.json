@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "runtimeVersion": "0.13.0-alpha",
   "environment": "staging-console",
-  "sourceCommit": "b9d776aa4bde05caf5481f38fb26a31b920c5274",
-  "publicationBaseline": "3eccdc15e6fdf10dbc91f93af0419b85480e5435",
-  "productionRootDigest": "83e84318810aac5047840a6a68cb6d9fcb6300272ae21abea5b66b3f84114381",
+  "sourceCommit": "eacb24c78f8a8901f5eb42451956067f74623d19",
+  "publicationBaseline": "b3777f517b9b57d807f7289610b1cdbff9fdce15",
+  "productionRootDigest": "4a312e45a39b99bd8961cb8269a20d2a508ca3e6941b66822b663b000026b8ea",
   "approval": "not approved for broadcast",
   "files": {
     "assets/backgrounds/kgz/candidates.json": {
@@ -216,7 +216,7 @@
     "dashboard/index.html": {
       "mode": "100644",
       "type": "blob",
-      "sha": "db020300df29749af1e7d22a8bd5f09736d393f5"
+      "sha": "05444f4d32da005a1ef1d5f7ecff9a9a943ac853"
     },
     "dashboard/lab-native.js": {
       "mode": "100644",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "b3777f517b9b57d807f7289610b1cdbff9fdce15",
+  "sourceCommit": "0c0b3ae54243ad964e310e063e24929777b8c71d",
   "files": [
     {
       "path": ".nojekyll",
@@ -466,9 +466,9 @@
     },
     {
       "path": "console/dashboard/index.html",
-      "sha": "db020300df29749af1e7d22a8bd5f09736d393f5",
+      "sha": "c2c4f123e117d380c7e5590dcaf275f4ac8354f4",
       "mode": "100644",
-      "size": 143936
+      "size": 146251
     },
     {
       "path": "console/dashboard/lab-native.js",
@@ -502,7 +502,7 @@
     },
     {
       "path": "console/release.json",
-      "sha": "e4bc7a506e2d3bf38b584da1aeb60ead89cfc6a5",
+      "sha": "31adaa89b44a6d7b84c08cc305ea5c2676bbdaaf",
       "mode": "100644",
       "size": 12525
     },
@@ -1648,9 +1648,9 @@
     },
     {
       "path": "staging/console/dashboard/index.html",
-      "sha": "db020300df29749af1e7d22a8bd5f09736d393f5",
+      "sha": "05444f4d32da005a1ef1d5f7ecff9a9a943ac853",
       "mode": "100644",
-      "size": 143936
+      "size": 146251
     },
     {
       "path": "staging/console/dashboard/lab-native.js",
@@ -1684,7 +1684,7 @@
     },
     {
       "path": "staging/console/release.json",
-      "sha": "4306e7dfbf97008c5334212cb85955ac28300f16",
+      "sha": "b4f95607da66de268d4b4c62deeefee9daf51d84",
       "mode": "100644",
       "size": 12370
     },
@@ -2215,63 +2215,6 @@
       "sha": "8ba033c31e2373389c2861d38ca5936b184a1fa3",
       "mode": "100644",
       "size": 10170
-    }
-  ],
-  "excluded": [
-    {
-      "path": ".github/workflows/dce-publication-pr.yml",
-      "sha": "61e5b37eec80a58c75d471f1baa4a0a34853db70",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": ".github/workflows/weather-snapshot.yml",
-      "sha": "9ceacda8f7cf4d281820f3b6e11501e507f868c7",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "README.md",
-      "sha": "6c053b996700d5b514cc1c6175af85379c3fbc70",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "docs/production-v0.8.6-alpha-trial-20261217.md",
-      "sha": "cea48fdd16ae97f4f27422ab86de488fe3e98382",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "docs/release-protocol.md",
-      "sha": "4d5f8173f1ad5ab5034a7a7f7764ab101d067257",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "docs/startup-browser-check-20261217.md",
-      "sha": "06881b2df87f12f7f2b3a6b49ccbd056e09cba8a",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "docs/startup-optimization.md",
-      "sha": "42d9d32da63cd4615e6c2720a173f05deeef3136",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "scripts/collect-weather.py",
-      "sha": "088d40181be7425fcd53079e0711ef952cab43b1",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "scripts/import-visual-assets.py",
-      "sha": "93daa1698bcf02792dc3774c73f88673b12da13a",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "scripts/release-gate.py",
-      "sha": "3f66c47345e77a654bbe739b97b33d5a22e1b238",
-      "reason": "engineering, source context or existing weather template"
-    },
-    {
-      "path": "scripts/test-startup.cjs",
-      "sha": "b799e9f5f78a1db5a31c80bf4363762de08a427f",
-      "reason": "engineering, source context or existing weather template"
     }
   ]
 }
