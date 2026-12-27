@@ -7,16 +7,16 @@
   "portableRef": "product/portable-1.0.0",
   "defaultBranchAtAudit": "main",
   "snapshotRefs": {
-    "development": "e729fb0d80eb94ae43d5a6882bc7eaf94066f069",
+    "development": "569a2517f2333601e6162900648d206cdce4c1de",
     "main": "cd76e5c7825f3537896a64ccf76c6038b329e6e9",
     "weather-data": "af3a5de8de732bd50dab6ae8f71cd4c151956386",
-    "widgets": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d"
+    "widgets": "d19c758f6d84ec93ba315d5f01294bf6e9f29eab"
   },
   "refNote": "Release snapshot, not live refs; weather-data advances independently.",
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d",
+    "publicationCommit": "d19c758f6d84ec93ba315d5f01294bf6e9f29eab",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -59,6 +59,18 @@
       "status": "approved, published in exact Pages tree",
       "approvedForBroadcast": true,
       "publicationCommit": "3eccdc15e6fdf10dbc91f93af0419b85480e5435"
+    },
+    "wideProduction": {
+      "path": "production/",
+      "entry": "production/widgets/1344x448/atmosphere/index.html",
+      "version": "1.1.1",
+      "runtimeVersion": "0.13.0-alpha",
+      "versionRecord": "production/1344x448-release.json",
+      "acceptedStagingCommit": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d",
+      "sourceCommit": "e729fb0d80eb94ae43d5a6882bc7eaf94066f069",
+      "status": "approved, published in exact Pages tree; physical acceptance operator-reported",
+      "approvedForBroadcast": true,
+      "publicationCommit": "d19c758f6d84ec93ba315d5f01294bf6e9f29eab"
     }
   },
   "widget": {
@@ -67,14 +79,16 @@
       "448x1344",
       "480x1200",
       "480x1440",
-      "720x360"
+      "720x360",
+      "1344x448"
     ],
     "sourceInventory": "docs/widget-registry.json (development)",
     "entries": [
       "widgets/448x1344/atmosphere/index.html",
       "widgets/480x1200/atmosphere/index.html",
       "widgets/480x1440/atmosphere/index.html",
-      "production/widgets/720x360/atmosphere/index.html"
+      "production/widgets/720x360/atmosphere/index.html",
+      "production/widgets/1344x448/atmosphere/index.html"
     ],
     "surfaceGeometry": {
       "logoPlus": {
@@ -98,7 +112,7 @@
         "format": "1344x448",
         "entry": "widgets/1344x448/atmosphere/index.html",
         "stagingPath": "staging/console/widgets/1344x448/atmosphere/",
-        "status": "operator-confirmed physical acceptance on two surfaces; isolated production approved, pending gated publication",
+        "status": "accepted and independently published; isolated Staging retained",
         "acceptedStagingCommit": "b9811ceea22f5a0e28e69b3e96a2d29b6f1c920d",
         "productionManifest": "production/1344x448-release.json"
       }
