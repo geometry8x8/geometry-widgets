@@ -1,0 +1,25 @@
+name: Pin portable 1.1.0 before stable 1.1.1
+on:
+  push:
+    branches: ['ci/pin-portable-before-1.1.1']
+permissions:
+  contents: write
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Archive prior exact portable commit without changing any branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "geometry8x8/geometry-widgets"
+          test "$GITHUB_REF" = "refs/heads/ci/pin-portable-before-1.1.1"
+          test "$(git ls-remote --heads origin refs/heads/product/portable-1.0.0 | awk '{print $1}')" = "83e293e0144d7decafb5bc8cb689b91074d3c506"
+          tag="archive/2026-12-27/portable-1.1.0-baseline"
+          actual="$(git ls-remote --tags origin "refs/tags/$tag" | awk '{print $1}')"
+          if [ -z "$actual" ]; then git push origin "83e293e0144d7decafb5bc8cb689b91074d3c506:refs/tags/$tag"; fi
+          test "$(git ls-remote --tags origin "refs/tags/$tag" | awk '{print $1}')" = "83e293e0144d7decafb5bc8cb689b91074d3c506"
+          echo "Verified prior portable snapshot $tag 83e293e0144d7decafb5bc8cb689b91074d3c506"
