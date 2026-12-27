@@ -1,0 +1,47 @@
+name: Finalize completed 1.1.0 archive
+on:
+  push:
+    branches: ['ci/finalize-archive-1.1.0']
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Archive completed documentation and one-shot cleanup refs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/ci/finalize-archive-1.1.0"
+          test "$GITHUB_REPOSITORY" = "geometry8x8/geometry-widgets"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52142773999" --jq '.conclusion' | grep -qx success
+          gh api "repos/$GITHUB_REPOSITORY/pulls/61" --jq '.merged and .head.sha == "d4d19a17525474346c48801d222008a941c65ee6"' | grep -qx true
+          git fetch --no-tags origin
+          archive_exact() {
+            local b="$1" s="$2" t="archive/2026-12-27/$1" current
+            case "$b" in main|development|widgets|weather-data|product/portable-1.0.0) exit 1;; esac
+            test "$(git ls-remote --heads origin "refs/heads/$b" | awk '{print $1}')" = "$s"
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[] | .head.ref, .base.ref' > "$RUNNER_TEMP/open-refs"
+            if grep -Fxq "$b" "$RUNNER_TEMP/open-refs"; then exit 1; fi
+            for p in main development widgets weather-data product/portable-1.0.0; do
+              if git merge-base --is-ancestor "$s" "origin/$p"; then echo "reachable $b $p"; else echo "archive needed $b $p"; fi
+            done
+            current="$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')"
+            if [ -z "$current" ]; then git push origin "$s:refs/tags/$t"; fi
+            test "$(git ls-remote --tags origin "refs/tags/$t" | awk '{print $1}')" = "$s"
+            git push --force-with-lease="refs/heads/$b:$s" origin ":refs/heads/$b"
+            test -z "$(git ls-remote --heads origin "refs/heads/$b")"
+            echo "ARCHIVED AND DELETED $b $s"
+          }
+          archive_exact "ci/archive-stable-1.1.0" "2e45651f4ca1a3dd193408f3fb62768cf0b78452"
+          archive_exact "docs/finish-console-1.1.0" "d4d19a17525474346c48801d222008a941c65ee6"
+          # All other operations completed, archive this one-shot orchestration itself before removing its ref.
+          archive_exact "ci/finalize-archive-1.1.0" "$GITHUB_SHA"
+          
