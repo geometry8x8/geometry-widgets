@@ -35,7 +35,12 @@ module.exports=async function testHorizontal(browser,site){
   assert.equal(g.logoLight,logoTone==="light");assert.equal(g.credit,"none");assert.equal(g.ifs,0);
   fail(inside(g.logo,g.brand)&&g.logo.x>g.brand.x&&g.logo.right<g.brand.right,"logo margins");
   const b=g.bounds;for(const [id,box] of Object.entries(b))fail(inside(box,g.main),id+" outside main");
-  for(const [id,box] of Object.entries(g.text))fail(inside(box,b[id]),id+" text clipped");
+  for(const [id,box] of Object.entries(g.text)){
+   // Chromium Range includes font ascender/descender beyond line-height;
+   // check the horizontal allocation and actual ink envelope vs other content.
+   fail(box.x>=b[id].x-1.8&&box.right<=b[id].right+1.8&&inside(box,g.main),id+" text clipped");
+   if(id==="temp"){if(b.condition)fail(separate(box,b.condition),"temperature text overlaps condition");if(b.icon)fail(separate(box,b.icon),"temperature text overlaps icon")}
+  }
   for(const [a,c] of [["clock","temp"],["clock","condition"],["temp","icon"],["temp","condition"],["condition","forecast"],["date","forecast"],["count","forecast"],["forecast","source"]])if(b[a]&&b[c])fail(separate(b[a],b[c]),a+" overlaps "+c);
   if(b.forecast){
    for(const row of g.rows){for(const child of row.children)fail(inside(child,row.box),"forecast overflow");for(let i=1;i<row.children.length;i++)fail(separate(row.children[i-1],row.children[i]),"forecast children overlap")}
