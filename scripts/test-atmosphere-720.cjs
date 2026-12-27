@@ -24,7 +24,7 @@ module.exports=async function testHorizontal(browser,site){
    const ids=["location","clock","date","temp","condition","icon","count","forecast","source"].filter(id=>visible(el(id)));
    const bounds=Object.fromEntries(ids.map(id=>[id,rect(el(id))]));
    const textBounds=id=>{const range=document.createRange();range.selectNodeContents(el(id));return rect(range)};
-   return {stage:rect(s),brand:rect(b),main:rect(m),brandW:b.offsetWidth,mainW:m.offsetWidth,stageW:s.offsetWidth,stageH:s.offsetHeight,logo:rect(l),logoSrc:l.currentSrc,logoLoaded:l.complete&&l.naturalWidth>0,logoLight:b.classList.contains("light"),credit:getComputedStyle(el("assetCredit")).display,rows:r.map(e=>({box:rect(e),children:[...e.children].filter(visible).map(rect)})),separator:getComputedStyle(r[1],"::before").top,bounds,text:Object.fromEntries(["temp","condition","date"].filter(id=>ids.includes(id)).map(id=>[id,textBounds(id)])),countdown:m.getAttribute("data-countdown"),provider:el("sourceLink").textContent,ifs:document.querySelectorAll("iframe").length};
+   return {stage:rect(s),brand:rect(b),main:rect(m),brandW:b.offsetWidth,mainW:m.offsetWidth,stageW:s.offsetWidth,stageH:s.offsetHeight,logo:rect(l),logoSrc:l.currentSrc,logoLoaded:l.complete&&l.naturalWidth>0,logoLight:b.classList.contains("light"),credit:getComputedStyle(el("assetCredit")).display,rows:r.map(e=>({box:rect(e),children:[...e.children].filter(visible).map(rect)})),separator:getComputedStyle(r[1],"::before").top,bounds,text:Object.fromEntries(["temp","condition","date"].filter(id=>ids.includes(id)).map(id=>[id,textBounds(id)])),countdown:m.getAttribute("data-countdown"),provider:el("sourceLink").textContent,sourceTime:el("sourceTime").textContent,sourcePrefix:getComputedStyle(el("sourceTime"),"::before").content,ifs:document.querySelectorAll("iframe").length};
   },{hostSelector});
   assert.ok(g,caseName); const fail=(x,msg)=>assert.ok(x,caseName+" "+msg+" "+JSON.stringify(g));
   const inside=(a,b,t=1.8)=>a.x>=b.x-t&&a.y>=b.y-t&&a.right<=b.right+t&&a.bottom<=b.bottom+t;
@@ -34,7 +34,7 @@ module.exports=async function testHorizontal(browser,site){
   fail(g.logoLoaded&&g.logoSrc.endsWith(logoTone==="light"?"/logo-dark.svg":"/logo-white.svg"),"original vertical logo");
   assert.equal(g.logoLight,logoTone==="light");assert.equal(g.credit,"none");assert.equal(g.ifs,0);
   fail(inside(g.logo,g.brand)&&g.logo.x>g.brand.x&&g.logo.right<g.brand.right,"logo margins");
-  const b=g.bounds;for(const [id,box] of Object.entries(b))fail(inside(box,g.main),id+" outside main");
+  const scale=g.stage.w/g.stageW;const b=g.bounds;for(const [id,box] of Object.entries(b))fail(inside(box,g.main),id+" outside main");
   for(const [id,box] of Object.entries(g.text)){
    // Chromium Range includes font ascender/descender beyond line-height;
    // check the horizontal allocation and actual ink envelope vs other content.
@@ -46,7 +46,11 @@ module.exports=async function testHorizontal(browser,site){
    for(const row of g.rows){for(const child of row.children)fail(inside(child,row.box),"forecast overflow");for(let i=1;i<row.children.length;i++)fail(separate(row.children[i-1],row.children[i]),"forecast children overlap")}
    if(g.countdown==="no"){fail(Number.parseFloat(g.separator)===14,"forecast dividers touch");fail(Math.abs(g.rows[0].box.y-g.rows[1].box.y)<1.5,"forecast not horizontal");}
   }
-  if(live){fail(!!b.source&&/MET Norway/i.test(g.provider),"provider absent");fail(b.source.right>g.main.right-g.main.w/3&&b.source.bottom>g.main.bottom-g.main.h/4,"provider position");}
+  fail(!!b.source&&/MET Norway/i.test(g.provider),"provider absent");fail(b.source.right>g.main.right-g.main.w/3&&b.source.bottom>g.main.bottom-22*scale,"provider position");
+  if(live)fail(/Обновлено/.test(g.sourceTime),"live freshness absent");
+  else fail(!g.sourceTime&&/Демо/.test(g.sourcePrefix),"demo source must not imply freshness");
+  if(b.forecast)fail(b.forecast.bottom>g.main.bottom-30*scale,"forecast lower gap");
+  if(b.count){fail(b.count.h/scale>=130,"countdown size");fail(separate(b.count,b.source),"countdown overlaps provider");}
  }
  async function open(params,name,live=false){
   const q=new URLSearchParams({tz:"Asia/Bishkek",location:"Бишкек",at:"2027-01-20T06:00:00Z",clock:"segment",logoTone:"dark",...params});
