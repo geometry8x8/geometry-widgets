@@ -214,7 +214,7 @@
     },
     "dashboard/index.html": {
       "mode": "100644",
-      "sha": "b538070146ee1dd22d0a664d05aceba614c33cba",
+      "sha": "82eeb06f49dbe188aadda05eb56d78c4caa450b8",
       "type": "blob"
     },
     "dashboard/lab-native.js": {
@@ -224,7 +224,7 @@
     },
     "dashboard/native-host.js": {
       "mode": "100644",
-      "sha": "9ca3d940584357fc1c92c4b88b5653bda770fb84",
+      "sha": "de984456252bee64e287fd867b6a0de9eb3efebc",
       "type": "blob"
     },
     "events/registry.json": {
@@ -294,17 +294,17 @@
     },
     "widgets/1344x448/atmosphere/README.md": {
       "mode": "100644",
-      "sha": "fd1e783c9adf575af4611e1a6bacae6cd174735b",
+      "sha": "42ed894d61989c7d4b96f127aa385034889d737a",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "485fc08b5b5032bdc45923637529f8ce007e5dc8",
+      "sha": "f5f9cf46791d412855c27f6d842d434eac0322ee",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/layout.css": {
       "mode": "100644",
-      "sha": "0c566572d6201b976c4677534635ee5f7b103ff9",
+      "sha": "d7e88a76195ba010e320e2289822eacb3f907064",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/logo-dark.svg": {
@@ -433,10 +433,10 @@
       "type": "blob"
     }
   },
-  "protectedTreeDigest": "cd4d8f4578a049607154191660acab515992c4707e6d8e1fa409ad77e9107f22",
-  "publicationBaseline": "c2acddaccb4da0714c4770e77900412ddfa37f8a",
+  "protectedTreeDigest": "61c8fa6670a1fe91414a3a1b791c9dc37d7144975cef6814184a1d0d8bef4dae",
+  "publicationBaseline": "41a0eee3ecb0ffd667ada247c3ea69c55f1f3617",
   "runtimeVersion": "0.13.0-alpha",
   "schemaVersion": 1,
-  "sourceCommit": "7ee8758e9748d1c2ae895660e49091bf72fa5999",
-  "version": "1.2.0"
+  "sourceCommit": "b485ac460a95cf7cea259f82abf3badb91bbe20d",
+  "version": "1.2.1"
 }
