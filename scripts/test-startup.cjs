@@ -56,7 +56,7 @@ function run(root, storage={}, opts={}){
  const q=win.DCEInspect?.(), text=id=>doc.getElementById(id).textContent;
  return {track,reqs,errors,date:text('date'),temperature:text('temp'),forecast:[text('f1'),text('f2')],clock:doc.getElementById('clock').getAttribute('data-clock-value'),inspect:q,weatherVisible:!doc.getElementById('weather').classList.contains('hidden'),forecastVisible:!doc.getElementById('forecast').classList.contains('hidden'),storage,
   countdownText:['days','hours','minutes'].map(unit=>text(unit)+' '+text(unit+'Label')),
-  effectGeometry, effect:effectScene?.().effect,
+  effectGeometry, effect:effectScene?.().effect, fireworksMinute:effectScene?.().fireworksMinute, light:effectScene?.().light,
   zoom:doc.getElementById('stage').style['--zoom'],
   countdownShift:doc.getElementById('main').style['--countdown-shift']};
 }
@@ -99,6 +99,27 @@ function testCountdown(root, format){
  assert(!boundary.inspect.countdown);
  console.log('PASS',format,'Russian countdown forms, leading zeros and live transitions');
 }
+function testFireworksDay(root,format){
+ const newYear=Date.UTC(2026,11,31,18),cases=[
+  [-1,"night","",false], [0,"night","fireworks",0],
+  [4*60000+59000,"night","fireworks",4], [5*60000,"night","fireworks",5],
+  [20*60000,"night","fireworks",20], [60*60000,"night","fireworks",60],
+  [360*60000,"dawn","fireworks",360], [720*60000,"day","fireworks",720],
+  [1080*60000,"sunset","fireworks",1080], [1439*60000+59000,"night","fireworks",1439],
+  [1440*60000,"night","",false]];
+ for(const [delta,light,effect,minute] of cases){
+  const at=new Date(newYear+delta).toISOString();
+  const r=run(root,{}, {format,preview:'&preview=1&light='+light+'&at='+encodeURIComponent(at)});
+  assert.equal(r.effect,effect,format+' '+at);
+  assert.equal(r.light,light,format+' '+at);
+  if(minute!==false)assert.equal(r.fireworksMinute,minute,format+' '+at);
+  assert.equal(r.errors.length,0,r.errors.join('|'));
+ }
+ const rollover=run(root,{}, {format,now:newYear+86400000-1000,limit:3000});
+ assert.equal(rollover.effect,"");
+ assert.equal(rollover.inspect.scene,"new-year");
+ console.log('PASS',format,'24h fireworks, day/night, continuous minute and midnight rollover');
+}
 const roots=process.argv.slice(2);if(!roots.length)roots.push('.');
 for(const root of roots){
  const optimized=fastBackground(root);
@@ -122,6 +143,7 @@ for(const root of roots){
  const registry=JSON.parse(fs.readFileSync(root+'/docs/widget-registry.json','utf8'));
  for(const widget of registry.widgets.filter(item=>item.id==='atmosphere')){
   testCountdown(root,widget.resolution.width+'x'+widget.resolution.height);
+  testFireworksDay(root,widget.resolution.width+'x'+widget.resolution.height);
  }
  for(const [format,sceneHeight,shift,balykchy] of [['480x1200',960,'103px',false],['480x1440',1200,'129px',true]]){
   if(!fs.existsSync(root+'/widgets/'+format+'/atmosphere/index.html'))continue;

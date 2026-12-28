@@ -4,6 +4,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("gate", Path(__file__).with_name("release-gate.py"))
@@ -347,6 +348,48 @@ class Gates(unittest.TestCase):
         stable = self.save("unapproved director before production")
         with self.assertRaisesRegex(ValueError,"differs from director profile"):
             gate.director_manifest(self.repo,stable,production)
+
+    def test_exact_ny24_staging_trial_keeps_approved_production(self):
+        old_source, _, _, production, _, _ = self.wide_production_candidate()
+        self.git("checkout", "-q", "--detach", old_source)
+        self.write(gate.CONSOLE_STAGE_HOST, "accepted native host")
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.2.1-rc.2","runtimeVersion":"0.8.6-alpha"}')
+        rc = self.save("previous accepted rc")
+        def stage(src, base):
+            self.git("checkout", "-q", "--detach", base)
+            m = gate.console_manifest(self.repo, src, base)
+            for path, item in m["files"].items():
+                self.write(gate.CONSOLE_PREFIX + path, gate.blob(self.repo, item))
+            self.write(gate.CONSOLE_MANIFEST, json.dumps(m))
+            return self.save("staging trial")
+        previous = stage(rc, production)
+        self.assertEqual(gate.verify_pr(self.repo, production, previous)["kind"], "staging")
+        self.git("checkout", "-q", "--detach", rc)
+        self.write("config/atmosphere.json", '{"version":"0.13.1-alpha"}')
+        self.write(gate.CONSOLE_METADATA, '{"schemaVersion":1,"version":"1.2.2-rc.1","runtimeVersion":"0.13.1-alpha"}')
+        self.write("dashboard/index.html", "new year trial dashboard")
+        trial = self.save("ny24 source")
+        allowed = {p: e["sha"] for p,e in gate.tree(self.repo,trial).items()
+                   if p in {"config/atmosphere.json","dashboard/index.html"}}
+        self.write("dashboard/lab-native.js", "unapproved extra scope")
+        bad = self.save("changed unapproved artifact")
+        with patch.multiple(gate,NY24_BASE_SOURCE=rc,NY24_TRIAL_BLOBS=allowed):
+            candidate = stage(trial, previous)
+            self.assertEqual(gate.verify_pr(self.repo,previous,candidate)["kind"],"staging")
+            with self.assertRaisesRegex(ValueError,"exact authorized asset blobs"):
+                gate.verify_pr(self.repo,previous,stage(bad,previous))
+            self.git("checkout","-q","--detach",previous)
+            self.git("checkout",candidate,"--",gate.CONSOLE_PREFIX)
+            self.write(gate.HORIZONTAL_PREFIX+"config/atmosphere.json","unauthorized Production")
+            mixed=self.save("mixed scope")
+            with self.assertRaisesRegex(ValueError,"outside isolated staging scope"):
+                gate.verify_pr(self.repo,previous,mixed)
+            with self.assertRaises(ValueError):
+                gate.wide_production_manifest(self.repo,trial,candidate,candidate)
+            with self.assertRaises(ValueError):
+                gate.require_horizontal_dependency(self.repo,gate.tree(self.repo,trial),gate.tree(self.repo,candidate))
+        with self.assertRaisesRegex(ValueError,"exact previous accepted Staging source"):
+            gate.verify_pr(self.repo,previous,candidate)
 
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)

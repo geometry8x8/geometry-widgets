@@ -7,9 +7,9 @@ function geometry(format){if(format==="448x1344")return logoPlus;var size=String
 function configurePreview(host,format){var profile=geometry(format);host.dataset.surfaceGeometry=profile.type;return profile;}
 function create(base,previewVersion){base=new URL(base,d.baseURI).href;var resources=w.DCEResources.create(48),loaded=null,templates=new Map(),stylesheets=new Map(),closed=false,services=null,active=new Set();
 // Non-async dynamic classic scripts download concurrently, but execute in insertion order.
-function load(){if(!loaded)loaded=Promise.all(scripts.map(function(path){return new Promise(function(resolve,reject){var s=d.createElement("script");s.async=false;s.src=base+path+"?v=0.13.0-alpha";s.onload=resolve;s.onerror=function(){s.remove();reject(Error(path));};d.head.append(s);});}));return loaded;}
+function load(){if(!loaded)loaded=Promise.all(scripts.map(function(path){return new Promise(function(resolve,reject){var s=d.createElement("script");s.async=false;s.src=base+path+"?v=0.13.1-alpha";s.onload=resolve;s.onerror=function(){s.remove();reject(Error(path));};d.head.append(s);});}));return loaded;}
 // Profile layout and markup are versioned independently of the pinned shared runtime.
-function assetURL(path){return base+path+"?v="+(path.startsWith("widgets/1344x448/")&&previewVersion?encodeURIComponent(previewVersion):"0.13.0-alpha");}
+function assetURL(path){return base+path+"?v="+(path.startsWith("widgets/1344x448/")&&previewVersion?encodeURIComponent(previewVersion):"0.13.1-alpha");}
 // These two canonical stylesheets have no URL/import dependencies. Share parsed sheets
 // across shadow roots; use normal link loading on browsers without constructable sheets.
 function stylesheet(path){if(!w.CSSStyleSheet||!w.ShadowRoot||!("adoptedStyleSheets" in w.ShadowRoot.prototype)||!w.CSSStyleSheet.prototype.replace)return Promise.resolve(null);if(!stylesheets.has(path)){var p=fetch(assetURL(path)).then(function(r){if(!r.ok)throw Error(path);return r.text();}).then(function(css){if(/url\s*\(|@import/i.test(css))return null;var sheet=new w.CSSStyleSheet();return sheet.replace(css);}).catch(function(){return null;});stylesheets.set(path,p);}return stylesheets.get(path);}
