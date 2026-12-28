@@ -1,28 +1,30 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-28-ny24-staging-1.2.2-rc.1",
+  "contextRevision": "2026-12-28-ny24-production-1.2.2",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
   "portableRef": "product/portable-1.0.0",
   "defaultBranchAtAudit": "main",
   "snapshotRefs": {
-    "development": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
-    "main": "cd76e5c7825f3537896a64ccf76c6038b329e6e9",
+    "development": "cbdb51fb2ff594d6ec695341c1ccbaac1f162cbe",
+    "main": "2e40421d265e8a4f56b92dd4883ddb024b2c43f4",
     "weather-data": "af3a5de8de732bd50dab6ae8f71cd4c151956386",
-    "widgets": "1addca9b4bad17361e41dee08f9facdf88bfb4f6"
+    "widgets": "f9e9ea682e844f091907ec8ea4c68942ab619e76"
   },
   "refNote": "Release snapshot, not live refs; weather-data advances independently.",
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "1addca9b4bad17361e41dee08f9facdf88bfb4f6",
+    "publicationCommit": "f9e9ea682e844f091907ec8ea4c68942ab619e76",
     "production": {
       "path": "",
-      "version": "0.9.2-alpha",
+      "version": "0.9.3-alpha",
       "versionRecord": "release/approval.json",
-      "sourceCommit": "8b1ffa76338b0e2d82fb2f64e002b77911549595",
-      "approvedForBroadcast": true
+      "sourceCommit": "2e40421d265e8a4f56b92dd4883ddb024b2c43f4",
+      "approvedForBroadcast": true,
+      "acceptedStagingCommit": "2b55939ba60cf66bb6ccc9b77f62dc32bf87cea2",
+      "publicationCommit": "c91d0c5280dc8b2a8af4def407f80660fb51345d"
     },
     "stagingRuntime": {
       "path": "staging/",
@@ -38,50 +40,58 @@
       "versionRecord": "staging/console/release.json",
       "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
       "publicationCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
-      "status": "24-hour New Year trial; published Staging only, pending operator acceptance",
+      "status": "accepted by operator; retained independently",
       "trial": {
         "scope": "all five Atmosphere formats",
         "startLocal": "01-01T00:00:00",
         "endLocal": "01-02T00:00:00",
         "allLightPhases": true,
-        "productionApproved": false
+        "productionApproved": true
       }
     },
     "directorConsole": {
       "path": "console/dashboard/",
-      "version": "1.2.1",
-      "runtimeVersion": "0.13.0-alpha",
+      "version": "1.2.2",
+      "runtimeVersion": "0.13.1-alpha",
       "versionRecord": "console/release.json",
-      "sourceCommit": "b485ac460a95cf7cea259f82abf3badb91bbe20d",
+      "sourceCommit": "cbdb51fb2ff594d6ec695341c1ccbaac1f162cbe",
       "registryEnvelope": "console/dashboard/director-registry.enc.json",
       "approval": "not approved for broadcast",
-      "publicationCommit": "86e1ba4c4eadae6cf086b60c3af772068db1d361",
-      "acceptedStagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
+      "publicationCommit": "f9e9ea682e844f091907ec8ea4c68942ab619e76",
+      "acceptedStagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
       "nativeHost": "console/dashboard/native-host.js"
     },
     "horizontalProduction": {
       "path": "production/",
       "entry": "production/widgets/720x360/atmosphere/index.html",
-      "version": "1.1.0",
-      "runtimeVersion": "0.13.0-alpha",
+      "version": "1.2.2",
+      "runtimeVersion": "0.13.1-alpha",
       "versionRecord": "production/release.json",
-      "acceptedStagingCommit": "16ba6fd18fa1407de941f23f2af865b9064b3d2c",
-      "sourceCommit": "1405e97daeacfd0d8548bf3037504262eb25ccd1",
-      "status": "approved, published in exact Pages tree",
+      "acceptedStagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
+      "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
+      "status": "approved; joint horizontal Production exact shared runtime",
       "approvedForBroadcast": true,
-      "publicationCommit": "3eccdc15e6fdf10dbc91f93af0419b85480e5435"
+      "publicationCommit": "b71753b2c7a834e9f9ff2cd38007857ff56b2885"
     },
     "wideProduction": {
       "path": "production/",
       "entry": "production/widgets/1344x448/atmosphere/index.html",
-      "version": "1.2.1",
-      "runtimeVersion": "0.13.0-alpha",
+      "version": "1.2.2",
+      "runtimeVersion": "0.13.1-alpha",
       "versionRecord": "production/1344x448-release.json",
-      "acceptedStagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
-      "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
-      "status": "approved, published in exact Pages tree; physical acceptance operator-reported; public URL/browser geometry verified",
+      "acceptedStagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
+      "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
+      "status": "approved; joint horizontal Production exact shared runtime",
       "approvedForBroadcast": true,
-      "publicationCommit": "41a0eee3ecb0ffd667ada247c3ea69c55f1f3617"
+      "publicationCommit": "b71753b2c7a834e9f9ff2cd38007857ff56b2885"
+    },
+    "legacyNy24Staging": {
+      "path": "staging/legacy-ny24/",
+      "version": "0.9.3-alpha",
+      "versionRecord": "staging/legacy-ny24/release.json",
+      "sourceCommit": "2e40421d265e8a4f56b92dd4883ddb024b2c43f4",
+      "publicationCommit": "2b55939ba60cf66bb6ccc9b77f62dc32bf87cea2",
+      "status": "physically accepted legacy patch; retained independently"
     }
   },
   "widget": {
@@ -131,8 +141,8 @@
         "format": "1344x448",
         "entry": "widgets/1344x448/atmosphere/index.html",
         "stagingPath": "staging/console/widgets/1344x448/atmosphere/",
-        "status": "1.2.1-rc.2 accepted and independently published; isolated Staging retained",
-        "acceptedStagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
+        "status": "1.2.2-rc.1 accepted and jointly promoted; Staging retained",
+        "acceptedStagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
         "productionManifest": "production/1344x448-release.json"
       }
     ]

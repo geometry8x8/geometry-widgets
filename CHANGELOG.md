@@ -1,3 +1,8 @@
+## 1.2.2 — New Year 24-hour fireworks (Stable)
+
+- Accepted all five physical formats; separate old Runtime 0.9.3-alpha patch for three portrait formats and 0.13.1-alpha for the two horizontal formats. Same permanent URLs, shared dependencies and weather configuration preserved.
+- Independent director release 1.2.2 Stable with unchanged encrypted registry/key. All-day New Year phase from 00:00 January 1 to 00:00 January 2 includes daytime.
+
 ## 1.2.2-rc.1 — New Year 24-hour trial (Staging only)
 
 - Shared event lasts all January 1 (local), across all five formats and light phases; intensity decreases after 5/20 minutes and never resets each hour.
