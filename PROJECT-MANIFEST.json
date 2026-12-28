@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-28-wide-brand-panel-1.2.1",
+  "contextRevision": "2026-12-28-ny24-staging-1.2.2-rc.1",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
   "portableRef": "product/portable-1.0.0",
   "defaultBranchAtAudit": "main",
   "snapshotRefs": {
-    "development": "b485ac460a95cf7cea259f82abf3badb91bbe20d",
+    "development": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
     "main": "cd76e5c7825f3537896a64ccf76c6038b329e6e9",
     "weather-data": "af3a5de8de732bd50dab6ae8f71cd4c151956386",
-    "widgets": "86e1ba4c4eadae6cf086b60c3af772068db1d361"
+    "widgets": "1addca9b4bad17361e41dee08f9facdf88bfb4f6"
   },
   "refNote": "Release snapshot, not live refs; weather-data advances independently.",
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "86e1ba4c4eadae6cf086b60c3af772068db1d361",
+    "publicationCommit": "1addca9b4bad17361e41dee08f9facdf88bfb4f6",
     "production": {
       "path": "",
       "version": "0.9.2-alpha",
@@ -26,18 +26,26 @@
     },
     "stagingRuntime": {
       "path": "staging/",
-      "version": "0.13.0-alpha",
+      "version": "0.13.1-alpha",
       "versionRecord": "staging/release.json",
-      "sourceCommit": "3ef7b3f6baecc7847669cee969c381b64cb06301"
+      "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
+      "publicationCommit": "1addca9b4bad17361e41dee08f9facdf88bfb4f6"
     },
     "stagingConsole": {
       "path": "staging/console/dashboard/",
-      "version": "1.2.1-rc.2",
-      "runtimeVersion": "0.13.0-alpha",
+      "version": "1.2.2-rc.1",
+      "runtimeVersion": "0.13.1-alpha",
       "versionRecord": "staging/console/release.json",
-      "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
-      "publicationCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
-      "status": "accepted by operator; retained independently"
+      "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
+      "publicationCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
+      "status": "24-hour New Year trial; published Staging only, pending operator acceptance",
+      "trial": {
+        "scope": "all five Atmosphere formats",
+        "startLocal": "01-01T00:00:00",
+        "endLocal": "01-02T00:00:00",
+        "allLightPhases": true,
+        "productionApproved": false
+      }
     },
     "directorConsole": {
       "path": "console/dashboard/",

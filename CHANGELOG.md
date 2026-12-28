@@ -1,3 +1,8 @@
+## 1.2.2-rc.1 — New Year 24-hour trial (Staging only)
+
+- Shared event lasts all January 1 (local), across all five formats and light phases; intensity decreases after 5/20 minutes and never resets each hour.
+- Runtime 0.13.1-alpha with fresh cache keys; Production and director remain pinned.
+
 ## 1.2.1 — Wide Brand Panel (Stable)
 
 - Atmosphere 1344×448: 192×448 left brand panel, 1152×448 information area; same frame and permanent HUIDU URLs for two accepted surfaces.
