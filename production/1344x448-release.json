@@ -1,15 +1,14 @@
 {
-  "acceptedStageDigest": "8c01f4e9c6be2ba6d55fcf710b4cc207260c526ae31e63c13d7311385d53ef9e",
+  "acceptedStageDigest": "d3a4bdb2a615f294f60fd406082ba3a10a1cf8bcaeec127ff2f2d7f52f534fdf",
   "approval": {
-    "approvedAt": "2026-12-28T03:12:41+06:00",
+    "approvedAt": "2026-12-28T21:47:15+06:00",
     "approvedBy": "Geometry operator Aleksei Polovinkin",
     "evidence": [
-      "Operator accepted Staging 1.2.1-rc.2 visually and explicitly authorized isolated 1344x448 Production and DCE 1.2.1 Stable (2026-12-28 03:12 Asia/Bishkek).",
-      "Operator confirmed testing both real LED surfaces with the 192x448 geometry at 2026-12-28 03:14 Asia/Bishkek; firmware, test duration and device details not independently provided.",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52170646306",
-      "https://github.com/geometry8x8/geometry-widgets/pull/85",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52171384606",
-      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52171444836"
+      "Operator explicitly confirmed physical Staging tests on real LED/HUIDU surfaces for all five formats at 2026-12-28 21:46 Asia/Bishkek; hardware/firmware/test duration not independently supplied.",
+      "Operator separately authorized Production and DCE 1.2.2 with narrow PR barrier at 21:47 Asia/Bishkek.",
+      "https://github.com/geometry8x8/geometry-widgets/actions/runs/52324140781",
+      "https://github.com/geometry8x8/geometry-widgets/pull/92",
+      "https://github.com/geometry8x8/geometry-widgets/pull/97"
     ],
     "gates": {
       "G1": "pass",
@@ -17,24 +16,24 @@
       "G3": "pass",
       "G4": "pass"
     },
-    "manifestDigest": "e848c19c2dbae97cdf676f309a77e774766cdde2e09df03412b3e2dfb7910d6c",
-    "previousProductionCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
+    "manifestDigest": "0df5603deadc081ca92c6dbd1052e5b625ceda8658ae6aca81309b2def38c807",
+    "previousProductionCommit": "2b55939ba60cf66bb6ccc9b77f62dc32bf87cea2",
     "schemaVersion": 1,
-    "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
-    "stagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
+    "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
+    "stagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
     "status": "approved",
-    "version": "1.2.1"
+    "version": "1.2.2"
   },
   "environment": "production-wide-1344x448",
   "files": {
     "widgets/1344x448/atmosphere/README.md": {
       "mode": "100644",
-      "sha": "42ed894d61989c7d4b96f127aa385034889d737a",
+      "sha": "de09a738df50060897fb0e591d527d375a33680c",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/index.html": {
       "mode": "100644",
-      "sha": "f5f9cf46791d412855c27f6d842d434eac0322ee",
+      "sha": "100ee760c88693852a3e43b867f45ecfa8fbd012",
       "type": "blob"
     },
     "widgets/1344x448/atmosphere/layout.css": {
@@ -58,9 +57,9 @@
       "type": "blob"
     }
   },
-  "previousProductionCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
-  "protectedTreeDigest": "140143e8542e993c2116a27dab07ca0257500aa1210a68e4258755e1cc1d2c9d",
-  "runtimeVersion": "0.13.0-alpha",
+  "previousProductionCommit": "2b55939ba60cf66bb6ccc9b77f62dc32bf87cea2",
+  "protectedTreeDigest": "e440bdc1cca2e542dd1bf3acff406789931d619ec2159875935ee1153782292c",
+  "runtimeVersion": "0.13.1-alpha",
   "schemaVersion": 1,
   "sharedFiles": {
     "assets/backgrounds/kgz/candidates.json": {
@@ -190,7 +189,7 @@
     },
     "components/atmosphere/effects.js": {
       "mode": "100644",
-      "sha": "3c53b04a4b943116ada76f5f8000a4874ae36b6f",
+      "sha": "47d9b38abbb620c745081df3c081483dc08de665",
       "type": "blob"
     },
     "components/atmosphere/fireworks.js": {
@@ -210,7 +209,7 @@
     },
     "config/atmosphere.json": {
       "mode": "100644",
-      "sha": "32be76885b23971c8fc6c01779205437be850cb9",
+      "sha": "bc507397205ef2265289374e421d03c97c62ecd0",
       "type": "blob"
     },
     "config/locales/ru.json": {
@@ -220,7 +219,7 @@
     },
     "config/test-scenarios.json": {
       "mode": "100644",
-      "sha": "9fba491bd5a9a4830a7906f479668c9b18a7daf7",
+      "sha": "d30e8592103dc6cc3827895c3112a1024a429767",
       "type": "blob"
     },
     "config/weather-effects.json": {
@@ -240,7 +239,7 @@
     },
     "core/atmosphere-player.js": {
       "mode": "100644",
-      "sha": "1adc2ffd596e5e89ab25f53178add2b8bc5741da",
+      "sha": "80e45a1213bfe60247813e1ccd050ba738fd8156",
       "type": "blob"
     },
     "core/atmosphere-rules.js": {
@@ -250,7 +249,7 @@
     },
     "core/native-host.js": {
       "mode": "100644",
-      "sha": "bef0a2e5586455d6bb00df9550dc899134712682",
+      "sha": "a8afb2ad438f6fe0736837f72698f1e69aeba598",
       "type": "blob"
     },
     "core/shared-resources.js": {
@@ -270,7 +269,7 @@
     },
     "events/registry.json": {
       "mode": "100644",
-      "sha": "1f4f00f25322685b7f9b8dbc58d812aec0011c38",
+      "sha": "1166e79e46a5645307603d9b549f6909df50c11d",
       "type": "blob"
     },
     "licenses/atmosphere-assets.md": {
@@ -290,7 +289,7 @@
     },
     "services/diagnostics/test-model.js": {
       "mode": "100644",
-      "sha": "23e06dea3b63d319afa7dafa52a0ffa6e1f96ddd",
+      "sha": "6a6f15458e82cb84d97d378198277fb1df980872",
       "type": "blob"
     },
     "services/time/index.js": {
@@ -334,7 +333,7 @@
       "type": "blob"
     }
   },
-  "sourceCommit": "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5",
-  "stagingCommit": "c43d286ef2f894b6757f96c42a2f03fa98334b83",
-  "version": "1.2.1"
+  "sourceCommit": "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b",
+  "stagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
+  "version": "1.2.2"
 }
