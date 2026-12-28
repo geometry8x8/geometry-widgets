@@ -1,22 +1,25 @@
 {
-  "schemaVersion": 1,
-  "version": "0.9.2-alpha",
-  "sourceCommit": "8b1ffa76338b0e2d82fb2f64e002b77911549595",
-  "stagingCommit": "f628f8e47665c398cf51558c353b104a3eaba181",
-  "previousProductionCommit": "6a2804e2a1609dea2b9b03e916d1c0d211afa6ad",
-  "manifestDigest": "5dc1f1eb0aaab9a67bb60ecf3f7463a44f54cb0adad05b280af3822593067a4a",
-  "status": "approved",
-  "approvedBy": "GEOMETRY operator",
-  "approvedAt": "2026-12-23",
+  "approvedAt": "2026-12-28T22:01:12+06:00",
+  "approvedBy": "Geometry operator Aleksei Polovinkin",
+  "evidence": [
+    "Operator explicitly confirmed actual HUIDU tests of all three exact 0.9.3-alpha legacy Staging profiles (448x1344, 480x1200, 480x1440) at 22:01 Asia/Bishkek on 2026-12-28; hardware/firmware/duration not independently documented.",
+    "Operator authorized Production all five and director with narrow engineering scope at 21:47.",
+    "https://github.com/geometry8x8/geometry-widgets/actions/runs/52329934036",
+    "https://github.com/geometry8x8/geometry-widgets/pull/98",
+    "https://github.com/geometry8x8/geometry-widgets/actions/runs/52331438745",
+    "https://github.com/geometry8x8/geometry-widgets/actions/runs/52331533153"
+  ],
   "gates": {
     "G1": "pass",
     "G2": "pass",
     "G3": "pass",
     "G4": "pass"
   },
-  "evidence": [
-    "Source CI: https://github.com/geometry8x8/geometry-widgets/actions/runs/51358946588",
-    "Staging gate: https://github.com/geometry8x8/geometry-widgets/actions/runs/51359351211",
-    "Operator confirmed corrected weather on two adjacent surfaces and authorized production on 2026-12-23. Drama forecast verified against exact snapshot. No separate physical test evidence for every format supplied."
-  ]
+  "manifestDigest": "072ce4d78cdf00172451b7725015f158358a55fb73e4c538c474b381b4fe842c",
+  "previousProductionCommit": "b71753b2c7a834e9f9ff2cd38007857ff56b2885",
+  "schemaVersion": 1,
+  "sourceCommit": "2e40421d265e8a4f56b92dd4883ddb024b2c43f4",
+  "stagingCommit": "2b55939ba60cf66bb6ccc9b77f62dc32bf87cea2",
+  "status": "approved",
+  "version": "0.9.3-alpha"
 }
