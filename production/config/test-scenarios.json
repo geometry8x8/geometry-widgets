@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.13.0-alpha",
+  "version": "0.13.1-alpha",
   "timezone": "Asia/Bishkek",
   "scenarios": [
     {
@@ -301,11 +301,50 @@
       ]
     },
     {
-      "id": "fire-stop",
+      "id": "fire-hour",
       "label": "1 января · 01:00",
       "mode": "demo",
       "params": {
         "at": "2026-12-31T19:00:00Z",
+        "weather": "clearsky",
+        "light": "night"
+      },
+      "expected": [
+        "Салют Encore без повторного Finale"
+      ]
+    },
+    {
+      "id": "fire-day",
+      "label": "1 января · 12:00",
+      "mode": "demo",
+      "params": {
+        "at": "2027-01-01T06:00:00Z",
+        "weather": "clearsky",
+        "light": "day"
+      },
+      "expected": [
+        "Салют Encore днём"
+      ]
+    },
+    {
+      "id": "fire-evening",
+      "label": "1 января · 23:59",
+      "mode": "demo",
+      "params": {
+        "at": "2027-01-01T17:59:00Z",
+        "weather": "snow",
+        "light": "night"
+      },
+      "expected": [
+        "Салют Encore до окончания суток"
+      ]
+    },
+    {
+      "id": "fire-stop",
+      "label": "2 января · 00:00",
+      "mode": "demo",
+      "params": {
+        "at": "2027-01-01T18:00:00Z",
         "weather": "clearsky",
         "light": "night"
       },
