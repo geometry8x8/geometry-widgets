@@ -1,0 +1,100 @@
+/* The entry page supplies the native stage and cabinet dimensions. */
+#stage {
+  width: var(--stage-width);
+  height: var(--stage-height);
+}
+
+#brand {
+  width: 100%;
+  height: var(--brand-height);
+}
+
+#main {
+  height: var(--main-height);
+}
+
+#sky {
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  padding: 24px 28px;
+}
+
+.location {
+  font-size: 30px;
+}
+
+.clock {
+  height: 132px;
+}
+
+.clock.segment svg {
+  width: 420px;
+  height: 118px;
+}
+
+.date {
+  font-size: 27px;
+}
+
+.weather {
+  height: 141px;
+  margin-top: 12px;
+}
+
+.weather > div {
+  max-width: 272px;
+}
+
+.temp {
+  font-size: 94px;
+}
+
+.condition {
+  font-size: 25px;
+}
+
+.weather img {
+  width: 126px;
+  height: 116px;
+}
+
+.count {
+  left: 28px;
+  right: 28px;
+  bottom: 174px;
+}
+
+.counts b {
+  font-size: 48px;
+}
+
+.forecast {
+  left: 28px;
+  right: 28px;
+  bottom: 36px;
+}
+
+.forecast .row {
+  height: 62px;
+}
+
+.forecast .row img {
+  width: 58px;
+  height: 52px;
+}
+
+.asset-credit {
+  left: 28px;
+  max-width: 210px;
+}
+
+#source {
+  right: 28px;
+}
+
+.diagnostics {
+  bottom: 286px;
+}
