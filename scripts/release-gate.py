@@ -55,6 +55,35 @@ PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
 WIDE_PREVIEW_PREFIX = "widgets/1344x448/atmosphere/"
 WIDE_PREVIEW_FILES = {WIDE_PREVIEW_PREFIX + name for name in (
     "index.html", "layout.css", "profile.js", "logo-white.svg", "logo-dark.svg", "README.md")}
+# One-time, separately operator-approved Production promotion of the tested
+# 24h event. The legacy patch preserves its old approved engine and data config.
+NY24_ACCEPTED_SOURCE = "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b"
+NY24_ACCEPTED_STAGE = "3acdd92cc4d36b05ba0012b8309c7318a45945d0"
+NY24_LEGACY_PREFIX = "staging/legacy-ny24/"
+NY24_LEGACY_MANIFEST = NY24_LEGACY_PREFIX + "release.json"
+NY24_LEGACY_BASE_DIGEST = "620815e683cc7090c6f613be181a7fcf1db2c03c2d36bd3c85a96200a9febe4a"
+NY24_LEGACY_BLOBS = {
+    "components/atmosphere/effects.js": "2d85af894e0591b20b5907fd7f8e214cc3e7ddc3",
+    "config/atmosphere.json": "24c61ad133d9c3542dfa638a7ec6cc8ec309f7aa",
+    "config/test-scenarios.json": "159a1d347fe9fbb4c23f7925402e5cfc42309a61",
+    "core/atmosphere-player.js": "7fa16c713b4d5bf78afb666ede5f1c9e9466399f",
+    "events/registry.json": "1166e79e46a5645307603d9b549f6909df50c11d",
+    "services/diagnostics/test-model.js": "77ee9c6366e735502a1b21c4adc54bd957dd691b",
+    "widgets/448x1344/atmosphere/clock-lab.html": "0a8f28b06e2128a1daaa702b0cf2de1d41af617d",
+    "widgets/448x1344/atmosphere/fireworks-lab.html": "57e06f210e9461f0adf27df7c71244111819d171",
+    "widgets/448x1344/atmosphere/index.html": "96fc1af55b21be6c7cbff8fb9c8b176f2009edce",
+    "widgets/448x1344/atmosphere/test-lab.html": "9cd6018e2da32f2c006ad6f5a3deabe50a12c60a",
+    "widgets/448x1344/atmosphere/test-lab.js": "5be46d175eb86f86a879971c2287b3f6847d41ea",
+    "widgets/448x1344/atmosphere/visual-lab.html": "777e103248fa3b60de2b804e6e7c9bedc19166cc",
+    "widgets/448x1344/atmosphere/weather-icon-lab.html": "e5cdbcc93e6c557111622e81a583fdc255349ead",
+    "widgets/448x1344/atmosphere/weather-lab.html": "7553bc62828b25259d62bbc4fbcc03139199150c",
+    "widgets/480x1200/atmosphere/index.html": "3591568381966e39ae4e923106c7687d80d2fa61",
+    "widgets/480x1200/atmosphere/test-lab.html": "eddc27aa2d193c33d9333595264a18f0fd7dafaa",
+    "widgets/480x1440/atmosphere/index.html": "80ee9e4261e6ed3767fa8cce8089e5e3fa861205",
+    "widgets/480x1440/atmosphere/test-lab.html": "5c6ccbe5aae89f03e2346bf06eb3eed23eb69511"
+}
+NY24_HORIZONTAL_BASE_BLOB = "a3ebc280fd1e31e2ea96e363bc11b1391e153d37"
+NY24_WIDE_BASE_BLOB = "d83c683d62546a28ea3ece5c87d25f2bedfece1a"
 HORIZONTAL_PREFIX = "production/"
 HORIZONTAL_MANIFEST = HORIZONTAL_PREFIX + "release.json"
 WIDE_PRODUCTION_MANIFEST = HORIZONTAL_PREFIX + "1344x448-release.json"
@@ -441,6 +470,97 @@ def verify_wide_production(repo, base, candidate):
     return m
 
 
+def ny24_horizontal_manifests(repo, source, baseline, staging):
+    """Atomic shared dependency update for both already-approved horizontal profiles."""
+    require(source == NY24_ACCEPTED_SOURCE and staging == NY24_ACCEPTED_STAGE,
+            "NY24 requires exact accepted console Staging")
+    b, st = tree(repo, baseline), tree(repo, staging)
+    require(b[HORIZONTAL_MANIFEST]["sha"] == NY24_HORIZONTAL_BASE_BLOB and
+            b[WIDE_PRODUCTION_MANIFEST]["sha"] == NY24_WIDE_BASE_BLOB,
+            "NY24 horizontal Production baseline changed")
+    old = json_file(repo, b, HORIZONTAL_MANIFEST)
+    require(old["files"] == horizontal_actual(b), "720x360 Production baseline differs")
+    require_wide_dependency(repo,b)
+    h = horizontal_manifest(repo,source,baseline,staging)
+    accepted = json_file(repo,st,CONSOLE_MANIFEST)
+    require(h["version"] == "1.2.2" and h["runtimeVersion"] == "0.13.1-alpha",
+            "invalid NY24 horizontal version")
+    require(set(h["files"]) == set(old["files"]), "NY24 added or removed horizontal files")
+    wide = {p:accepted["files"][p] for p in WIDE_PREVIEW_FILES}
+    shared = shared_horizontal(h["files"])
+    require(shared == shared_horizontal(accepted["files"]), "NY24 horizontal shared dependency differs")
+    outside = {p:e for p,e in b.items() if p not in WIDE_PRODUCTION_PATHS}
+    w = {"schemaVersion":1,"version":h["version"],"runtimeVersion":h["runtimeVersion"],
+         "environment":"production-wide-1344x448","sourceCommit":source,"stagingCommit":staging,
+         "previousProductionCommit":baseline,"protectedTreeDigest":digest(outside),
+         "acceptedStageDigest":digest(accepted),"files":wide,"sharedFiles":shared}
+    return h,w
+
+def verify_ny24_horizontal(repo, base, candidate):
+    b,c=tree(repo,base),tree(repo,candidate)
+    hr,wr=json_file(repo,c,HORIZONTAL_MANIFEST),json_file(repo,c,WIDE_PRODUCTION_MANIFEST)
+    source,staging=hr["sourceCommit"],hr["stagingCommit"]
+    h,w=ny24_horizontal_manifests(repo,source,base,staging)
+    require({p:e for p,e in b.items() if not p.startswith(HORIZONTAL_PREFIX)} ==
+            {p:e for p,e in c.items() if not p.startswith(HORIZONTAL_PREFIX)},
+            "NY24 horizontal Production changed protected paths")
+    for record,expected in ((hr,h),(wr,w)):
+        require(set(record)==set(expected)|{"approval"} and
+                {k:record[k] for k in expected}==expected,"NY24 horizontal manifest mismatch")
+        verify_approval(record["approval"],expected,source,base,staging)
+    require(horizontal_actual(c)==h["files"],"NY24 720x360 differs from accepted Stage")
+    require(c[HORIZONTAL_MANIFEST]["mode"]=="100644","invalid horizontal manifest mode")
+    require_wide_dependency(repo,c)
+    return h
+
+def ny24_legacy_manifest(repo, source, baseline):
+    b,src=tree(repo,baseline),tree(repo,source)
+    old=scope(root(b))
+    require(digest(old)==NY24_LEGACY_BASE_DIGEST and
+            json_file(repo,b,APPROVAL)["version"]=="0.9.2-alpha","NY24 legacy Production baseline changed")
+    expected={p:dict(e) for p,e in old.items()}
+    for path,sha in NY24_LEGACY_BLOBS.items():
+        require(path in old and src.get(path,{}).get("sha")==sha and
+                src[path]["mode"]==old[path]["mode"] and src[path]["type"]=="blob",
+                "NY24 legacy patch blob mismatch: "+path)
+        expected[path]=src[path]
+    require(json_file(repo,src,"config/atmosphere.json")["version"]=="0.9.3-alpha",
+            "invalid NY24 legacy version")
+    return {"schemaVersion":1,"environment":"staging-legacy-ny24","version":"0.9.3-alpha",
+            "sourceCommit":source,"publicationBaseline":baseline,
+            "previousProductionRootDigest":digest(old),"approval":"not approved for broadcast","files":expected}
+
+def verify_ny24_legacy_staging(repo, source, baseline, candidate):
+    b,c=tree(repo,baseline),tree(repo,candidate)
+    m=ny24_legacy_manifest(repo,source,baseline)
+    require(parent(repo,candidate)==[baseline],"NY24 legacy Stage parent mismatch")
+    require(not any(p.startswith(NY24_LEGACY_PREFIX) for p in b),"NY24 legacy trial already published")
+    outside=lambda f:{p:e for p,e in f.items() if not p.startswith(NY24_LEGACY_PREFIX)}
+    require(outside(b)==outside(c),"NY24 legacy Stage changed protected paths")
+    actual={p[len(NY24_LEGACY_PREFIX):]:e for p,e in c.items() if p.startswith(NY24_LEGACY_PREFIX) and p!=NY24_LEGACY_MANIFEST}
+    require(actual==m["files"] and c[NY24_LEGACY_MANIFEST]["mode"]=="100644" and
+            json_file(repo,c,NY24_LEGACY_MANIFEST)==m,"NY24 legacy Stage artifact mismatch")
+    return m
+
+def accepted_ny24_legacy(repo, source, stage):
+    files=tree(repo,stage)
+    m=json_file(repo,files,NY24_LEGACY_MANIFEST)
+    return verify_ny24_legacy_staging(repo,source,m["publicationBaseline"],stage)
+
+def verify_ny24_legacy_production(repo, base, candidate):
+    b,c=tree(repo,base),tree(repo,candidate)
+    approval=json_file(repo,c,APPROVAL)
+    source,stage=approval["sourceCommit"],approval["stagingCommit"]
+    require(ancestor(repo,stage,base),"NY24 legacy Stage is not in current Pages history")
+    m=accepted_ny24_legacy(repo,source,stage)
+    require(digest(scope(root(b)))==m["previousProductionRootDigest"],"NY24 legacy Production baseline changed")
+    outside=lambda f:{p:e for p,e in f.items() if p not in set(NY24_LEGACY_BLOBS)|{APPROVAL}}
+    require(outside(b)==outside(c),"NY24 legacy Production changed protected paths")
+    require(scope(root(c))==m["files"],"NY24 legacy Production differs from accepted Stage")
+    require(c[APPROVAL]["mode"]=="100644","NY24 legacy approval mode")
+    verify_approval(approval,m,source,base,stage)
+    return m
+
 def verify_production(repo, source, baseline, staging, candidate):
     m = verify_staging(repo, source, baseline, staging)
     s, c = tree(repo, staging), tree(repo, candidate)
@@ -463,7 +583,7 @@ def rollback_target(repo, base, files):
     a = json_file(repo, files, APPROVAL)
     source, staging, baseline = (a[k] for k in ("sourceCommit", "stagingCommit", "previousProductionCommit"))
     require(ancestor(repo, staging, base), "approved staging is not in published history")
-    m = verify_staging(repo, source, baseline, staging)
+    m = accepted_ny24_legacy(repo,source,staging) if a.get("version")=="0.9.3-alpha" else verify_staging(repo, source, baseline, staging)
     verify_approval(a, m, source, baseline, staging)
     require(scope(root(files), "dashboard/index.html" in m["files"]) == m["files"], "current production does not match its approval")
     return baseline
@@ -533,7 +653,17 @@ def verify_pr(repo, base, candidate):
         return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
         return verify_rollback(repo, base, candidate)
-    if b.get(WIDE_PRODUCTION_MANIFEST) != c.get(WIDE_PRODUCTION_MANIFEST):
+    if b.get(NY24_LEGACY_MANIFEST) != c.get(NY24_LEGACY_MANIFEST):
+        record = json_file(repo,c,NY24_LEGACY_MANIFEST)
+        m = verify_ny24_legacy_staging(repo,record["sourceCommit"],base,candidate)
+        kind = "staging"
+    elif b.get(APPROVAL)!=c.get(APPROVAL) and json_file(repo,c,APPROVAL).get("version")=="0.9.3-alpha":
+        m = verify_ny24_legacy_production(repo,base,candidate)
+        kind = "production"
+    elif b.get(WIDE_PRODUCTION_MANIFEST)!=c.get(WIDE_PRODUCTION_MANIFEST) and b.get(HORIZONTAL_MANIFEST)!=c.get(HORIZONTAL_MANIFEST):
+        m = verify_ny24_horizontal(repo,base,candidate)
+        kind = "production"
+    elif b.get(WIDE_PRODUCTION_MANIFEST) != c.get(WIDE_PRODUCTION_MANIFEST):
         m = verify_wide_production(repo, base, candidate)
         kind = "production"
     elif b.get(HORIZONTAL_MANIFEST) != c.get(HORIZONTAL_MANIFEST):
