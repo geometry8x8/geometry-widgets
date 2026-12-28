@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "gridDegrees": 0.05,
+  "source": "inventory-derived coarse weather cells; manually synchronized",
+  "zones": [
+    {
+      "id": "42.85,74.60",
+      "lat": 42.85,
+      "lon": 74.6,
+      "alt": 860
+    },
+    {
+      "id": "42.95,74.60",
+      "lat": 42.95,
+      "lon": 74.6,
+      "alt": 690
+    },
+    {
+      "id": "42.65,77.15",
+      "lat": 42.65,
+      "lon": 77.15,
+      "alt": 1640
+    },
+    {
+      "id": "42.65,77.10",
+      "lat": 42.65,
+      "lon": 77.1,
+      "alt": 1660
+    },
+    {
+      "id": "42.45,76.20",
+      "lat": 42.45,
+      "lon": 76.2,
+      "alt": null
+    },
+    {
+      "id": "42.85,74.55",
+      "lat": 42.85,
+      "lon": 74.55,
+      "alt": 790
+    }
+  ]
+}
