@@ -36,6 +36,7 @@ const fixture={schemaVersion:1,algorithm:"AES-256-GCM",iv:iv.toString("base64url
   assert.equal(await page.getByRole("button",{name:"Сбросить реестр"}).count(),0);
   assert.equal(await page.locator("iframe").count(),0);
   assert.equal(await page.evaluate(()=>CONSOLE_VERSION),expectedVersion);
+  assert.equal(await page.evaluate(()=>CONSOLE_RUNTIME),require("../dashboard/director-console-release.json").runtimeVersion);
   assert.equal(await page.evaluate(()=>demoMode),false);
   assert.ok(await page.evaluate(()=>[...document.querySelectorAll(".view")].some(v=>{const s=v.shadowRoot?.querySelector("#stage");return s&&v.dataset.surfaceGeometry==="logo-plus"&&getComputedStyle(s).backgroundSize==="18px 32px, 18px 32px"})));
   await page.selectOption("#fmt","1344x448");assert.equal(await page.locator("#main .card").count(),2);

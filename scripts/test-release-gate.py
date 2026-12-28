@@ -391,6 +391,80 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"exact previous accepted Staging source"):
             gate.verify_pr(self.repo,previous,candidate)
 
+    def test_ny24_joint_horizontal_production_requires_both_accepted_manifests(self):
+        old_source, _, _, production, _, _ = self.wide_production_candidate()
+        self.git("checkout","-q","--detach",old_source)
+        self.write(gate.CONSOLE_STAGE_HOST,"accepted native host")
+        self.write(gate.CONSOLE_METADATA,'{"schemaVersion":1,"version":"1.2.1-rc.2","runtimeVersion":"0.8.6-alpha"}')
+        rc=self.save("previous accepted RC")
+        def stage(src,base):
+            self.git("checkout","-q","--detach",base)
+            m=gate.console_manifest(self.repo,src,base)
+            for p,e in m["files"].items():self.write(gate.CONSOLE_PREFIX+p,gate.blob(self.repo,e))
+            self.write(gate.CONSOLE_MANIFEST,json.dumps(m))
+            return self.save("stage")
+        previous=stage(rc,production)
+        self.git("checkout","-q","--detach",rc)
+        self.write("config/atmosphere.json",'{"version":"0.13.1-alpha"}')
+        self.write(gate.CONSOLE_METADATA,'{"schemaVersion":1,"version":"1.2.2-rc.1","runtimeVersion":"0.13.1-alpha"}')
+        trial=self.save("24h source")
+        allowed={"config/atmosphere.json":gate.tree(self.repo,trial)["config/atmosphere.json"]["sha"]}
+        with patch.multiple(gate,NY24_BASE_SOURCE=rc,NY24_TRIAL_BLOBS=allowed):
+            staged=stage(trial,previous)
+            old=gate.tree(self.repo,staged)
+            with patch.multiple(gate,NY24_ACCEPTED_SOURCE=trial,NY24_ACCEPTED_STAGE=staged,
+                                NY24_HORIZONTAL_BASE_BLOB=old[gate.HORIZONTAL_MANIFEST]["sha"],NY24_WIDE_BASE_BLOB=old[gate.WIDE_PRODUCTION_MANIFEST]["sha"]):
+                h,w=gate.ny24_horizontal_manifests(self.repo,trial,staged,staged)
+                for m,mp in ((h,gate.HORIZONTAL_MANIFEST),(w,gate.WIDE_PRODUCTION_MANIFEST)):
+                    for path,e in m["files"].items():self.write(gate.HORIZONTAL_PREFIX+path,gate.blob(self.repo,e))
+                    approval={ "schemaVersion":1,"version":m["version"],"sourceCommit":trial,"stagingCommit":staged,
+                              "previousProductionCommit":staged,"manifestDigest":gate.digest(m),"status":"approved",
+                              "approvedBy":"fixture","approvedAt":"2026-12-28T00:00:00Z",
+                              "gates":{g:"pass" for g in ("G1","G2","G3","G4")},"evidence":["synthetic"] }
+                    self.write(mp,json.dumps({**m,"approval":approval}))
+                candidate=self.save("joint production")
+                self.assertEqual(gate.verify_pr(self.repo,staged,candidate)["kind"],"production")
+                gate.require_wide_dependency(self.repo,gate.tree(self.repo,candidate))
+                self.git("checkout","-q","--detach",staged)
+                self.git("checkout",candidate,"--",gate.HORIZONTAL_PREFIX)
+                self.write("config/atmosphere.json","unapproved root")
+                with self.assertRaisesRegex(ValueError,"protected paths"):
+                    gate.verify_pr(self.repo,staged,self.save("protected change"))
+                self.git("checkout","-q","--detach",staged)
+                self.git("checkout",candidate,"--",gate.HORIZONTAL_PREFIX)
+                self.git("checkout",staged,"--",gate.WIDE_PRODUCTION_MANIFEST)
+                with self.assertRaises(ValueError):gate.verify_pr(self.repo,staged,self.save("unapproved single manifest"))
+
+    def test_ny24_legacy_staging_production_preserves_old_root_and_rolls_back(self):
+        self.git("checkout","-q","--detach",self.staging)
+        self.write(gate.APPROVAL,'{"version":"0.9.2-alpha"}')
+        old=self.save("old root baseline")
+        oldfiles=gate.scope(gate.root(gate.tree(self.repo,old)))
+        self.write("config/atmosphere.json",'{"version":"0.9.3-alpha"}')
+        src=self.save("legacy patch source")
+        blobs={"config/atmosphere.json":gate.tree(self.repo,src)["config/atmosphere.json"]["sha"]}
+        with patch.multiple(gate,NY24_LEGACY_BASE_DIGEST=gate.digest(oldfiles),NY24_LEGACY_BLOBS=blobs):
+            self.git("checkout","-q","--detach",old)
+            m=gate.ny24_legacy_manifest(self.repo,src,old)
+            for p,e in m["files"].items():self.write(gate.NY24_LEGACY_PREFIX+p,gate.blob(self.repo,e))
+            self.write(gate.NY24_LEGACY_MANIFEST,json.dumps(m))
+            stage=self.save("isolated legacy stage")
+            self.assertEqual(gate.verify_pr(self.repo,old,stage)["kind"],"staging")
+            self.write("config/atmosphere.json",gate.blob(self.repo,m["files"]["config/atmosphere.json"]))
+            approval={"schemaVersion":1,"version":m["version"],"sourceCommit":src,"stagingCommit":stage,
+                      "previousProductionCommit":stage,"manifestDigest":gate.digest(m),"status":"approved",
+                      "approvedBy":"fixture","approvedAt":"2026-12-28T00:00:00Z",
+                      "gates":{g:"pass" for g in ("G1","G2","G3","G4")},"evidence":["synthetic"]}
+            self.write(gate.APPROVAL,json.dumps(approval))
+            candidate=self.save("legacy production")
+            self.assertEqual(gate.verify_pr(self.repo,stage,candidate)["kind"],"production")
+            self.assertEqual(gate.rollback_target(self.repo,candidate,gate.tree(self.repo,candidate)),stage)
+            self.git("checkout","-q","--detach",stage)
+            self.git("checkout",candidate,"--","config/atmosphere.json",gate.APPROVAL)
+            self.write("assets/new.webp","unapproved")
+            with self.assertRaisesRegex(ValueError,"protected paths"):
+                gate.verify_pr(self.repo,stage,self.save("invalid additional change"))
+
     def test_console_scope_is_explicit_and_narrow(self):
         files = gate.tree(self.repo, self.source)
         item = files["config/atmosphere.json"]
