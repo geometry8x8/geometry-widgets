@@ -15,6 +15,39 @@ PREFIXES = ("assets/", "brands/", "components/", "config/", "core/",
 CONSOLE_FILES = {"dashboard/index.html", "dashboard/lab-native.js"}
 # Optional exact console-only host; isolated Staging and eligible 1.2+ director only.
 CONSOLE_STAGE_HOST = "dashboard/native-host.js"
+# Operator-authorized one-time Staging-only 24h New Year trial (2026-12-28).
+# Pin every changed artifact blob against the last accepted Staging profile.
+# No new production or director permission is granted by this exception.
+NY24_BASE_SOURCE = "4b011a7be2c077d7f6c2702a566330ffcb7ae5b5"
+NY24_TRIAL_BLOBS = {
+    "components/atmosphere/effects.js": "47d9b38abbb620c745081df3c081483dc08de665",
+    "config/atmosphere.json": "bc507397205ef2265289374e421d03c97c62ecd0",
+    "config/test-scenarios.json": "d30e8592103dc6cc3827895c3112a1024a429767",
+    "core/atmosphere-player.js": "80e45a1213bfe60247813e1ccd050ba738fd8156",
+    "core/native-host.js": "a8afb2ad438f6fe0736837f72698f1e69aeba598",
+    "dashboard/index.html": "bde22527a666c676413e876bb3fa80502adf2062",
+    "dashboard/lab-native.js": "4b2300bc725754173eee116a4453701323e8d5f7",
+    "dashboard/native-host.js": "adef2d901f9483be2c91670bdffec34fa0ae7e90",
+    "events/registry.json": "1166e79e46a5645307603d9b549f6909df50c11d",
+    "services/diagnostics/test-model.js": "6a6f15458e82cb84d97d378198277fb1df980872",
+    "widgets/1344x448/atmosphere/README.md": "de09a738df50060897fb0e591d527d375a33680c",
+    "widgets/1344x448/atmosphere/index.html": "100ee760c88693852a3e43b867f45ecfa8fbd012",
+    "widgets/448x1344/atmosphere/clock-lab.html": "60101c0cbdd27683042b46b9d18ca49a822d35df",
+    "widgets/448x1344/atmosphere/fireworks-lab.html": "13d72494aa738989d9920229e771ccbaf4415a43",
+    "widgets/448x1344/atmosphere/index.html": "9bd8afcf78d5b20e6a7a87e4786d72d6eacecfeb",
+    "widgets/448x1344/atmosphere/test-lab.html": "d7823ff752d9efd5cb5900274a2a2690681398f5",
+    "widgets/448x1344/atmosphere/test-lab.js": "d400182245b15f8fe277f2bd9dd2830099754a3f",
+    "widgets/448x1344/atmosphere/visual-lab.html": "edc36890f7cc127ae89bad9e8d28a30d6203b8f6",
+    "widgets/448x1344/atmosphere/weather-icon-lab.html": "daaaf82311e56f1bc5af8b28cc9294ed6beaa66f",
+    "widgets/448x1344/atmosphere/weather-lab.html": "82d530adcb577c8f82e83e99803562ea847d7038",
+    "widgets/480x1200/atmosphere/index.html": "9e2d48cd061b982c194e962767895354d846df9c",
+    "widgets/480x1200/atmosphere/test-lab.html": "05c21dfa197cde92407db14f2ed8546c84e05721",
+    "widgets/480x1440/atmosphere/index.html": "b411fec6560e5eab924738e16c88589fb144866d",
+    "widgets/480x1440/atmosphere/test-lab.html": "2d0fecc6b9444dd73591d04e6030bc895fde7c60",
+    "widgets/720x360/atmosphere/README.md": "a336d3958b6148b81de5622f6f53c655d09ed18a",
+    "widgets/720x360/atmosphere/index.html": "723c770e72d0927607008325814edcc92197f4dd"
+}
+
 # 720x360 has an isolated staged/production scope; legacy root remains immutable.
 PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
 # 1344x448 is staged directly and promoted only via its separate exact
@@ -151,6 +184,24 @@ def console_manifest(repo, source, baseline):
             "publicationBaseline": baseline, "productionRootDigest": digest(root(b)),
             "approval": "not approved for broadcast", "files": scope(src, True, preview=True, wide_preview=True)}
 
+def verify_ny24_trial(repo, baseline_files, manifest):
+    previous = json_file(repo, baseline_files, CONSOLE_MANIFEST)
+    require(previous.get("version") == "1.2.1-rc.2" and previous.get("sourceCommit") == NY24_BASE_SOURCE,
+            "24h trial requires the exact previous accepted Staging source")
+    old = previous["files"]
+    require({p[len(CONSOLE_PREFIX):]: e for p, e in baseline_files.items()
+             if p.startswith(CONSOLE_PREFIX) and p != CONSOLE_MANIFEST} == old,
+            "24h trial previous Staging artifact mismatch")
+    require_horizontal_dependency(repo, old, baseline_files)
+    require_wide_dependency(repo, baseline_files)
+    require(json_file(repo, baseline_files, WIDE_PRODUCTION_MANIFEST)["files"] ==
+            {p: old[p] for p in WIDE_PREVIEW_FILES}, "24h trial previous wide profile differs from Production")
+    expected = {p: dict(e) for p, e in old.items()}
+    for path, sha in NY24_TRIAL_BLOBS.items():
+        require(path in expected, "24h trial added an unapproved artifact")
+        expected[path]["sha"] = sha
+    require(manifest["files"] == expected, "24h trial differs from exact authorized asset blobs")
+
 def verify_console_staging(repo, source, baseline, candidate):
     b, c = tree(repo, baseline), tree(repo, candidate)
     m = console_manifest(repo, source, baseline)
@@ -158,9 +209,12 @@ def verify_console_staging(repo, source, baseline, candidate):
     outside = lambda files: {p: e for p, e in files.items() if not p.startswith(CONSOLE_PREFIX)}
     require(outside(b) == outside(c), "console changed files outside isolated staging scope")
     source_files = tree(repo, source)
-    if has_stable_horizontal(m, source_files) or CONSOLE_STAGE_HOST in m["files"]:
+    ny24_trial = m["version"] == "1.2.2-rc.1" and m["runtimeVersion"] == "0.13.1-alpha"
+    if ny24_trial:
+        verify_ny24_trial(repo, b, m)
+    elif has_stable_horizontal(m, source_files) or CONSOLE_STAGE_HOST in m["files"]:
         require_horizontal_dependency(repo, source_files, b)
-    if CONSOLE_STAGE_HOST in m["files"]:
+    if CONSOLE_STAGE_HOST in m["files"] and not ny24_trial:
         require(WIDE_PREVIEW_FILES <= m["files"].keys(), "wide console requires complete profile")
         require(WIDE_PRODUCTION_MANIFEST in b, "wide console requires approved production")
         require_wide_dependency(repo, b)
