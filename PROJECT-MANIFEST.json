@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "contextRevision": "2026-12-28-ny24-production-1.2.2",
+  "contextRevision": "2027-01-02-fullhd-staging-1.3.0-rc.1",
   "project": "GEOMETRY DCE",
   "lifecycle": "delivered-maintenance",
   "canonicalContextRef": "development",
   "portableRef": "product/portable-1.0.0",
   "defaultBranchAtAudit": "main",
   "snapshotRefs": {
-    "development": "cbdb51fb2ff594d6ec695341c1ccbaac1f162cbe",
+    "development": "8488092d059a0ad93064c6c00893e0615754f907",
     "main": "2e40421d265e8a4f56b92dd4883ddb024b2c43f4",
     "weather-data": "af3a5de8de732bd50dab6ae8f71cd4c151956386",
-    "widgets": "f9e9ea682e844f091907ec8ea4c68942ab619e76"
+    "widgets": "a26c42a1c0bf87383d940be4335b8bbb2c1ace84"
   },
   "refNote": "Release snapshot, not live refs; weather-data advances independently.",
   "publication": {
     "branch": "widgets",
     "baseUrl": "https://geometry8x8.github.io/geometry-widgets/",
-    "publicationCommit": "f9e9ea682e844f091907ec8ea4c68942ab619e76",
+    "publicationCommit": "a26c42a1c0bf87383d940be4335b8bbb2c1ace84",
     "production": {
       "path": "",
       "version": "0.9.3-alpha",
@@ -92,6 +92,21 @@
       "sourceCommit": "2e40421d265e8a4f56b92dd4883ddb024b2c43f4",
       "publicationCommit": "2b55939ba60cf66bb6ccc9b77f62dc32bf87cea2",
       "status": "physically accepted legacy patch; retained independently"
+    },
+    "fullhdStaging": {
+      "path": "staging/fullhd/",
+      "entry": "staging/fullhd/widgets/1920x1080/atmosphere/index.html",
+      "version": "1.3.0-rc.1",
+      "runtimeVersion": "0.13.1-alpha",
+      "versionRecord": "staging/fullhd/release.json",
+      "sourceCommit": "8488092d059a0ad93064c6c00893e0615754f907",
+      "publicationCommit": "a26c42a1c0bf87383d940be4335b8bbb2c1ace84",
+      "approval": "not approved for broadcast",
+      "status": "published; browser verified; awaiting operator visual and physical device acceptance",
+      "sourceCI": 53310794905,
+      "publicationPR": 105,
+      "publicationGate": 53311761137,
+      "pagesDeployment": 53311821679
     }
   },
   "widget": {
@@ -134,6 +149,14 @@
         "brandWidth": 192,
         "informationWidth": 1152,
         "type": "continuous LED"
+      },
+      "fullhd1920x1080": {
+        "format": "1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "brandWidth": 288,
+        "informationWidth": 1632,
+        "type": "continuous LED; Stage only"
       }
     },
     "stagingCandidates": [
@@ -144,6 +167,13 @@
         "status": "1.2.2-rc.1 accepted and jointly promoted; Staging retained",
         "acceptedStagingCommit": "3acdd92cc4d36b05ba0012b8309c7318a45945d0",
         "productionManifest": "production/1344x448-release.json"
+      },
+      {
+        "format": "1920x1080",
+        "entry": "widgets/1920x1080/atmosphere/index.html",
+        "stagingPath": "staging/fullhd/widgets/1920x1080/atmosphere/",
+        "status": "1.3.0-rc.1 published; Stage only; not approved for broadcast",
+        "publicationCommit": "a26c42a1c0bf87383d940be4335b8bbb2c1ace84"
       }
     ]
   },

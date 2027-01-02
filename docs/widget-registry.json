@@ -209,9 +209,9 @@
     },
     {
       "id": "atmosphere",
-      "name": "LED Atmosphere (1920×1080 staging candidate)",
+      "name": "LED Atmosphere (1920×1080 Staging candidate)",
       "category": "content",
-      "status": "development-staging-candidate",
+      "status": "staging-published-candidate",
       "resolution": {
         "width": 1920,
         "height": 1080
@@ -241,7 +241,8 @@
         "widgets/1920x1080/atmosphere/profile-release.json"
       ],
       "preserve": true,
-      "stagingPath": "staging/fullhd/widgets/1920x1080/atmosphere/"
+      "stagingPath": "staging/fullhd/widgets/1920x1080/atmosphere/",
+      "publicationCommit": "a26c42a1c0bf87383d940be4335b8bbb2c1ace84"
     }
   ]
 }
