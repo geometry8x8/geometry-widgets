@@ -18,8 +18,8 @@ module.exports=async function overview(browser,site){
   await page.route("**/production/1344x448-release.json",r=>fail?r.fulfill({status:503,body:"offline"}):r.fulfill({json:{version:"1.1.1",runtimeVersion:"0.13.0-alpha",approval:{status:"approved"}}}));
   await page.goto(base+"#overview");await page.waitForFunction(()=>!weatherRefreshPending&&!actionRefreshPending&&!releasePending);
   const text=id=>page.locator(id).innerText();
-  assert.deepEqual(await page.locator("#stats b").allTextContents(),["37","37","37","3","3","37"]);
-  assert.ok((await text("#ovCities")).includes("23 · 62.2%"));assert.ok((await text("#ovCities")).includes("12 · 32.4%"));assert.ok((await text("#ovCities")).includes("2 · 5.4%"));
+  assert.deepEqual(await page.locator("#stats b").allTextContents(),["37","37","37","3","4","37"]);
+  assert.ok((await text("#ovFormats")).includes("1920x1080"));assert.ok((await text("#ovCities")).includes("23 · 62.2%"));assert.ok((await text("#ovCities")).includes("12 · 32.4%"));assert.ok((await text("#ovCities")).includes("2 · 5.4%"));
   assert.ok((await text("#ovHealth")).includes("Не оценивается"));assert.ok((await text("#ovHealth")).includes("Манифест совпадает"));assert.ok((await text("#ovVersions")).includes(require("../dashboard/console-release.json").version));assert.ok((await text("#ovVersions")).includes("0.9.2-alpha"));
   assert.ok((await text("#overviewAlerts")).includes("#42 · Успешно"));assert.ok((await text("#ovResources")).includes("Монтаж p95"));assert.ok(!(await text("#ovResources")).includes("Активные предпросмотры"));assert.ok((await text("#ovVersions")).includes("Рабочая среда"));
   assert.equal(await page.locator(".view, .native-preview, iframe, canvas").count(),0);assert.ok(!requests.some(u=>u.includes("/lab-native.js")||u.includes("/core/atmosphere-player.js")));
