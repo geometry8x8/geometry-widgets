@@ -140,6 +140,21 @@ for(const root of roots){
  for(const n of [1,21,31,101,121])assert.equal(plural(n),'one');
  for(const n of [2,3,4,22,23,24,102,104,124])assert.equal(plural(n),'few');
  for(const n of [0,5,9,10,11,12,13,14,15,20,25,100,111,112,113,114])assert.equal(plural(n),'many');
+ // Full HD must retain the same data and time semantics, not a separate player.
+ if(fs.existsSync(root+'/widgets/1920x1080/atmosphere/index.html')){
+  const live=run(root,{}, {format:'1920x1080'});
+  assert.equal(live.zoom,1);
+  assert.deepStrictEqual(live.effectGeometry,[1632,1080]);
+  assert.equal(live.clock,cold.clock);assert.equal(live.date,cold.date);
+  assert.equal(live.temperature,cold.temperature);assert.deepStrictEqual(live.forecast,cold.forecast);
+  assert(live.weatherVisible&&live.forecastVisible);assert.equal(live.errors.length,0);
+  const half=run(root,{}, {format:'1920x1080',viewportScale:.5,preview:'&preview=1&at=2026-12-31T18%3A05%3A00Z'});
+  assert.equal(half.zoom,.5);assert.equal(half.effect,'fireworks');
+  assert(!run(root,{}, {format:'1920x1080',weather:stale}).weatherVisible);
+  const failure=run(root,{}, {format:'1920x1080',timeFail:true});
+  assert(!failure.weatherVisible&&!failure.forecastVisible&&!failure.date);
+  console.log('PASS 1920x1080 native and scaled geometry, data parity, stale weather and no-time failure');
+ }
  const registry=JSON.parse(fs.readFileSync(root+'/docs/widget-registry.json','utf8'));
  for(const widget of registry.widgets.filter(item=>item.id==='atmosphere')){
   testCountdown(root,widget.resolution.width+'x'+widget.resolution.height);

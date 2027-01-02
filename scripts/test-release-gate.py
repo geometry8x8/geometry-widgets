@@ -146,6 +146,70 @@ class Gates(unittest.TestCase):
         production = self.save("isolated horizontal production")
         return source,landed,baseline,production,record
 
+    def fullhd_candidate(self):
+        narrow_source, _, _, base, _ = self.horizontal_candidate()
+        self.git("checkout", "-q", "--detach", narrow_source)
+        for path in gate.WIDE_PREVIEW_FILES:
+            self.write(path, path.split("/")[-1])
+        for path in gate.FULLHD_PROFILE_FILES - {gate.FULLHD_PROFILE_META}:
+            self.write(path, path.split("/")[-1])
+        self.write(gate.FULLHD_PROFILE_META, json.dumps({
+            "schemaVersion": 1, "version": "1.3.0-rc.1", "runtimeVersion": "0.8.6-alpha"}))
+        source = self.save("Full HD candidate source")
+        self.git("checkout", "-q", "--detach", base)
+        m = gate.fullhd_manifest(self.repo, source, base)
+        for path, item in m["files"].items():
+            self.write(gate.FULLHD_STAGE_PREFIX + path, gate.blob(self.repo, item))
+        self.write(gate.FULLHD_STAGE_MANIFEST, json.dumps(m))
+        candidate = self.save("Full HD stage candidate")
+        return source, base, candidate, m
+
+    def test_fullhd_exact_isolated_stage_only(self):
+        source, base, candidate, m = self.fullhd_candidate()
+        result = gate.verify_pr(self.repo, base, candidate)
+        self.assertEqual(result["kind"], "staging")
+        self.assertEqual(result["sourceCommit"], source)
+        self.assertEqual(result["version"], "1.3.0-rc.1")
+        src = gate.tree(self.repo, source)
+        self.assertEqual(set(m["files"]), set(gate.shared_horizontal(src)) | gate.FULLHD_PROFILE_FILES)
+        self.assertTrue(gate.FULLHD_PROFILE_FILES.isdisjoint(gate.scope(src, True, True, True)))
+        self.assertTrue(gate.FULLHD_PROFILE_FILES.isdisjoint(gate.horizontal_scope(src)))
+
+    def test_fullhd_stage_rejects_tampering_mixed_scope_and_stale_base(self):
+        source, base, candidate, m = self.fullhd_candidate()
+        for path in (gate.FULLHD_STAGE_PREFIX + gate.FULLHD_PROFILE_PREFIX + "index.html",
+                     gate.FULLHD_STAGE_PREFIX + "config/atmosphere.json",
+                     gate.FULLHD_STAGE_PREFIX + "dashboard/unapproved.html",
+                     "production/" + gate.FULLHD_PROFILE_PREFIX + "index.html",
+                     "console/dashboard/index.html", "staging/console/release.json",
+                     "widgets/448x1344/atmosphere/index.html"):
+            self.git("checkout", "-q", "--detach", base)
+            self.git("checkout", candidate, "--", gate.FULLHD_STAGE_PREFIX)
+            self.write(path, "tampered")
+            bad = self.save("tampered Full HD")
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gate.verify_pr(self.repo, base, bad)
+        with self.assertRaises(ValueError):
+            gate.verify_pr(self.repo, self.staging, candidate)
+        self.git("checkout", "-q", "--detach", candidate)
+        self.write(gate.FULLHD_STAGE_PREFIX + "config/atmosphere.json", "tampered")
+        bad = self.save("Full HD change without fresh manifest")
+        with self.assertRaisesRegex(ValueError, "own release manifest"):
+            gate.verify_pr(self.repo, candidate, bad)
+
+    def test_fullhd_rejects_shared_source_change_and_incomplete_profile(self):
+        source, base, _, _ = self.fullhd_candidate()
+        self.git("checkout", "-q", "--detach", source)
+        self.write("config/atmosphere.json", '{"version":"0.8.6-alpha","changed":true}')
+        drift = self.save("shared config drift")
+        with self.assertRaises(ValueError):
+            gate.fullhd_manifest(self.repo, drift, base)
+        self.git("checkout", "-q", "--detach", source)
+        (self.repo / (gate.FULLHD_PROFILE_PREFIX + "layout.css")).unlink()
+        incomplete = self.save("missing profile")
+        with self.assertRaisesRegex(ValueError, "incomplete Full HD"):
+            gate.fullhd_manifest(self.repo, incomplete, base)
+
     def test_horizontal_production_exact_rc_and_protected_root(self):
         source,landed,baseline,production,record=self.horizontal_candidate()
         result=gate.verify_pr(self.repo,baseline,production)

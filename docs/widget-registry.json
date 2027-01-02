@@ -206,6 +206,42 @@
       ],
       "preserve": true,
       "stagingPath": "staging/console/widgets/1344x448/atmosphere/"
+    },
+    {
+      "id": "atmosphere",
+      "name": "LED Atmosphere (1920×1080 staging candidate)",
+      "category": "content",
+      "status": "development-staging-candidate",
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "entry": "widgets/1920x1080/atmosphere/index.html",
+      "versionSource": "widgets/1920x1080/atmosphere/profile-release.json#version",
+      "documentation": "widgets/1920x1080/atmosphere/README.md",
+      "config": [
+        "config/atmosphere.json",
+        "config/locales/ru.json",
+        "config/weather-effects.json",
+        "config/weather-zones.json",
+        "events/registry.json"
+      ],
+      "tests": [
+        "scripts/test-atmosphere-1920.cjs"
+      ],
+      "layout": {
+        "brandWidth": 288,
+        "mainWidth": 1632
+      },
+      "resources": [
+        "widgets/1920x1080/atmosphere/layout.css",
+        "widgets/1920x1080/atmosphere/profile.js",
+        "widgets/1920x1080/atmosphere/logo-white.svg",
+        "widgets/1920x1080/atmosphere/logo-dark.svg",
+        "widgets/1920x1080/atmosphere/profile-release.json"
+      ],
+      "preserve": true,
+      "stagingPath": "staging/fullhd/widgets/1920x1080/atmosphere/"
     }
   ]
 }
