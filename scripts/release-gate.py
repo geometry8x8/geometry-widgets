@@ -55,6 +55,16 @@ PREVIEW_PREFIX = "widgets/720x360/atmosphere/"
 WIDE_PREVIEW_PREFIX = "widgets/1344x448/atmosphere/"
 WIDE_PREVIEW_FILES = {WIDE_PREVIEW_PREFIX + name for name in (
     "index.html", "layout.css", "profile.js", "logo-white.svg", "logo-dark.svg", "README.md")}
+
+# Operator-approved independent Full HD Staging only. No production or console
+# scope is extended. Reuse byte-identical approved horizontal dependencies.
+FULLHD_STAGE_PREFIX = "staging/fullhd/"
+FULLHD_STAGE_MANIFEST = FULLHD_STAGE_PREFIX + "release.json"
+FULLHD_PROFILE_PREFIX = "widgets/1920x1080/atmosphere/"
+FULLHD_PROFILE_META = FULLHD_PROFILE_PREFIX + "profile-release.json"
+FULLHD_PROFILE_FILES = {FULLHD_PROFILE_PREFIX + name for name in (
+    "index.html", "layout.css", "profile.js", "logo-white.svg", "logo-dark.svg", "README.md",
+    "profile-release.json")}
 # One-time, separately operator-approved Production promotion of the tested
 # 24h event. The legacy patch preserves its old approved engine and data config.
 NY24_ACCEPTED_SOURCE = "d61f6a9d7ce4714e73cd1819ce02fd3a2efde95b"
@@ -470,6 +480,47 @@ def verify_wide_production(repo, base, candidate):
     return m
 
 
+def fullhd_manifest(repo, source, baseline):
+    """Build a Stage-only artifact from the exact tested profile and approved shared bytes."""
+    src, b = tree(repo, source), tree(repo, baseline)
+    require(FULLHD_PROFILE_FILES <= src.keys(), "incomplete Full HD profile")
+    require_horizontal_dependency(repo, src, b)
+    shared = shared_horizontal(src)
+    require(shared == shared_horizontal(horizontal_actual(b)), "Full HD shared runtime differs from Production")
+    # The original logo and profile selector are reused byte-for-byte.
+    for name in ("logo-white.svg", "logo-dark.svg", "profile.js"):
+        require(src[FULLHD_PROFILE_PREFIX + name] == src.get(WIDE_PREVIEW_PREFIX + name),
+                "Full HD brand/profile differs from approved wide source")
+    meta = json_file(repo, src, FULLHD_PROFILE_META)
+    require(set(meta) == {"schemaVersion", "version", "runtimeVersion"} and meta["schemaVersion"] == 1
+            and re.fullmatch(r"1\.3\.0-rc\.[1-9]\d*", meta["version"]) is not None,
+            "invalid Full HD Staging metadata")
+    require(meta["runtimeVersion"] == json_file(repo, src, "config/atmosphere.json")["version"],
+            "Full HD runtime version mismatch")
+    files = {**shared, **{p: src[p] for p in FULLHD_PROFILE_FILES}}
+    for p, e in files.items():
+        require(e["mode"] == "100644" and e["type"] == "blob", f"unsafe Full HD artifact {p}")
+        require(not any(x in {"", ".", ".."} for x in p.split("/")), "unsafe Full HD path")
+    outside = {p: e for p, e in b.items() if not p.startswith(FULLHD_STAGE_PREFIX)}
+    return {**meta, "environment": "staging-fullhd", "sourceCommit": source,
+            "publicationBaseline": baseline, "protectedTreeDigest": digest(outside),
+            "approval": "not approved for broadcast", "files": files}
+
+
+def verify_fullhd_staging(repo, source, baseline, candidate):
+    b, c = tree(repo, baseline), tree(repo, candidate)
+    require(parent(repo, candidate) == [baseline], "Full HD candidate must have exact current Pages parent")
+    outside = lambda files: {p: e for p, e in files.items() if not p.startswith(FULLHD_STAGE_PREFIX)}
+    require(outside(b) == outside(c), "Full HD Staging changed protected paths")
+    m = fullhd_manifest(repo, source, baseline)
+    actual = {p[len(FULLHD_STAGE_PREFIX):]: e for p, e in c.items()
+              if p.startswith(FULLHD_STAGE_PREFIX) and p != FULLHD_STAGE_MANIFEST}
+    require(actual == m["files"], "Full HD Staging differs from tested source")
+    require(c[FULLHD_STAGE_MANIFEST]["mode"] == "100644", "invalid Full HD manifest mode")
+    require(json_file(repo, c, FULLHD_STAGE_MANIFEST) == m, "Full HD manifest mismatch")
+    return m
+
+
 def ny24_horizontal_manifests(repo, source, baseline, staging):
     """Atomic shared dependency update for both already-approved horizontal profiles."""
     require(source == NY24_ACCEPTED_SOURCE and staging == NY24_ACCEPTED_STAGE,
@@ -649,6 +700,16 @@ def verify_pr(repo, base, candidate):
     b, c = tree(repo, base), tree(repo, candidate)
     require(parent(repo, candidate) == [base], "PR must be one commit on current Pages base")
     require(b != c, "empty publication PR")
+    # Classify Full HD first, so any mixed-scope change fails closed.
+    if b.get(FULLHD_STAGE_MANIFEST) != c.get(FULLHD_STAGE_MANIFEST):
+        record = json_file(repo, c, FULLHD_STAGE_MANIFEST)
+        m = verify_fullhd_staging(repo, record["sourceCommit"], base, candidate)
+        return {"kind": "staging", "sourceCommit": m["sourceCommit"], "version": m["version"],
+                "prBaseCommit": base, "prHeadCommit": candidate, "manifestDigest": digest(m)}
+    # Disallow changes without a fresh Full HD manifest in every other gate.
+    require({p: e for p, e in b.items() if p.startswith(FULLHD_STAGE_PREFIX)} ==
+            {p: e for p, e in c.items() if p.startswith(FULLHD_STAGE_PREFIX)},
+            "Full HD Staging requires its own release manifest")
     if b.get(RETIREMENT_RECORD) != c.get(RETIREMENT_RECORD):
         return verify_format_retirement(repo, b, c)
     if b.get(ROLLBACK) != c.get(ROLLBACK):
